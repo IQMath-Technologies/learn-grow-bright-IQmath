@@ -53,6 +53,7 @@ export function SiteFooter() {
                 {link.label}
               </AppLink>
             ))}
+            <span className="inline-flex min-h-11 items-center">X</span>
           </div>
           <p>© IQmath Technologies. All rights reserved.</p>
           <p>
