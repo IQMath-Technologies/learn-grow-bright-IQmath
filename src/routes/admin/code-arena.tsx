@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -87,61 +88,71 @@ function CodeArenaAdminPage() {
           toast.success("Challenge published.");
         }}
       >
-        <Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Challenge title" required />
-        <Input value={passKey} onChange={(event) => setPassKey(event.target.value)} placeholder="Pass key" required />
-        <Input
-          type="number"
-          min="1"
-          value={timeLimit}
-          onChange={(event) => setTimeLimit(event.target.value)}
-          placeholder="Time limit in minutes"
-        />
+        <AdminField label="Challenge title">
+          <Input value={title} onChange={(event) => setTitle(event.target.value)} required />
+        </AdminField>
+        <AdminField label="Pass key">
+          <Input value={passKey} onChange={(event) => setPassKey(event.target.value)} required />
+        </AdminField>
+        <AdminField label="Time limit">
+          <Input
+            type="number"
+            min="1"
+            value={timeLimit}
+            onChange={(event) => setTimeLimit(event.target.value)}
+            placeholder="Minutes"
+          />
+        </AdminField>
         {problems.map((problem, index) => (
           <div key={problem.id} className="space-y-2 rounded-xl border border-border p-3">
-            <Input
-              value={problem.title}
-              onChange={(event) =>
-                setProblems((current) =>
-                  current.map((entry, entryIndex) =>
-                    entryIndex === index ? { ...entry, title: event.target.value } : entry,
-                  ),
-                )
-              }
-              placeholder="Problem title"
-            />
-            <Textarea
-              value={problem.description}
-              onChange={(event) =>
-                setProblems((current) =>
-                  current.map((entry, entryIndex) =>
-                    entryIndex === index ? { ...entry, description: event.target.value } : entry,
-                  ),
-                )
-              }
-              placeholder="Description"
-            />
-            <Textarea
-              value={problem.testCases
-                .map((entry) => `${entry.hidden ? "hidden|" : ""}${entry.input}|${entry.output}`)
-                .join("\n")}
-              onChange={(event) => {
-                const testCases = event.target.value
-                  .split("\n")
-                  .map((line) => line.trim())
-                  .filter(Boolean)
-                  .flatMap((line) => {
-                    const hidden = line.startsWith("hidden|");
-                    const body = hidden ? line.slice(7) : line;
-                    const [input, ...rest] = body.split("|");
-                    const output = rest.join("|").trim();
-                    return input?.trim() && output ? [{ input: input.trim(), output, hidden }] : [];
-                  });
-                setProblems((current) =>
-                  current.map((entry, entryIndex) => (entryIndex === index ? { ...entry, testCases } : entry)),
-                );
-              }}
-              placeholder="input|output or hidden|input|output"
-            />
+            <AdminField label="Problem title">
+              <Input
+                value={problem.title}
+                onChange={(event) =>
+                  setProblems((current) =>
+                    current.map((entry, entryIndex) =>
+                      entryIndex === index ? { ...entry, title: event.target.value } : entry,
+                    ),
+                  )
+                }
+              />
+            </AdminField>
+            <AdminField label="Description">
+              <Textarea
+                value={problem.description}
+                onChange={(event) =>
+                  setProblems((current) =>
+                    current.map((entry, entryIndex) =>
+                      entryIndex === index ? { ...entry, description: event.target.value } : entry,
+                    ),
+                  )
+                }
+              />
+            </AdminField>
+            <AdminField label="Test cases">
+              <Textarea
+                value={problem.testCases
+                  .map((entry) => `${entry.hidden ? "hidden|" : ""}${entry.input}|${entry.output}`)
+                  .join("\n")}
+                onChange={(event) => {
+                  const testCases = event.target.value
+                    .split("\n")
+                    .map((line) => line.trim())
+                    .filter(Boolean)
+                    .flatMap((line) => {
+                      const hidden = line.startsWith("hidden|");
+                      const body = hidden ? line.slice(7) : line;
+                      const [input, ...rest] = body.split("|");
+                      const output = rest.join("|").trim();
+                      return input?.trim() && output ? [{ input: input.trim(), output, hidden }] : [];
+                    });
+                  setProblems((current) =>
+                    current.map((entry, entryIndex) => (entryIndex === index ? { ...entry, testCases } : entry)),
+                  );
+                }}
+                placeholder="input|output or hidden|input|output"
+              />
+            </AdminField>
           </div>
         ))}
         <div className="flex flex-wrap gap-2">

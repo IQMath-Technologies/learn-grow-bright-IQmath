@@ -80,8 +80,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
+    // Each content route, including /, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
@@ -157,7 +156,9 @@ function RootComponent() {
   const assessmentRoute =
     /^\/practice\/(skills|hiring)\/[^/]+\/play$/.test(pathname) ||
     /^\/practice\/hiring\/[^/]+\/tests\/[^/]+$/.test(pathname) ||
-    /^\/practice\/tests\/[^/]+\/attempt$/.test(pathname);
+    /^\/practice\/tests\/[^/]+\/attempt$/.test(pathname) ||
+    /^\/practice\/bank\/attempt\/[^/]+$/.test(pathname) ||
+    /^\/dashboard\/catalog\/practice\/bank\/attempt\/[^/]+$/.test(pathname);
   const focusedRoute = playerRoute || assessmentRoute;
 
   return (

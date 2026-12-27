@@ -145,6 +145,7 @@ export const workspaceNav = [
 ] as const;
 
 export const workspaceAccountLinks = [
+  { name: "My Events", href: "/dashboard/registrations", icon: "/icons/competitions.png" },
   { name: "Plans & Billing", href: "/dashboard/billing", icon: "/icons/billing.png" },
   { name: "My Profile", href: "/dashboard/profile", icon: "/icons/profile.png" },
 ] as const;

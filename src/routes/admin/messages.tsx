@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -50,47 +51,55 @@ function MessagesPage() {
           setMessage("");
         }}
       >
-        <select
-          className="h-11 w-full rounded-md border border-input px-2 text-sm"
-          value={target}
-          onChange={(event) => {
-            const value = event.target.value;
-            if (value === "all" || value === "course" || value === "student") setTarget(value);
-          }}
-        >
-          <option value="all">All students</option>
-          <option value="course">One course</option>
-          <option value="student">One student</option>
-        </select>
-        {target === "course" ? (
+        <AdminField label="Send to">
           <select
             className="h-11 w-full rounded-md border border-input px-2 text-sm"
-            value={targetId}
-            onChange={(event) => setTargetId(event.target.value)}
+            value={target}
+            onChange={(event) => {
+              const value = event.target.value;
+              if (value === "all" || value === "course" || value === "student") setTarget(value);
+            }}
           >
-            <option value="">Select a course</option>
-            {courses.map((course) => (
-              <option key={course.id} value={course.id}>
-                {course.title}
-              </option>
-            ))}
+            <option value="all">All students</option>
+            <option value="course">One course</option>
+            <option value="student">One student</option>
           </select>
+        </AdminField>
+        {target === "course" ? (
+          <AdminField label="Course">
+            <select
+              className="h-11 w-full rounded-md border border-input px-2 text-sm"
+              value={targetId}
+              onChange={(event) => setTargetId(event.target.value)}
+            >
+              <option value="">Select a course</option>
+              {courses.map((course) => (
+                <option key={course.id} value={course.id}>
+                  {course.title}
+                </option>
+              ))}
+            </select>
+          </AdminField>
         ) : null}
         {target === "student" ? (
-          <select
-            className="h-11 w-full rounded-md border border-input px-2 text-sm"
-            value={targetId}
-            onChange={(event) => setTargetId(event.target.value)}
-          >
-            <option value="">Select a student</option>
-            {students.map((student) => (
-              <option key={student.id} value={student.id}>
-                {student.name} · {student.email}
-              </option>
-            ))}
-          </select>
+          <AdminField label="Student">
+            <select
+              className="h-11 w-full rounded-md border border-input px-2 text-sm"
+              value={targetId}
+              onChange={(event) => setTargetId(event.target.value)}
+            >
+              <option value="">Select a student</option>
+              {students.map((student) => (
+                <option key={student.id} value={student.id}>
+                  {student.name} · {student.email}
+                </option>
+              ))}
+            </select>
+          </AdminField>
         ) : null}
-        <Textarea value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Message" required />
+        <AdminField label="Message">
+          <Textarea value={message} onChange={(event) => setMessage(event.target.value)} required />
+        </AdminField>
         <Button type="submit">Send</Button>
       </form>
     </AdminShell>

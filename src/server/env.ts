@@ -1,46 +1,19 @@
-import type { D1Database } from "@cloudflare/workers-types";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { getRequest } from "@tanstack/react-start/server";
+
+export interface DatabaseConfig {
+  host: string;
+  port: number;
+  user: string;
+  password: string;
+  database: string;
+  ssl: boolean;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
-}
-
-function isD1Database(value: unknown): value is D1Database {
-  return isRecord(value) && typeof value["prepare"] === "function";
-}
-
-function readString(source: Record<string, unknown>, key: string) {
-  const value = source[key];
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
-
-function cloudflareEnvFromRequest(): Record<string, unknown> | null {
-  const request: unknown = getRequest();
-  if (!isRecord(request)) return null;
-  const runtime = request["runtime"];
-  if (!isRecord(runtime)) return null;
-  const cloudflare = runtime["cloudflare"];
-  if (!isRecord(cloudflare)) return null;
-  const env = cloudflare["env"];
-  return isRecord(env) ? env : null;
-}
-
-async function localPlatformEnv(): Promise<Record<string, unknown> | null> {
-  if (typeof process === "undefined" || !process.versions?.node) return null;
-  const { getPlatformProxy } = await import("wrangler");
-  const proxy = await getPlatformProxy<{ DB: D1Database }>();
-  const env: unknown = proxy.env;
-  return isRecord(env) ? env : null;
-}
-
-let cachedLocalEnv: Record<string, unknown> | null | undefined;
-
-async function platformEnv() {
-  const bound = cloudflareEnvFromRequest();
-  if (bound) return bound;
-  if (cachedLocalEnv !== undefined) return cachedLocalEnv;
-  cachedLocalEnv = await localPlatformEnv();
-  return cachedLocalEnv;
 }
 
 function processEnvValue(key: string) {
@@ -49,25 +22,60 @@ function processEnvValue(key: string) {
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 
-export async function getAdminSecret(key: "ADMIN_BOOTSTRAP_EMAIL" | "ADMIN_BOOTSTRAP_PASSWORD" | "ADMIN_SESSION_SECRET") {
-  const env = await platformEnv();
-  if (env) {
-    const fromBinding = readString(env, key);
-    if (fromBinding) return fromBinding;
+function readLocalMysqlConfig(): DatabaseConfig | null {
+  if (typeof process === "undefined" || !process.versions?.node) return null;
+  try {
+    const raw = readFileSync(resolve(process.cwd(), ".local/mysql.json"), "utf8");
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed)) return null;
+    const host = typeof parsed["host"] === "string" ? parsed["host"] : null;
+    const user = typeof parsed["user"] === "string" ? parsed["user"] : null;
+    const database = typeof parsed["database"] === "string" ? parsed["database"] : null;
+    const port = typeof parsed["port"] === "number" ? parsed["port"] : Number(parsed["port"]);
+    const password = typeof parsed["password"] === "string" ? parsed["password"] : "";
+    if (!host || !user || !database || !Number.isFinite(port)) return null;
+    return { host, port, user, password, database, ssl: false };
+  } catch {
+    return null;
   }
+}
+
+export function getEnv(key: string) {
   return processEnvValue(key);
 }
 
-export async function getD1Database() {
-  const env = await platformEnv();
-  if (env && isD1Database(env["DB"])) return env["DB"];
-  throw new Error("The D1 database binding DB is not available.");
+export async function getAdminSecret(key: "ADMIN_BOOTSTRAP_EMAIL" | "ADMIN_BOOTSTRAP_PASSWORD" | "ADMIN_SESSION_SECRET") {
+  return processEnvValue(key);
+}
+
+export function getDatabaseConfig(): DatabaseConfig {
+  const host = processEnvValue("TIDB_HOST");
+  const user = processEnvValue("TIDB_USER");
+  const database = processEnvValue("TIDB_DATABASE");
+  const password = processEnvValue("TIDB_PASSWORD") ?? "";
+  const portValue = processEnvValue("TIDB_PORT");
+  const port = portValue ? Number(portValue) : 4000;
+  if (host && user && database && Number.isFinite(port)) {
+    const sslFlag = processEnvValue("TIDB_ENABLE_SSL");
+    const ssl = sslFlag ? sslFlag === "true" : host.includes("tidbcloud.com");
+    return { host, port, user, password, database, ssl };
+  }
+  const local = readLocalMysqlConfig();
+  if (local) return local;
+  throw new Error("Set TiDB connection keys, or start the local MySQL fallback with npm run db:local.");
+}
+
+export function getAppUrl() {
+  return processEnvValue("APP_URL") ?? "http://localhost:8080";
 }
 
 export function requestIsHttps() {
   const request: unknown = getRequest();
   if (!isRecord(request) || typeof request["url"] !== "string") return false;
-  return request["url"].startsWith("https://");
+  if (request["url"].startsWith("https://")) return true;
+  const headers = request["headers"];
+  if (!(headers instanceof Headers)) return false;
+  return headers.get("x-forwarded-proto") === "https" || headers.get("cf-visitor")?.includes("https") === true;
 }
 
 export function requestIp() {
@@ -77,6 +85,7 @@ export function requestIp() {
   if (!(headers instanceof Headers)) return "unknown";
   return (
     headers.get("cf-connecting-ip") ??
+    headers.get("true-client-ip") ??
     headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     "unknown"
   );

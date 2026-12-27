@@ -1,7 +1,10 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
 
 import { CatalogDetail } from "@/components/app/CatalogDetail";
+import { EventNestedPage } from "@/components/events/EventNestedPage";
+import { CourseDynamicPage } from "@/components/learn/CourseDynamicPage";
 import { KindListing } from "@/components/app/KindListing";
+import { isEventKind } from "@/lib/event-kinds";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { SectionHub } from "@/components/app/SectionHub";
 import { EmptyState } from "@/components/app/EmptyState";
@@ -17,7 +20,11 @@ function isAreaId(value: string): value is AreaId {
 export const Route = createFileRoute("/dashboard/catalog/$")({
   validateSearch: (search: Record<string, unknown>) => {
     const template = search["template"];
-    return typeof template === "string" && template.length > 0 ? { template } : {};
+    const tab = search["tab"];
+    return {
+      ...(typeof template === "string" && template.length > 0 ? { template } : {}),
+      ...(tab === "Modules" ? { tab: "Modules" as const } : {}),
+    };
   },
   head: () => ({ meta: [{ title: "Student dashboard | IQmath Technologies" }] }),
   component: DashboardCatalogPage,
@@ -58,6 +65,14 @@ function CatalogBody({ parts, template }: { parts: string[]; template: string })
     );
   }
 
+  if (parts[0] === "practice" && parts[1] === "bank") {
+    return (
+      <div className="container-page py-8">
+        <EmptyState title="Section not found" note="Choose a category from the menu." />
+      </div>
+    );
+  }
+
   if (parts.length === 2) {
     const page = catalogPageByPath(`${parts[0]}/${parts[1]}`);
     if (!page) {
@@ -92,6 +107,21 @@ function CatalogBody({ parts, template }: { parts: string[]; template: string })
       );
     }
     return <CatalogDetail kind={page.kind} slug={slug} surface="app" />;
+  }
+
+  if (parts.length === 4) {
+    const page = catalogPageByPath(`${parts[0]}/${parts[1]}`);
+    const slug = parts[2];
+    const action = parts[3];
+    if (page && slug && isEventKind(page.kind) && (action === "register" || action === "team" || action === "submit")) {
+      return <EventNestedPage kind={page.kind} slug={slug} action={action} surface="app" />;
+    }
+  }
+
+  if (parts[0] === "learn" && parts[1] === "courses" && parts[3] === "pages" && parts.length === 5) {
+    const slug = parts[2];
+    const pageSlug = parts[4];
+    if (slug && pageSlug) return <CourseDynamicPage slug={slug} pageSlug={pageSlug} surface="app" />;
   }
 
   return (

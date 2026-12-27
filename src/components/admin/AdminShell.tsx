@@ -13,15 +13,15 @@ const links = [
   { href: "/admin/courses", label: "My Courses" },
   { href: "/admin/create-course", label: "Create Course" },
   { href: "/admin/catalog", label: "Catalog" },
+  { href: "/admin/question-bank", label: "Question bank" },
   { href: "/admin/code-arena", label: "Code Arena" },
   { href: "/admin/add-admits", label: "Add Admits" },
   { href: "/admin/students", label: "Students" },
   { href: "/admin/assignments", label: "Verification" },
-  { href: "/admin/certificates", label: "Certificates" },
   { href: "/admin/promo-codes", label: "Promo codes" },
   { href: "/admin/users", label: "Users" },
   { href: "/admin/messages", label: "Messages" },
-  { href: "/admin/inbox", label: "Inbox" },
+  { href: "/admin/inbox", label: "Registration" },
   { href: "/admin/settings", label: "Settings" },
 ];
 
@@ -33,8 +33,8 @@ export function AdminShell({ title, children }: { title: string; children: React
 
   return (
     <RequireAdmin pathname={pathname}>
-      <div className="container-page grid gap-4 py-3 lg:grid-cols-[14rem_minmax(0,1fr)]">
-        <aside className="h-fit rounded-2xl border border-border bg-card p-4">
+      <div className="container-page grid gap-4 py-3 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
+        <aside className="h-fit min-w-0 rounded-2xl border border-border bg-card p-4 lg:sticky lg:top-3 lg:max-h-[calc(100dvh-1.5rem)] lg:overflow-y-auto">
           <p className="font-semibold text-navy">{admin?.name}</p>
           <p className="text-xs text-muted-foreground">{admin ? adminRoleLabel(admin.role) : "Admin"}</p>
           <nav className="chip-row mt-4 lg:flex-col lg:overflow-visible">
@@ -61,7 +61,7 @@ export function AdminShell({ title, children }: { title: string; children: React
             Log out
           </Button>
         </aside>
-        <section>
+        <section className="min-w-0">
           <h1 className="font-display text-2xl font-bold text-navy sm:text-3xl">{title}</h1>
           <div className="mt-4">{children}</div>
         </section>

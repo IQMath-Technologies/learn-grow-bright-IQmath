@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -103,13 +104,19 @@ export function CodingCourseBuilder({ courseId }: { courseId: string }) {
       </ul>
       <div className="space-y-2 rounded-2xl border border-border bg-card p-4">
         <h2 className="font-semibold text-navy">{editing ? "Edit problem" : "Add problem"}</h2>
-        <Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Title" />
-        <Textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Description" />
-        <Textarea
-          value={cases}
-          onChange={(event) => setCases(event.target.value)}
-          placeholder="One case per line: input|output or hidden|input|output"
-        />
+        <AdminField label="Title">
+          <Input value={title} onChange={(event) => setTitle(event.target.value)} />
+        </AdminField>
+        <AdminField label="Description">
+          <Textarea value={description} onChange={(event) => setDescription(event.target.value)} />
+        </AdminField>
+        <AdminField label="Test cases">
+          <Textarea
+            value={cases}
+            onChange={(event) => setCases(event.target.value)}
+            placeholder="One case per line: input|output or hidden|input|output"
+          />
+        </AdminField>
         <Button type="button" onClick={save}>
           Save problem
         </Button>

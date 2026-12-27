@@ -33,7 +33,7 @@ function AdminResetRequestPage() {
       >
         <h1 className="font-display text-2xl font-bold text-navy">Reset admin password</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Email delivery is not connected yet. In local development the reset link is shown here after you submit.
+          If Brevo is connected, the reset link is emailed. In local development the link is also shown here when email is not configured.
         </p>
         <label className="mt-5 block text-sm">
           Email

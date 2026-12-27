@@ -29,7 +29,7 @@ export function FeaturedHome() {
         {user && continuing.length > 0 ? (
           <HomeRail
             title="Continue learning"
-            description="Pick up from your dashboard."
+            description="Open a course and continue from Modules."
             href="/dashboard"
             image="/home/hero-learners.jpg"
             items={continuing.slice(0, 8)}
@@ -41,7 +41,11 @@ export function FeaturedHome() {
             Featured listings from Learn, Practice and Compete. Open a card to read the full details, then sign in
             when you want to enroll, register or attempt.
           </p>
-          <FeaturedMarquee items={featured} />
+          {featured.length === 0 ? (
+            <p className="mt-3 text-sm text-muted-foreground">No featured listings yet.</p>
+          ) : (
+            <FeaturedMarquee items={featured} />
+          )}
         </section>
         {partners.length > 0 ? <PartnerStrip names={partners} /> : null}
         {homeRails.map((rail) => (

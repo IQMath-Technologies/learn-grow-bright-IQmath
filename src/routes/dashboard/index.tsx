@@ -10,7 +10,6 @@ import { StreakCalendar } from "@/components/student/StreakCalendar";
 import { useActivity } from "@/lib/activity";
 import { useCatalog } from "@/lib/catalog-context";
 import { useSession } from "@/lib/session";
-import { planLabel } from "@/lib/plans";
 import { studentBadges } from "@/lib/student-badges";
 
 export const Route = createFileRoute("/dashboard/")({
@@ -35,7 +34,6 @@ function DashboardPage() {
           <p className="text-sm text-muted-foreground sm:text-base">
             Welcome back{user ? `, ${user.name}` : ""}. Continue courses, challenges and practice from here.
           </p>
-          {user ? <p className="mt-1 text-sm font-semibold text-navy">{planLabel(user.plan)} plan</p> : null}
           {user?.college ? <p className="mt-1 text-sm text-navy">{user.college}</p> : null}
         </div>
         {user?.handle ? (
@@ -58,8 +56,8 @@ function DashboardPage() {
       />
       <ActivityStrip
         title="Registrations"
-        empty="Register from Competitions or Hackathons. Your entries stay on those pages."
-        href="/dashboard/catalog/compete/competitions"
+        empty="Register from Workshops, Competitions, Hackathons or Campus Challenges. Your IDs stay on My Events."
+        href="/dashboard/registrations"
         items={registered}
       />
       <section className="mt-5">

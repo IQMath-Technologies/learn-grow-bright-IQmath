@@ -184,8 +184,8 @@ export function McqResult({
 
 export function GuidelinesOverlay({ onClose }: { onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/40 p-4">
-      <div className="max-h-[80dvh] w-full max-w-lg overflow-auto rounded-2xl bg-card p-5 shadow-lift">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4 backdrop-blur-[2px]">
+      <div className="max-h-[80dvh] w-full max-w-lg overflow-auto rounded-2xl bg-popup p-5 shadow-lift backdrop-blur-md">
         <h2 className="font-display text-xl font-bold text-navy">Guidelines</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Submit one question at a time. Submitted answers stay locked. The timer continues until you finish.

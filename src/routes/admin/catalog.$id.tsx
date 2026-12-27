@@ -9,6 +9,7 @@ import { AppLink } from "@/components/common/AppLink";
 import { Button } from "@/components/ui/button";
 import { useCatalog } from "@/lib/catalog-context";
 import { managedCatalog, removeListing, saveListing, uniqueSlug } from "@/lib/catalog-store";
+import { isEventKind } from "@/lib/event-kinds";
 import { usePushPath } from "@/lib/nav";
 
 export const Route = createFileRoute("/admin/catalog/$id")({
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/admin/catalog/$id")({
 
 function AdminEditListing() {
   const { id } = Route.useParams();
-  const { overrides, saveOverrides } = useCatalog();
+  const { overrides, saveOverrides, content, contentOverrides, saveContent } = useCatalog();
   const pushPath = usePushPath();
   const item = managedCatalog(overrides).find((entry) => entry.id === id);
 
@@ -40,12 +41,45 @@ function AdminEditListing() {
         onSubmit={(next) => {
           const slug = uniqueSlug(next.slug || next.title, managedCatalog(overrides), next.id);
           saveOverrides(saveListing(overrides, { ...next, slug }));
+          if (item.kind === "course" && slug !== item.slug) {
+            const courseGuides = { ...contentOverrides.courseGuides };
+            const courses = { ...contentOverrides.courses };
+            const savedGuide = content.courseGuides[item.slug];
+            const savedLessons = content.courses[item.slug];
+            if (savedGuide) {
+              courseGuides[slug] = savedGuide;
+              delete courseGuides[item.slug];
+            }
+            if (savedLessons) {
+              courses[slug] = savedLessons;
+              delete courses[item.slug];
+            }
+            saveContent({ ...contentOverrides, courseGuides, courses });
+          }
+          if (item.kind === "live-course" && slug !== item.slug) {
+            const liveGuides = { ...contentOverrides.liveGuides };
+            const savedGuide = content.liveGuides[item.slug];
+            if (savedGuide) {
+              liveGuides[slug] = savedGuide;
+              delete liveGuides[item.slug];
+            }
+            saveContent({ ...contentOverrides, liveGuides });
+          }
+          if (isEventKind(item.kind) && slug !== item.slug) {
+            const eventGuides = { ...contentOverrides.eventGuides };
+            const savedGuide = content.eventGuides[item.slug];
+            if (savedGuide) {
+              eventGuides[slug] = savedGuide;
+              delete eventGuides[item.slug];
+            }
+            saveContent({ ...contentOverrides, eventGuides });
+          }
           toast.success("Listing updated.");
         }}
       />
       {item.kind === "course" ? (
         <AppLink
-          href={`/learn/courses/${item.slug}/learn`}
+          href={`/learn/courses/${item.slug}?tab=Modules`}
           className="mt-4 inline-flex rounded-full border border-border px-4 py-2 text-sm font-semibold"
         >
           Preview recorded lessons

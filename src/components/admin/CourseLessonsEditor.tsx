@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -55,50 +56,59 @@ export function CourseLessonsEditor({ slug }: { slug: string }) {
       </p>
       {lessons.map((lesson, index) => (
         <div key={lesson.id} className="space-y-2 rounded-xl border border-border p-3">
-          <Input
-            value={lesson.module}
-            onChange={(event) => updateLesson(index, { module: event.target.value })}
-            placeholder="Module"
-          />
-          <Input
-            value={lesson.title}
-            onChange={(event) => updateLesson(index, { title: event.target.value })}
-            placeholder="Lesson title"
-          />
-          <select
-            className="h-9 rounded-md border border-input px-2 text-sm"
-            value={lesson.type}
-            onChange={(event) => {
-              if (isLessonType(event.target.value)) updateLesson(index, { type: event.target.value });
-            }}
-          >
-            <option value="video">Recorded video</option>
-            <option value="note">Notes</option>
-            <option value="quiz">Quiz</option>
-            <option value="assignment">Assignment</option>
-            <option value="code_test">Code Test</option>
-            <option value="live_class">Live Class</option>
-            <option value="live_test">Live Test</option>
-          </select>
+          <AdminField label="Module">
+            <Input
+              value={lesson.module}
+              onChange={(event) => updateLesson(index, { module: event.target.value })}
+            />
+          </AdminField>
+          <AdminField label="Lesson title">
+            <Input
+              value={lesson.title}
+              onChange={(event) => updateLesson(index, { title: event.target.value })}
+            />
+          </AdminField>
+          <AdminField label="Lesson type">
+            <select
+              className="h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+              value={lesson.type}
+              onChange={(event) => {
+                if (isLessonType(event.target.value)) updateLesson(index, { type: event.target.value });
+              }}
+            >
+              <option value="video">Recorded video</option>
+              <option value="note">Notes</option>
+              <option value="quiz">Quiz</option>
+              <option value="assignment">Assignment</option>
+              <option value="code_test">Code Test</option>
+              <option value="live_class">Live Class</option>
+              <option value="live_test">Live Test</option>
+            </select>
+          </AdminField>
           {lesson.type === "video" ? (
             <>
-              <Input
-                value={lesson.url}
-                onChange={(event) => updateLesson(index, { url: event.target.value })}
-                placeholder="YouTube or Google Drive video URL"
-              />
-              <Textarea
-                value={resourcesToText(lesson.resourceLinks)}
-                onChange={(event) => updateLesson(index, { resourceLinks: resourcesFromText(event.target.value) })}
-                placeholder="Resources, one per line: title | https://..."
-              />
+              <AdminField label="Video URL">
+                <Input
+                  value={lesson.url}
+                  onChange={(event) => updateLesson(index, { url: event.target.value })}
+                  placeholder="YouTube or Google Drive"
+                />
+              </AdminField>
+              <AdminField label="Resources">
+                <Textarea
+                  value={resourcesToText(lesson.resourceLinks)}
+                  onChange={(event) => updateLesson(index, { resourceLinks: resourcesFromText(event.target.value) })}
+                  placeholder="One per line: title | https://..."
+                />
+              </AdminField>
             </>
           ) : null}
-          <Textarea
-            value={lesson.notes}
-            onChange={(event) => updateLesson(index, { notes: event.target.value })}
-            placeholder="Lesson notes"
-          />
+          <AdminField label="Lesson notes">
+            <Textarea
+              value={lesson.notes}
+              onChange={(event) => updateLesson(index, { notes: event.target.value })}
+            />
+          </AdminField>
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" onClick={() => moveLesson(index, -1)} disabled={index === 0}>
               Move up

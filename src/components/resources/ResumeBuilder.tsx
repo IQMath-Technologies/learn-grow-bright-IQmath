@@ -52,7 +52,7 @@ export function ResumeBuilder({
       <div>
         {embedded ? null : <h1 className="font-display text-2xl font-bold text-navy sm:text-3xl">Resume Builder</h1>}
         <p className="mt-2 text-sm text-muted-foreground">
-          Free plan includes 2 basic templates and 1 resume. Premium templates need Pro in this demo.
+          Free plan includes 1 basic template and 1 resume. Premium templates need Pro.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {templates.map((template) => (

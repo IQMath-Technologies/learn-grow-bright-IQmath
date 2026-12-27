@@ -36,6 +36,9 @@ function AdminCoursesPage() {
           <AppLink href="/admin/create-course">Create Course</AppLink>
         </Button>
       </div>
+      {courses.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No courses yet. Create a course to start building lessons.</p>
+      ) : null}
       <ul className="space-y-3">
         {courses.map((course) => {
           const meta = courseMeta(course.id);

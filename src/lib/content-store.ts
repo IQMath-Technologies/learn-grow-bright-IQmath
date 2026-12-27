@@ -1,3 +1,6 @@
+import { readCourseGuides, type CourseGuide } from "@/lib/course-guide";
+import { isLiveConsultant, readLiveGuides, type LiveConsultant, type LiveSessionGuide } from "@/lib/live-session";
+import { readEventGuides, type EventGuide } from "@/lib/event-guide";
 import { careerRoles, pageContent, type ContentPageData, type ContentSection } from "@/lib/page-content";
 import { cloudSkillQuestions } from "@/lib/cloud-practice";
 import {
@@ -48,6 +51,24 @@ export interface ResourceLink {
   link: string;
 }
 
+export interface CourseQuizQuestion {
+  id: string;
+  prompt: string;
+  options: string[];
+  answer: number;
+}
+
+export function isCourseQuizQuestion(value: unknown): value is CourseQuizQuestion {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value["id"] === "string" &&
+    typeof value["prompt"] === "string" &&
+    Array.isArray(value["options"]) &&
+    value["options"].every((entry) => typeof entry === "string") &&
+    typeof value["answer"] === "number"
+  );
+}
+
 export interface CourseLesson {
   id: string;
   title: string;
@@ -61,6 +82,7 @@ export interface CourseLesson {
   testConfig: CodeTestProblem[];
   startTime: string;
   endTime: string;
+  quizQuestions: CourseQuizQuestion[];
 }
 
 export interface HomeHeroCopy {
@@ -100,6 +122,10 @@ export interface ContentOverrides {
   coding: Record<string, CodingProblem>;
   articles: Record<string, ArticleContent>;
   courses: Record<string, CourseLesson[]>;
+  courseGuides: Record<string, CourseGuide>;
+  liveGuides: Record<string, LiveSessionGuide>;
+  liveConsultant: LiveConsultant | null;
+  eventGuides: Record<string, EventGuide>;
   pages: Partial<Record<PageId, ContentPageData>>;
   faqs: SiteFaq[] | null;
   hero: HomeHeroCopy | null;
@@ -213,6 +239,7 @@ export function emptyLesson(partial: Partial<CourseLesson> & Pick<CourseLesson, 
     testConfig: partial.testConfig ?? [],
     startTime: partial.startTime ?? "",
     endTime: partial.endTime ?? "",
+    quizQuestions: partial.quizQuestions ?? [],
   };
 }
 
@@ -238,6 +265,7 @@ export function normalizeLesson(value: unknown): CourseLesson | null {
     testConfig,
     startTime: typeof value["startTime"] === "string" ? value["startTime"] : "",
     endTime: typeof value["endTime"] === "string" ? value["endTime"] : "",
+    quizQuestions: Array.isArray(value["quizQuestions"]) ? value["quizQuestions"].filter(isCourseQuizQuestion) : [],
   };
 }
 
@@ -334,6 +362,10 @@ export function emptyContent(): ContentOverrides {
     coding: {},
     articles: {},
     courses: {},
+    courseGuides: {},
+    liveGuides: {},
+    liveConsultant: null,
+    eventGuides: {},
     pages: {},
     faqs: null,
     hero: null,
@@ -360,6 +392,10 @@ export function readContentOverrides(): ContentOverrides {
       coding: readMap(parsed["coding"], isCodingProblem),
       articles: readMap(parsed["articles"], isArticle),
       courses: readCourses(parsed["courses"]),
+      courseGuides: readCourseGuides(parsed["courseGuides"]),
+      liveGuides: readLiveGuides(parsed["liveGuides"]),
+      liveConsultant: isLiveConsultant(parsed["liveConsultant"]) ? parsed["liveConsultant"] : null,
+      eventGuides: readEventGuides(parsed["eventGuides"]),
       pages,
       faqs: Array.isArray(parsed["faqs"]) && parsed["faqs"].every(isFaq) ? parsed["faqs"] : null,
       hero: isHero(parsed["hero"]) ? parsed["hero"] : null,
@@ -390,6 +426,10 @@ export function mergeContent(overrides: ContentOverrides) {
     coding: { ...codingProblems, ...overrides.coding },
     articles: { ...articleBodies, ...overrides.articles },
     courses: overrides.courses,
+    courseGuides: overrides.courseGuides,
+    liveGuides: overrides.liveGuides,
+    liveConsultant: overrides.liveConsultant,
+    eventGuides: overrides.eventGuides,
     pages,
     faqs: overrides.faqs ?? homeFaqs.map((faq) => ({ q: faq.q, a: faq.a })),
     hero: overrides.hero ?? {

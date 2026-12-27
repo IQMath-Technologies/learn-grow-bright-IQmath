@@ -76,6 +76,8 @@
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
   --color-navy-muted: var(--navy-muted);
+  --color-overlay: var(--overlay);
+  --color-popup: var(--popup);
   --color-primary-soft: var(--primary-soft);
   --color-brand-green: var(--brand-green);
   --color-brand-green-soft: var(--brand-green-soft);
@@ -114,6 +116,8 @@
   --navy: oklch(0.283 0.068 254.4);
   --navy-foreground: oklch(0.984 0.003 247.9);
   --navy-muted: oklch(0.82 0.03 250);
+  --overlay: oklch(0.283 0.068 254.4 / 0.38);
+  --popup: oklch(1 0 0 / 0.72);
   --brand-green: oklch(0.76 0.174 129.8);
   --brand-green-soft: oklch(0.955 0.06 129);
   --brand-green-ink: oklch(0.42 0.11 133);
@@ -173,6 +177,8 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --overlay: oklch(0.129 0.042 264.695 / 0.48);
+  --popup: oklch(0.208 0.042 265.755 / 0.72);
 }
 
 @layer base {

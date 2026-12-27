@@ -11,8 +11,8 @@ import {
 import { applyEnrollment } from "@/lib/course-access";
 import { freeLimits, type LimitKey } from "@/lib/limits";
 import { hasPaidPlan } from "@/lib/plans";
-import { DEMO_USER_ID, useSession } from "@/lib/session";
-import { currentStreak, demoContributionHistory } from "@/lib/student-badges";
+import { useSession } from "@/lib/session";
+import { currentStreak } from "@/lib/student-badges";
 
 export interface Booking {
   id: string;
@@ -216,25 +216,14 @@ function isResume(value: unknown): value is ResumeDoc {
   );
 }
 
-function persistDemoStreak(userId: string, state: ActivityState) {
-  const next = withDemoStreak(userId, state);
-  if (next === state) return state;
-  try {
-    localStorage.setItem(storageKey(userId), JSON.stringify(next));
-  } catch {
-    return next;
-  }
-  return next;
-}
-
 function readState(userId: string): ActivityState {
   try {
     const raw = localStorage.getItem(storageKey(userId));
-    if (!raw) return persistDemoStreak(userId, emptyState());
+    if (!raw) return emptyState();
     const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== "object" || parsed === null) return persistDemoStreak(userId, emptyState());
+    if (typeof parsed !== "object" || parsed === null) return emptyState();
     const base = emptyState();
-    return persistDemoStreak(userId, {
+    return {
       ...base,
       saved: "saved" in parsed ? stringList(parsed.saved) : [],
       enrolled: "enrolled" in parsed ? stringList(parsed.enrolled) : [],
@@ -257,30 +246,10 @@ function readState(userId: string): ActivityState {
         "activeDays" in parsed ? stringList(parsed.activeDays) : [todayKey()],
         "dayCounts" in parsed ? numberRecord(parsed.dayCounts) : {},
       ),
-    });
+    };
   } catch {
-    return persistDemoStreak(userId, emptyState());
+    return emptyState();
   }
-}
-
-function withDemoStreak(userId: string, state: ActivityState): ActivityState {
-  const hasRichHistory =
-    state.activeDays.length >= 20 && Object.values(state.dayCounts).some((count) => count >= 5);
-  if (userId !== DEMO_USER_ID || hasRichHistory) return state;
-  const dayCounts = { ...demoContributionHistory(new Date()) };
-  for (const [day, count] of Object.entries(state.dayCounts)) {
-    dayCounts[day] = Math.max(dayCounts[day] ?? 0, count);
-  }
-  for (const day of state.activeDays) {
-    dayCounts[day] = Math.max(dayCounts[day] ?? 0, 1);
-  }
-  const activeDays = Object.keys(dayCounts).toSorted();
-  return {
-    ...state,
-    dayCounts,
-    activeDays,
-    streak: currentStreak(activeDays, todayKey()),
-  };
 }
 
 export function ActivityProvider({ children }: { children: ReactNode }) {
@@ -465,10 +434,10 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
       completeLesson: (courseId, lessonId) =>
         commit((current) => {
           const done = current.completedLessons[courseId] ?? [];
-          const nextDone = done.includes(lessonId) ? done.filter((id) => id !== lessonId) : [...done, lessonId];
+          if (done.includes(lessonId)) return current;
           return {
             ...markActive(current),
-            completedLessons: { ...current.completedLessons, [courseId]: nextDone },
+            completedLessons: { ...current.completedLessons, [courseId]: [...done, lessonId] },
           };
         }),
       addResult: (result) =>

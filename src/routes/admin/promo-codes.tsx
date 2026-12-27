@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -76,33 +77,47 @@ function PromoCodesPage() {
           toast.success("Promo code saved.");
         }}
       >
-        <Input value={code} onChange={(event) => setCode(event.target.value)} placeholder="Code" required />
-        <select
-          className="h-11 w-full rounded-md border border-input px-2 text-sm"
-          value={discountType}
-          onChange={(event) => {
-            if (event.target.value === "percent" || event.target.value === "fixed") setDiscountType(event.target.value);
-          }}
-        >
-          <option value="percent">Percent</option>
-          <option value="fixed">Fixed</option>
-        </select>
-        <Input value={discountValue} onChange={(event) => setDiscountValue(event.target.value)} placeholder="Discount" />
-        <select
-          className="h-11 w-full rounded-md border border-input px-2 text-sm"
-          value={courseId}
-          onChange={(event) => setCourseId(event.target.value)}
-        >
-          <option value="">All courses</option>
-          {courses.map((course) => (
-            <option key={course.id} value={course.id}>
-              {course.title}
-            </option>
-          ))}
-        </select>
-        <Input value={maxUses} onChange={(event) => setMaxUses(event.target.value)} placeholder="Max uses, 0 = unlimited" />
-        <Input type="date" value={validUntil} onChange={(event) => setValidUntil(event.target.value)} />
-        <Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Note" />
+        <AdminField label="Code">
+          <Input value={code} onChange={(event) => setCode(event.target.value)} required />
+        </AdminField>
+        <AdminField label="Discount type">
+          <select
+            className="h-11 w-full rounded-md border border-input px-2 text-sm"
+            value={discountType}
+            onChange={(event) => {
+              if (event.target.value === "percent" || event.target.value === "fixed") setDiscountType(event.target.value);
+            }}
+          >
+            <option value="percent">Percent</option>
+            <option value="fixed">Fixed</option>
+          </select>
+        </AdminField>
+        <AdminField label="Discount">
+          <Input value={discountValue} onChange={(event) => setDiscountValue(event.target.value)} />
+        </AdminField>
+        <AdminField label="Course">
+          <select
+            className="h-11 w-full rounded-md border border-input px-2 text-sm"
+            value={courseId}
+            onChange={(event) => setCourseId(event.target.value)}
+          >
+            <option value="">All courses</option>
+            {courses.map((course) => (
+              <option key={course.id} value={course.id}>
+                {course.title}
+              </option>
+            ))}
+          </select>
+        </AdminField>
+        <AdminField label="Max uses">
+          <Input value={maxUses} onChange={(event) => setMaxUses(event.target.value)} placeholder="0 = unlimited" />
+        </AdminField>
+        <AdminField label="Valid until">
+          <Input type="date" value={validUntil} onChange={(event) => setValidUntil(event.target.value)} />
+        </AdminField>
+        <AdminField label="Note">
+          <Input value={note} onChange={(event) => setNote(event.target.value)} />
+        </AdminField>
         <Button type="submit">Create promo</Button>
       </form>
       <ul className="mt-4 space-y-2">

@@ -31,7 +31,6 @@ import { Route as AdminLoginIndexRouteImport } from './routes/admin-login/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAddAdmitsRouteImport } from './routes/admin/add-admits'
 import { Route as AdminAssignmentsRouteImport } from './routes/admin/assignments'
-import { Route as AdminCertificatesRouteImport } from './routes/admin/certificates'
 import { Route as AdminCodeArenaRouteImport } from './routes/admin/code-arena'
 import { Route as AdminCoursesRouteImport } from './routes/admin/courses'
 import { Route as AdminCreateCourseRouteImport } from './routes/admin/create-course'
@@ -63,6 +62,9 @@ import { Route as UHandleRouteImport } from './routes/u.$handle'
 import { Route as AdminCatalogIndexRouteImport } from './routes/admin/catalog.index'
 import { Route as AdminCatalogIdRouteImport } from './routes/admin/catalog.$id'
 import { Route as AdminCatalogNewRouteImport } from './routes/admin/catalog.new'
+import { Route as AdminQuestionBankIndexRouteImport } from './routes/admin/question-bank/index'
+import { Route as AdminQuestionBankResultsRouteImport } from './routes/admin/question-bank/results'
+import { Route as AdminQuestionBankSectionsRouteImport } from './routes/admin/question-bank/sections'
 import { Route as AdminResetIndexRouteImport } from './routes/admin/reset.index'
 import { Route as AdminResetTokenRouteImport } from './routes/admin/reset.$token'
 import { Route as CompeteCampusIndexRouteImport } from './routes/compete/campus/index'
@@ -80,6 +82,8 @@ import { Route as LearnMentorshipsIndexRouteImport } from './routes/learn/mentor
 import { Route as LearnMentorshipsSlugRouteImport } from './routes/learn/mentorships/$slug'
 import { Route as LearnWorkshopsIndexRouteImport } from './routes/learn/workshops/index'
 import { Route as LearnWorkshopsSlugRouteImport } from './routes/learn/workshops/$slug'
+import { Route as PracticeBankIndexRouteImport } from './routes/practice/bank/index'
+import { Route as PracticeBankTestIdRouteImport } from './routes/practice/bank/$testId'
 import { Route as PracticeCodingIndexRouteImport } from './routes/practice/coding/index'
 import { Route as PracticeCodingSlugRouteImport } from './routes/practice/coding/$slug'
 import { Route as PracticeHiringIndexRouteImport } from './routes/practice/hiring/index'
@@ -97,8 +101,25 @@ import { Route as ResourcesCodingSlugRouteImport } from './routes/resources/codi
 import { Route as ShareCoursesIdRouteImport } from './routes/share/courses.$id'
 import { Route as AdminCourseIdBuilderRouteImport } from './routes/admin/course.$id.builder'
 import { Route as AdminCourseIdPreviewRouteImport } from './routes/admin/course.$id.preview'
+import { Route as AdminQuestionBankModulesIndexRouteImport } from './routes/admin/question-bank/modules.index'
+import { Route as AdminQuestionBankModulesIdRouteImport } from './routes/admin/question-bank/modules.$id'
+import { Route as AdminQuestionBankTestsIndexRouteImport } from './routes/admin/question-bank/tests.index'
+import { Route as AdminQuestionBankTestsIdRouteImport } from './routes/admin/question-bank/tests.$id'
+import { Route as AdminQuestionBankTestsNewRouteImport } from './routes/admin/question-bank/tests.new'
+import { Route as CompeteCampusSlugIndexRouteImport } from './routes/compete/campus/$slug.index'
+import { Route as CompeteCampusSlugRegisterRouteImport } from './routes/compete/campus/$slug.register'
+import { Route as CompeteCompetitionsSlugIndexRouteImport } from './routes/compete/competitions/$slug.index'
+import { Route as CompeteCompetitionsSlugRegisterRouteImport } from './routes/compete/competitions/$slug.register'
+import { Route as CompeteHackathonsSlugIndexRouteImport } from './routes/compete/hackathons/$slug.index'
+import { Route as CompeteHackathonsSlugRegisterRouteImport } from './routes/compete/hackathons/$slug.register'
+import { Route as CompeteHackathonsSlugSubmitRouteImport } from './routes/compete/hackathons/$slug.submit'
+import { Route as CompeteHackathonsSlugTeamRouteImport } from './routes/compete/hackathons/$slug.team'
 import { Route as LearnCoursesSlugIndexRouteImport } from './routes/learn/courses/$slug.index'
 import { Route as LearnCoursesSlugLearnRouteImport } from './routes/learn/courses/$slug.learn'
+import { Route as LearnWorkshopsSlugIndexRouteImport } from './routes/learn/workshops/$slug.index'
+import { Route as LearnWorkshopsSlugRegisterRouteImport } from './routes/learn/workshops/$slug.register'
+import { Route as PracticeBankAttemptAttemptIdRouteImport } from './routes/practice/bank/attempt.$attemptId'
+import { Route as PracticeBankResultAttemptIdRouteImport } from './routes/practice/bank/result.$attemptId'
 import { Route as PracticeCodingSlugIndexRouteImport } from './routes/practice/coding/$slug.index'
 import { Route as PracticeCodingSlugSolveRouteImport } from './routes/practice/coding/$slug.solve'
 import { Route as PracticeHiringSlugIndexRouteImport } from './routes/practice/hiring/$slug.index'
@@ -111,6 +132,7 @@ import { Route as ResourcesArticlesSlugIndexRouteImport } from './routes/resourc
 import { Route as ResourcesArticlesSlugReadRouteImport } from './routes/resources/articles/$slug.read'
 import { Route as ResourcesCodingSlugIndexRouteImport } from './routes/resources/coding/$slug.index'
 import { Route as ResourcesCodingSlugSolveRouteImport } from './routes/resources/coding/$slug.solve'
+import { Route as LearnCoursesSlugPagesPageRouteImport } from './routes/learn/courses/$slug.pages.$page'
 import { Route as PracticeHiringSlugInterviewsRoundIdRouteImport } from './routes/practice/hiring/$slug.interviews.$roundId'
 import { Route as PracticeHiringSlugTestsRoundIdRouteImport } from './routes/practice/hiring/$slug.tests.$roundId'
 
@@ -205,9 +227,9 @@ const TermsRoute = TermsRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLoginIndexRoute = AdminLoginIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminLoginRoute,
+  id: '/admin-login/',
+  path: '/admin-login/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
@@ -222,11 +244,6 @@ const AdminAddAdmitsRoute = AdminAddAdmitsRouteImport.update({
 const AdminAssignmentsRoute = AdminAssignmentsRouteImport.update({
   id: '/admin/assignments',
   path: '/admin/assignments',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminCertificatesRoute = AdminCertificatesRouteImport.update({
-  id: '/admin/certificates',
-  path: '/admin/certificates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminCodeArenaRoute = AdminCodeArenaRouteImport.update({
@@ -384,6 +401,23 @@ const AdminCatalogNewRoute = AdminCatalogNewRouteImport.update({
   path: '/admin/catalog/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminQuestionBankIndexRoute = AdminQuestionBankIndexRouteImport.update({
+  id: '/admin/question-bank/',
+  path: '/admin/question-bank/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminQuestionBankResultsRoute =
+  AdminQuestionBankResultsRouteImport.update({
+    id: '/admin/question-bank/results',
+    path: '/admin/question-bank/results',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdminQuestionBankSectionsRoute =
+  AdminQuestionBankSectionsRouteImport.update({
+    id: '/admin/question-bank/sections',
+    path: '/admin/question-bank/sections',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AdminResetIndexRoute = AdminResetIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -468,6 +502,16 @@ const LearnWorkshopsIndexRoute = LearnWorkshopsIndexRouteImport.update({
 const LearnWorkshopsSlugRoute = LearnWorkshopsSlugRouteImport.update({
   id: '/learn/workshops/$slug',
   path: '/learn/workshops/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeBankIndexRoute = PracticeBankIndexRouteImport.update({
+  id: '/practice/bank/',
+  path: '/practice/bank/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeBankTestIdRoute = PracticeBankTestIdRouteImport.update({
+  id: '/practice/bank/$testId',
+  path: '/practice/bank/$testId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PracticeCodingIndexRoute = PracticeCodingIndexRouteImport.update({
@@ -555,6 +599,83 @@ const AdminCourseIdPreviewRoute = AdminCourseIdPreviewRouteImport.update({
   path: '/admin/course/$id/preview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminQuestionBankModulesIndexRoute =
+  AdminQuestionBankModulesIndexRouteImport.update({
+    id: '/admin/question-bank/modules/',
+    path: '/admin/question-bank/modules/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdminQuestionBankModulesIdRoute =
+  AdminQuestionBankModulesIdRouteImport.update({
+    id: '/admin/question-bank/modules/$id',
+    path: '/admin/question-bank/modules/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdminQuestionBankTestsIndexRoute =
+  AdminQuestionBankTestsIndexRouteImport.update({
+    id: '/admin/question-bank/tests/',
+    path: '/admin/question-bank/tests/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdminQuestionBankTestsIdRoute =
+  AdminQuestionBankTestsIdRouteImport.update({
+    id: '/admin/question-bank/tests/$id',
+    path: '/admin/question-bank/tests/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdminQuestionBankTestsNewRoute =
+  AdminQuestionBankTestsNewRouteImport.update({
+    id: '/admin/question-bank/tests/new',
+    path: '/admin/question-bank/tests/new',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CompeteCampusSlugIndexRoute = CompeteCampusSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CompeteCampusSlugRoute,
+} as any)
+const CompeteCampusSlugRegisterRoute =
+  CompeteCampusSlugRegisterRouteImport.update({
+    id: '/register',
+    path: '/register',
+    getParentRoute: () => CompeteCampusSlugRoute,
+  } as any)
+const CompeteCompetitionsSlugIndexRoute =
+  CompeteCompetitionsSlugIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => CompeteCompetitionsSlugRoute,
+  } as any)
+const CompeteCompetitionsSlugRegisterRoute =
+  CompeteCompetitionsSlugRegisterRouteImport.update({
+    id: '/register',
+    path: '/register',
+    getParentRoute: () => CompeteCompetitionsSlugRoute,
+  } as any)
+const CompeteHackathonsSlugIndexRoute =
+  CompeteHackathonsSlugIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => CompeteHackathonsSlugRoute,
+  } as any)
+const CompeteHackathonsSlugRegisterRoute =
+  CompeteHackathonsSlugRegisterRouteImport.update({
+    id: '/register',
+    path: '/register',
+    getParentRoute: () => CompeteHackathonsSlugRoute,
+  } as any)
+const CompeteHackathonsSlugSubmitRoute =
+  CompeteHackathonsSlugSubmitRouteImport.update({
+    id: '/submit',
+    path: '/submit',
+    getParentRoute: () => CompeteHackathonsSlugRoute,
+  } as any)
+const CompeteHackathonsSlugTeamRoute =
+  CompeteHackathonsSlugTeamRouteImport.update({
+    id: '/team',
+    path: '/team',
+    getParentRoute: () => CompeteHackathonsSlugRoute,
+  } as any)
 const LearnCoursesSlugIndexRoute = LearnCoursesSlugIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -565,6 +686,29 @@ const LearnCoursesSlugLearnRoute = LearnCoursesSlugLearnRouteImport.update({
   path: '/learn',
   getParentRoute: () => LearnCoursesSlugRoute,
 } as any)
+const LearnWorkshopsSlugIndexRoute = LearnWorkshopsSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LearnWorkshopsSlugRoute,
+} as any)
+const LearnWorkshopsSlugRegisterRoute =
+  LearnWorkshopsSlugRegisterRouteImport.update({
+    id: '/register',
+    path: '/register',
+    getParentRoute: () => LearnWorkshopsSlugRoute,
+  } as any)
+const PracticeBankAttemptAttemptIdRoute =
+  PracticeBankAttemptAttemptIdRouteImport.update({
+    id: '/practice/bank/attempt/$attemptId',
+    path: '/practice/bank/attempt/$attemptId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PracticeBankResultAttemptIdRoute =
+  PracticeBankResultAttemptIdRouteImport.update({
+    id: '/practice/bank/result/$attemptId',
+    path: '/practice/bank/result/$attemptId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PracticeCodingSlugIndexRoute = PracticeCodingSlugIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -630,6 +774,12 @@ const ResourcesCodingSlugSolveRoute =
     path: '/solve',
     getParentRoute: () => ResourcesCodingSlugRoute,
   } as any)
+const LearnCoursesSlugPagesPageRoute =
+  LearnCoursesSlugPagesPageRouteImport.update({
+    id: '/pages/$page',
+    path: '/pages/$page',
+    getParentRoute: () => LearnCoursesSlugRoute,
+  } as any)
 const PracticeHiringSlugInterviewsRoundIdRoute =
   PracticeHiringSlugInterviewsRoundIdRouteImport.update({
     id: '/interviews/$roundId',
@@ -664,7 +814,6 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/admin/add-admits': typeof AdminAddAdmitsRoute
   '/admin/assignments': typeof AdminAssignmentsRoute
-  '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/code-arena': typeof AdminCodeArenaRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/create-course': typeof AdminCreateCourseRoute
@@ -697,15 +846,18 @@ export interface FileRoutesByFullPath {
   '/resources/': typeof ResourcesIndexRoute
   '/admin/catalog/$id': typeof AdminCatalogIdRoute
   '/admin/catalog/new': typeof AdminCatalogNewRoute
+  '/admin/question-bank/results': typeof AdminQuestionBankResultsRoute
+  '/admin/question-bank/sections': typeof AdminQuestionBankSectionsRoute
   '/admin/reset/$token': typeof AdminResetTokenRoute
-  '/compete/campus/$slug': typeof CompeteCampusSlugRoute
-  '/compete/competitions/$slug': typeof CompeteCompetitionsSlugRoute
-  '/compete/hackathons/$slug': typeof CompeteHackathonsSlugRoute
+  '/compete/campus/$slug': typeof CompeteCampusSlugRouteWithChildren
+  '/compete/competitions/$slug': typeof CompeteCompetitionsSlugRouteWithChildren
+  '/compete/hackathons/$slug': typeof CompeteHackathonsSlugRouteWithChildren
   '/dashboard/catalog/$': typeof DashboardCatalogSplatRoute
   '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/learn/live/$slug': typeof LearnLiveSlugRoute
   '/learn/mentorships/$slug': typeof LearnMentorshipsSlugRoute
-  '/learn/workshops/$slug': typeof LearnWorkshopsSlugRoute
+  '/learn/workshops/$slug': typeof LearnWorkshopsSlugRouteWithChildren
+  '/practice/bank/$testId': typeof PracticeBankTestIdRoute
   '/practice/coding/$slug': typeof PracticeCodingSlugRouteWithChildren
   '/practice/hiring/$slug': typeof PracticeHiringSlugRouteWithChildren
   '/practice/interviews/$slug': typeof PracticeInterviewsSlugRoute
@@ -715,6 +867,7 @@ export interface FileRoutesByFullPath {
   '/resources/coding/$slug': typeof ResourcesCodingSlugRouteWithChildren
   '/share/courses/$id': typeof ShareCoursesIdRoute
   '/admin/catalog/': typeof AdminCatalogIndexRoute
+  '/admin/question-bank/': typeof AdminQuestionBankIndexRoute
   '/admin/reset/': typeof AdminResetIndexRoute
   '/compete/campus/': typeof CompeteCampusIndexRoute
   '/compete/competitions/': typeof CompeteCompetitionsIndexRoute
@@ -723,6 +876,7 @@ export interface FileRoutesByFullPath {
   '/learn/live/': typeof LearnLiveIndexRoute
   '/learn/mentorships/': typeof LearnMentorshipsIndexRoute
   '/learn/workshops/': typeof LearnWorkshopsIndexRoute
+  '/practice/bank/': typeof PracticeBankIndexRoute
   '/practice/coding/': typeof PracticeCodingIndexRoute
   '/practice/hiring/': typeof PracticeHiringIndexRoute
   '/practice/interviews/': typeof PracticeInterviewsIndexRoute
@@ -732,20 +886,38 @@ export interface FileRoutesByFullPath {
   '/resources/coding/': typeof ResourcesCodingIndexRoute
   '/admin/course/$id/builder': typeof AdminCourseIdBuilderRoute
   '/admin/course/$id/preview': typeof AdminCourseIdPreviewRoute
+  '/admin/question-bank/modules/$id': typeof AdminQuestionBankModulesIdRoute
+  '/admin/question-bank/tests/$id': typeof AdminQuestionBankTestsIdRoute
+  '/admin/question-bank/tests/new': typeof AdminQuestionBankTestsNewRoute
+  '/compete/campus/$slug/register': typeof CompeteCampusSlugRegisterRoute
+  '/compete/competitions/$slug/register': typeof CompeteCompetitionsSlugRegisterRoute
+  '/compete/hackathons/$slug/register': typeof CompeteHackathonsSlugRegisterRoute
+  '/compete/hackathons/$slug/submit': typeof CompeteHackathonsSlugSubmitRoute
+  '/compete/hackathons/$slug/team': typeof CompeteHackathonsSlugTeamRoute
   '/learn/courses/$slug/learn': typeof LearnCoursesSlugLearnRoute
+  '/learn/workshops/$slug/register': typeof LearnWorkshopsSlugRegisterRoute
+  '/practice/bank/attempt/$attemptId': typeof PracticeBankAttemptAttemptIdRoute
+  '/practice/bank/result/$attemptId': typeof PracticeBankResultAttemptIdRoute
   '/practice/coding/$slug/solve': typeof PracticeCodingSlugSolveRoute
   '/practice/hiring/$slug/play': typeof PracticeHiringSlugPlayRoute
   '/practice/skills/$slug/play': typeof PracticeSkillsSlugPlayRoute
   '/practice/tests/$slug/attempt': typeof PracticeTestsSlugAttemptRoute
   '/resources/articles/$slug/read': typeof ResourcesArticlesSlugReadRoute
   '/resources/coding/$slug/solve': typeof ResourcesCodingSlugSolveRoute
+  '/admin/question-bank/modules/': typeof AdminQuestionBankModulesIndexRoute
+  '/admin/question-bank/tests/': typeof AdminQuestionBankTestsIndexRoute
+  '/compete/campus/$slug/': typeof CompeteCampusSlugIndexRoute
+  '/compete/competitions/$slug/': typeof CompeteCompetitionsSlugIndexRoute
+  '/compete/hackathons/$slug/': typeof CompeteHackathonsSlugIndexRoute
   '/learn/courses/$slug/': typeof LearnCoursesSlugIndexRoute
+  '/learn/workshops/$slug/': typeof LearnWorkshopsSlugIndexRoute
   '/practice/coding/$slug/': typeof PracticeCodingSlugIndexRoute
   '/practice/hiring/$slug/': typeof PracticeHiringSlugIndexRoute
   '/practice/skills/$slug/': typeof PracticeSkillsSlugIndexRoute
   '/practice/tests/$slug/': typeof PracticeTestsSlugIndexRoute
   '/resources/articles/$slug/': typeof ResourcesArticlesSlugIndexRoute
   '/resources/coding/$slug/': typeof ResourcesCodingSlugIndexRoute
+  '/learn/courses/$slug/pages/$page': typeof LearnCoursesSlugPagesPageRoute
   '/practice/hiring/$slug/interviews/$roundId': typeof PracticeHiringSlugInterviewsRoundIdRoute
   '/practice/hiring/$slug/tests/$roundId': typeof PracticeHiringSlugTestsRoundIdRoute
 }
@@ -770,7 +942,6 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/admin/add-admits': typeof AdminAddAdmitsRoute
   '/admin/assignments': typeof AdminAssignmentsRoute
-  '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/code-arena': typeof AdminCodeArenaRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/create-course': typeof AdminCreateCourseRoute
@@ -802,17 +973,17 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesIndexRoute
   '/admin/catalog/$id': typeof AdminCatalogIdRoute
   '/admin/catalog/new': typeof AdminCatalogNewRoute
+  '/admin/question-bank/results': typeof AdminQuestionBankResultsRoute
+  '/admin/question-bank/sections': typeof AdminQuestionBankSectionsRoute
   '/admin/reset/$token': typeof AdminResetTokenRoute
-  '/compete/campus/$slug': typeof CompeteCampusSlugRoute
-  '/compete/competitions/$slug': typeof CompeteCompetitionsSlugRoute
-  '/compete/hackathons/$slug': typeof CompeteHackathonsSlugRoute
   '/dashboard/catalog/$': typeof DashboardCatalogSplatRoute
   '/learn/live/$slug': typeof LearnLiveSlugRoute
   '/learn/mentorships/$slug': typeof LearnMentorshipsSlugRoute
-  '/learn/workshops/$slug': typeof LearnWorkshopsSlugRoute
+  '/practice/bank/$testId': typeof PracticeBankTestIdRoute
   '/practice/interviews/$slug': typeof PracticeInterviewsSlugRoute
   '/share/courses/$id': typeof ShareCoursesIdRoute
   '/admin/catalog': typeof AdminCatalogIndexRoute
+  '/admin/question-bank': typeof AdminQuestionBankIndexRoute
   '/admin/reset': typeof AdminResetIndexRoute
   '/compete/campus': typeof CompeteCampusIndexRoute
   '/compete/competitions': typeof CompeteCompetitionsIndexRoute
@@ -821,6 +992,7 @@ export interface FileRoutesByTo {
   '/learn/live': typeof LearnLiveIndexRoute
   '/learn/mentorships': typeof LearnMentorshipsIndexRoute
   '/learn/workshops': typeof LearnWorkshopsIndexRoute
+  '/practice/bank': typeof PracticeBankIndexRoute
   '/practice/coding': typeof PracticeCodingIndexRoute
   '/practice/hiring': typeof PracticeHiringIndexRoute
   '/practice/interviews': typeof PracticeInterviewsIndexRoute
@@ -830,20 +1002,38 @@ export interface FileRoutesByTo {
   '/resources/coding': typeof ResourcesCodingIndexRoute
   '/admin/course/$id/builder': typeof AdminCourseIdBuilderRoute
   '/admin/course/$id/preview': typeof AdminCourseIdPreviewRoute
+  '/admin/question-bank/modules/$id': typeof AdminQuestionBankModulesIdRoute
+  '/admin/question-bank/tests/$id': typeof AdminQuestionBankTestsIdRoute
+  '/admin/question-bank/tests/new': typeof AdminQuestionBankTestsNewRoute
+  '/compete/campus/$slug/register': typeof CompeteCampusSlugRegisterRoute
+  '/compete/competitions/$slug/register': typeof CompeteCompetitionsSlugRegisterRoute
+  '/compete/hackathons/$slug/register': typeof CompeteHackathonsSlugRegisterRoute
+  '/compete/hackathons/$slug/submit': typeof CompeteHackathonsSlugSubmitRoute
+  '/compete/hackathons/$slug/team': typeof CompeteHackathonsSlugTeamRoute
   '/learn/courses/$slug/learn': typeof LearnCoursesSlugLearnRoute
+  '/learn/workshops/$slug/register': typeof LearnWorkshopsSlugRegisterRoute
+  '/practice/bank/attempt/$attemptId': typeof PracticeBankAttemptAttemptIdRoute
+  '/practice/bank/result/$attemptId': typeof PracticeBankResultAttemptIdRoute
   '/practice/coding/$slug/solve': typeof PracticeCodingSlugSolveRoute
   '/practice/hiring/$slug/play': typeof PracticeHiringSlugPlayRoute
   '/practice/skills/$slug/play': typeof PracticeSkillsSlugPlayRoute
   '/practice/tests/$slug/attempt': typeof PracticeTestsSlugAttemptRoute
   '/resources/articles/$slug/read': typeof ResourcesArticlesSlugReadRoute
   '/resources/coding/$slug/solve': typeof ResourcesCodingSlugSolveRoute
+  '/admin/question-bank/modules': typeof AdminQuestionBankModulesIndexRoute
+  '/admin/question-bank/tests': typeof AdminQuestionBankTestsIndexRoute
+  '/compete/campus/$slug': typeof CompeteCampusSlugIndexRoute
+  '/compete/competitions/$slug': typeof CompeteCompetitionsSlugIndexRoute
+  '/compete/hackathons/$slug': typeof CompeteHackathonsSlugIndexRoute
   '/learn/courses/$slug': typeof LearnCoursesSlugIndexRoute
+  '/learn/workshops/$slug': typeof LearnWorkshopsSlugIndexRoute
   '/practice/coding/$slug': typeof PracticeCodingSlugIndexRoute
   '/practice/hiring/$slug': typeof PracticeHiringSlugIndexRoute
   '/practice/skills/$slug': typeof PracticeSkillsSlugIndexRoute
   '/practice/tests/$slug': typeof PracticeTestsSlugIndexRoute
   '/resources/articles/$slug': typeof ResourcesArticlesSlugIndexRoute
   '/resources/coding/$slug': typeof ResourcesCodingSlugIndexRoute
+  '/learn/courses/$slug/pages/$page': typeof LearnCoursesSlugPagesPageRoute
   '/practice/hiring/$slug/interviews/$roundId': typeof PracticeHiringSlugInterviewsRoundIdRoute
   '/practice/hiring/$slug/tests/$roundId': typeof PracticeHiringSlugTestsRoundIdRoute
 }
@@ -869,7 +1059,6 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/admin/add-admits': typeof AdminAddAdmitsRoute
   '/admin/assignments': typeof AdminAssignmentsRoute
-  '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/code-arena': typeof AdminCodeArenaRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/create-course': typeof AdminCreateCourseRoute
@@ -902,15 +1091,18 @@ export interface FileRoutesById {
   '/resources/': typeof ResourcesIndexRoute
   '/admin/catalog/$id': typeof AdminCatalogIdRoute
   '/admin/catalog/new': typeof AdminCatalogNewRoute
+  '/admin/question-bank/results': typeof AdminQuestionBankResultsRoute
+  '/admin/question-bank/sections': typeof AdminQuestionBankSectionsRoute
   '/admin/reset/$token': typeof AdminResetTokenRoute
-  '/compete/campus/$slug': typeof CompeteCampusSlugRoute
-  '/compete/competitions/$slug': typeof CompeteCompetitionsSlugRoute
-  '/compete/hackathons/$slug': typeof CompeteHackathonsSlugRoute
+  '/compete/campus/$slug': typeof CompeteCampusSlugRouteWithChildren
+  '/compete/competitions/$slug': typeof CompeteCompetitionsSlugRouteWithChildren
+  '/compete/hackathons/$slug': typeof CompeteHackathonsSlugRouteWithChildren
   '/dashboard/catalog/$': typeof DashboardCatalogSplatRoute
   '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/learn/live/$slug': typeof LearnLiveSlugRoute
   '/learn/mentorships/$slug': typeof LearnMentorshipsSlugRoute
-  '/learn/workshops/$slug': typeof LearnWorkshopsSlugRoute
+  '/learn/workshops/$slug': typeof LearnWorkshopsSlugRouteWithChildren
+  '/practice/bank/$testId': typeof PracticeBankTestIdRoute
   '/practice/coding/$slug': typeof PracticeCodingSlugRouteWithChildren
   '/practice/hiring/$slug': typeof PracticeHiringSlugRouteWithChildren
   '/practice/interviews/$slug': typeof PracticeInterviewsSlugRoute
@@ -920,6 +1112,7 @@ export interface FileRoutesById {
   '/resources/coding/$slug': typeof ResourcesCodingSlugRouteWithChildren
   '/share/courses/$id': typeof ShareCoursesIdRoute
   '/admin/catalog/': typeof AdminCatalogIndexRoute
+  '/admin/question-bank/': typeof AdminQuestionBankIndexRoute
   '/admin/reset/': typeof AdminResetIndexRoute
   '/compete/campus/': typeof CompeteCampusIndexRoute
   '/compete/competitions/': typeof CompeteCompetitionsIndexRoute
@@ -928,6 +1121,7 @@ export interface FileRoutesById {
   '/learn/live/': typeof LearnLiveIndexRoute
   '/learn/mentorships/': typeof LearnMentorshipsIndexRoute
   '/learn/workshops/': typeof LearnWorkshopsIndexRoute
+  '/practice/bank/': typeof PracticeBankIndexRoute
   '/practice/coding/': typeof PracticeCodingIndexRoute
   '/practice/hiring/': typeof PracticeHiringIndexRoute
   '/practice/interviews/': typeof PracticeInterviewsIndexRoute
@@ -937,20 +1131,38 @@ export interface FileRoutesById {
   '/resources/coding/': typeof ResourcesCodingIndexRoute
   '/admin/course/$id/builder': typeof AdminCourseIdBuilderRoute
   '/admin/course/$id/preview': typeof AdminCourseIdPreviewRoute
+  '/admin/question-bank/modules/$id': typeof AdminQuestionBankModulesIdRoute
+  '/admin/question-bank/tests/$id': typeof AdminQuestionBankTestsIdRoute
+  '/admin/question-bank/tests/new': typeof AdminQuestionBankTestsNewRoute
+  '/compete/campus/$slug/register': typeof CompeteCampusSlugRegisterRoute
+  '/compete/competitions/$slug/register': typeof CompeteCompetitionsSlugRegisterRoute
+  '/compete/hackathons/$slug/register': typeof CompeteHackathonsSlugRegisterRoute
+  '/compete/hackathons/$slug/submit': typeof CompeteHackathonsSlugSubmitRoute
+  '/compete/hackathons/$slug/team': typeof CompeteHackathonsSlugTeamRoute
   '/learn/courses/$slug/learn': typeof LearnCoursesSlugLearnRoute
+  '/learn/workshops/$slug/register': typeof LearnWorkshopsSlugRegisterRoute
+  '/practice/bank/attempt/$attemptId': typeof PracticeBankAttemptAttemptIdRoute
+  '/practice/bank/result/$attemptId': typeof PracticeBankResultAttemptIdRoute
   '/practice/coding/$slug/solve': typeof PracticeCodingSlugSolveRoute
   '/practice/hiring/$slug/play': typeof PracticeHiringSlugPlayRoute
   '/practice/skills/$slug/play': typeof PracticeSkillsSlugPlayRoute
   '/practice/tests/$slug/attempt': typeof PracticeTestsSlugAttemptRoute
   '/resources/articles/$slug/read': typeof ResourcesArticlesSlugReadRoute
   '/resources/coding/$slug/solve': typeof ResourcesCodingSlugSolveRoute
+  '/admin/question-bank/modules/': typeof AdminQuestionBankModulesIndexRoute
+  '/admin/question-bank/tests/': typeof AdminQuestionBankTestsIndexRoute
+  '/compete/campus/$slug/': typeof CompeteCampusSlugIndexRoute
+  '/compete/competitions/$slug/': typeof CompeteCompetitionsSlugIndexRoute
+  '/compete/hackathons/$slug/': typeof CompeteHackathonsSlugIndexRoute
   '/learn/courses/$slug/': typeof LearnCoursesSlugIndexRoute
+  '/learn/workshops/$slug/': typeof LearnWorkshopsSlugIndexRoute
   '/practice/coding/$slug/': typeof PracticeCodingSlugIndexRoute
   '/practice/hiring/$slug/': typeof PracticeHiringSlugIndexRoute
   '/practice/skills/$slug/': typeof PracticeSkillsSlugIndexRoute
   '/practice/tests/$slug/': typeof PracticeTestsSlugIndexRoute
   '/resources/articles/$slug/': typeof ResourcesArticlesSlugIndexRoute
   '/resources/coding/$slug/': typeof ResourcesCodingSlugIndexRoute
+  '/learn/courses/$slug/pages/$page': typeof LearnCoursesSlugPagesPageRoute
   '/practice/hiring/$slug/interviews/$roundId': typeof PracticeHiringSlugInterviewsRoundIdRoute
   '/practice/hiring/$slug/tests/$roundId': typeof PracticeHiringSlugTestsRoundIdRoute
 }
@@ -977,7 +1189,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin/add-admits'
     | '/admin/assignments'
-    | '/admin/certificates'
     | '/admin/code-arena'
     | '/admin/courses'
     | '/admin/create-course'
@@ -1010,6 +1221,8 @@ export interface FileRouteTypes {
     | '/resources/'
     | '/admin/catalog/$id'
     | '/admin/catalog/new'
+    | '/admin/question-bank/results'
+    | '/admin/question-bank/sections'
     | '/admin/reset/$token'
     | '/compete/campus/$slug'
     | '/compete/competitions/$slug'
@@ -1019,6 +1232,7 @@ export interface FileRouteTypes {
     | '/learn/live/$slug'
     | '/learn/mentorships/$slug'
     | '/learn/workshops/$slug'
+    | '/practice/bank/$testId'
     | '/practice/coding/$slug'
     | '/practice/hiring/$slug'
     | '/practice/interviews/$slug'
@@ -1028,6 +1242,7 @@ export interface FileRouteTypes {
     | '/resources/coding/$slug'
     | '/share/courses/$id'
     | '/admin/catalog/'
+    | '/admin/question-bank/'
     | '/admin/reset/'
     | '/compete/campus/'
     | '/compete/competitions/'
@@ -1036,6 +1251,7 @@ export interface FileRouteTypes {
     | '/learn/live/'
     | '/learn/mentorships/'
     | '/learn/workshops/'
+    | '/practice/bank/'
     | '/practice/coding/'
     | '/practice/hiring/'
     | '/practice/interviews/'
@@ -1045,20 +1261,38 @@ export interface FileRouteTypes {
     | '/resources/coding/'
     | '/admin/course/$id/builder'
     | '/admin/course/$id/preview'
+    | '/admin/question-bank/modules/$id'
+    | '/admin/question-bank/tests/$id'
+    | '/admin/question-bank/tests/new'
+    | '/compete/campus/$slug/register'
+    | '/compete/competitions/$slug/register'
+    | '/compete/hackathons/$slug/register'
+    | '/compete/hackathons/$slug/submit'
+    | '/compete/hackathons/$slug/team'
     | '/learn/courses/$slug/learn'
+    | '/learn/workshops/$slug/register'
+    | '/practice/bank/attempt/$attemptId'
+    | '/practice/bank/result/$attemptId'
     | '/practice/coding/$slug/solve'
     | '/practice/hiring/$slug/play'
     | '/practice/skills/$slug/play'
     | '/practice/tests/$slug/attempt'
     | '/resources/articles/$slug/read'
     | '/resources/coding/$slug/solve'
+    | '/admin/question-bank/modules/'
+    | '/admin/question-bank/tests/'
+    | '/compete/campus/$slug/'
+    | '/compete/competitions/$slug/'
+    | '/compete/hackathons/$slug/'
     | '/learn/courses/$slug/'
+    | '/learn/workshops/$slug/'
     | '/practice/coding/$slug/'
     | '/practice/hiring/$slug/'
     | '/practice/skills/$slug/'
     | '/practice/tests/$slug/'
     | '/resources/articles/$slug/'
     | '/resources/coding/$slug/'
+    | '/learn/courses/$slug/pages/$page'
     | '/practice/hiring/$slug/interviews/$roundId'
     | '/practice/hiring/$slug/tests/$roundId'
   fileRoutesByTo: FileRoutesByTo
@@ -1083,7 +1317,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin/add-admits'
     | '/admin/assignments'
-    | '/admin/certificates'
     | '/admin/code-arena'
     | '/admin/courses'
     | '/admin/create-course'
@@ -1115,17 +1348,17 @@ export interface FileRouteTypes {
     | '/resources'
     | '/admin/catalog/$id'
     | '/admin/catalog/new'
+    | '/admin/question-bank/results'
+    | '/admin/question-bank/sections'
     | '/admin/reset/$token'
-    | '/compete/campus/$slug'
-    | '/compete/competitions/$slug'
-    | '/compete/hackathons/$slug'
     | '/dashboard/catalog/$'
     | '/learn/live/$slug'
     | '/learn/mentorships/$slug'
-    | '/learn/workshops/$slug'
+    | '/practice/bank/$testId'
     | '/practice/interviews/$slug'
     | '/share/courses/$id'
     | '/admin/catalog'
+    | '/admin/question-bank'
     | '/admin/reset'
     | '/compete/campus'
     | '/compete/competitions'
@@ -1134,6 +1367,7 @@ export interface FileRouteTypes {
     | '/learn/live'
     | '/learn/mentorships'
     | '/learn/workshops'
+    | '/practice/bank'
     | '/practice/coding'
     | '/practice/hiring'
     | '/practice/interviews'
@@ -1143,20 +1377,38 @@ export interface FileRouteTypes {
     | '/resources/coding'
     | '/admin/course/$id/builder'
     | '/admin/course/$id/preview'
+    | '/admin/question-bank/modules/$id'
+    | '/admin/question-bank/tests/$id'
+    | '/admin/question-bank/tests/new'
+    | '/compete/campus/$slug/register'
+    | '/compete/competitions/$slug/register'
+    | '/compete/hackathons/$slug/register'
+    | '/compete/hackathons/$slug/submit'
+    | '/compete/hackathons/$slug/team'
     | '/learn/courses/$slug/learn'
+    | '/learn/workshops/$slug/register'
+    | '/practice/bank/attempt/$attemptId'
+    | '/practice/bank/result/$attemptId'
     | '/practice/coding/$slug/solve'
     | '/practice/hiring/$slug/play'
     | '/practice/skills/$slug/play'
     | '/practice/tests/$slug/attempt'
     | '/resources/articles/$slug/read'
     | '/resources/coding/$slug/solve'
+    | '/admin/question-bank/modules'
+    | '/admin/question-bank/tests'
+    | '/compete/campus/$slug'
+    | '/compete/competitions/$slug'
+    | '/compete/hackathons/$slug'
     | '/learn/courses/$slug'
+    | '/learn/workshops/$slug'
     | '/practice/coding/$slug'
     | '/practice/hiring/$slug'
     | '/practice/skills/$slug'
     | '/practice/tests/$slug'
     | '/resources/articles/$slug'
     | '/resources/coding/$slug'
+    | '/learn/courses/$slug/pages/$page'
     | '/practice/hiring/$slug/interviews/$roundId'
     | '/practice/hiring/$slug/tests/$roundId'
   id:
@@ -1181,7 +1433,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin/add-admits'
     | '/admin/assignments'
-    | '/admin/certificates'
     | '/admin/code-arena'
     | '/admin/courses'
     | '/admin/create-course'
@@ -1214,6 +1465,8 @@ export interface FileRouteTypes {
     | '/resources/'
     | '/admin/catalog/$id'
     | '/admin/catalog/new'
+    | '/admin/question-bank/results'
+    | '/admin/question-bank/sections'
     | '/admin/reset/$token'
     | '/compete/campus/$slug'
     | '/compete/competitions/$slug'
@@ -1223,6 +1476,7 @@ export interface FileRouteTypes {
     | '/learn/live/$slug'
     | '/learn/mentorships/$slug'
     | '/learn/workshops/$slug'
+    | '/practice/bank/$testId'
     | '/practice/coding/$slug'
     | '/practice/hiring/$slug'
     | '/practice/interviews/$slug'
@@ -1232,6 +1486,7 @@ export interface FileRouteTypes {
     | '/resources/coding/$slug'
     | '/share/courses/$id'
     | '/admin/catalog/'
+    | '/admin/question-bank/'
     | '/admin/reset/'
     | '/compete/campus/'
     | '/compete/competitions/'
@@ -1240,6 +1495,7 @@ export interface FileRouteTypes {
     | '/learn/live/'
     | '/learn/mentorships/'
     | '/learn/workshops/'
+    | '/practice/bank/'
     | '/practice/coding/'
     | '/practice/hiring/'
     | '/practice/interviews/'
@@ -1249,20 +1505,38 @@ export interface FileRouteTypes {
     | '/resources/coding/'
     | '/admin/course/$id/builder'
     | '/admin/course/$id/preview'
+    | '/admin/question-bank/modules/$id'
+    | '/admin/question-bank/tests/$id'
+    | '/admin/question-bank/tests/new'
+    | '/compete/campus/$slug/register'
+    | '/compete/competitions/$slug/register'
+    | '/compete/hackathons/$slug/register'
+    | '/compete/hackathons/$slug/submit'
+    | '/compete/hackathons/$slug/team'
     | '/learn/courses/$slug/learn'
+    | '/learn/workshops/$slug/register'
+    | '/practice/bank/attempt/$attemptId'
+    | '/practice/bank/result/$attemptId'
     | '/practice/coding/$slug/solve'
     | '/practice/hiring/$slug/play'
     | '/practice/skills/$slug/play'
     | '/practice/tests/$slug/attempt'
     | '/resources/articles/$slug/read'
     | '/resources/coding/$slug/solve'
+    | '/admin/question-bank/modules/'
+    | '/admin/question-bank/tests/'
+    | '/compete/campus/$slug/'
+    | '/compete/competitions/$slug/'
+    | '/compete/hackathons/$slug/'
     | '/learn/courses/$slug/'
+    | '/learn/workshops/$slug/'
     | '/practice/coding/$slug/'
     | '/practice/hiring/$slug/'
     | '/practice/skills/$slug/'
     | '/practice/tests/$slug/'
     | '/resources/articles/$slug/'
     | '/resources/coding/$slug/'
+    | '/learn/courses/$slug/pages/$page'
     | '/practice/hiring/$slug/interviews/$roundId'
     | '/practice/hiring/$slug/tests/$roundId'
   fileRoutesById: FileRoutesById
@@ -1288,7 +1562,6 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   AdminAddAdmitsRoute: typeof AdminAddAdmitsRoute
   AdminAssignmentsRoute: typeof AdminAssignmentsRoute
-  AdminCertificatesRoute: typeof AdminCertificatesRoute
   AdminCodeArenaRoute: typeof AdminCodeArenaRoute
   AdminCoursesRoute: typeof AdminCoursesRoute
   AdminCreateCourseRoute: typeof AdminCreateCourseRoute
@@ -1312,6 +1585,7 @@ export interface RootRouteChildren {
   MentorApplyRoute: typeof MentorApplyRoute
   ResourcesResumeRoute: typeof ResourcesResumeRoute
   UHandleRoute: typeof UHandleRoute
+  AdminLoginIndexRoute: typeof AdminLoginIndexRoute
   AdminIndexRoute: typeof AdminIndexRoute
   CompeteIndexRoute: typeof CompeteIndexRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
@@ -1320,14 +1594,17 @@ export interface RootRouteChildren {
   ResourcesIndexRoute: typeof ResourcesIndexRoute
   AdminCatalogIdRoute: typeof AdminCatalogIdRoute
   AdminCatalogNewRoute: typeof AdminCatalogNewRoute
-  CompeteCampusSlugRoute: typeof CompeteCampusSlugRoute
-  CompeteCompetitionsSlugRoute: typeof CompeteCompetitionsSlugRoute
-  CompeteHackathonsSlugRoute: typeof CompeteHackathonsSlugRoute
+  AdminQuestionBankResultsRoute: typeof AdminQuestionBankResultsRoute
+  AdminQuestionBankSectionsRoute: typeof AdminQuestionBankSectionsRoute
+  CompeteCampusSlugRoute: typeof CompeteCampusSlugRouteWithChildren
+  CompeteCompetitionsSlugRoute: typeof CompeteCompetitionsSlugRouteWithChildren
+  CompeteHackathonsSlugRoute: typeof CompeteHackathonsSlugRouteWithChildren
   DashboardCatalogSplatRoute: typeof DashboardCatalogSplatRoute
   LearnCoursesSlugRoute: typeof LearnCoursesSlugRouteWithChildren
   LearnLiveSlugRoute: typeof LearnLiveSlugRoute
   LearnMentorshipsSlugRoute: typeof LearnMentorshipsSlugRoute
-  LearnWorkshopsSlugRoute: typeof LearnWorkshopsSlugRoute
+  LearnWorkshopsSlugRoute: typeof LearnWorkshopsSlugRouteWithChildren
+  PracticeBankTestIdRoute: typeof PracticeBankTestIdRoute
   PracticeCodingSlugRoute: typeof PracticeCodingSlugRouteWithChildren
   PracticeHiringSlugRoute: typeof PracticeHiringSlugRouteWithChildren
   PracticeInterviewsSlugRoute: typeof PracticeInterviewsSlugRoute
@@ -1337,6 +1614,7 @@ export interface RootRouteChildren {
   ResourcesCodingSlugRoute: typeof ResourcesCodingSlugRouteWithChildren
   ShareCoursesIdRoute: typeof ShareCoursesIdRoute
   AdminCatalogIndexRoute: typeof AdminCatalogIndexRoute
+  AdminQuestionBankIndexRoute: typeof AdminQuestionBankIndexRoute
   CompeteCampusIndexRoute: typeof CompeteCampusIndexRoute
   CompeteCompetitionsIndexRoute: typeof CompeteCompetitionsIndexRoute
   CompeteHackathonsIndexRoute: typeof CompeteHackathonsIndexRoute
@@ -1344,6 +1622,7 @@ export interface RootRouteChildren {
   LearnLiveIndexRoute: typeof LearnLiveIndexRoute
   LearnMentorshipsIndexRoute: typeof LearnMentorshipsIndexRoute
   LearnWorkshopsIndexRoute: typeof LearnWorkshopsIndexRoute
+  PracticeBankIndexRoute: typeof PracticeBankIndexRoute
   PracticeCodingIndexRoute: typeof PracticeCodingIndexRoute
   PracticeHiringIndexRoute: typeof PracticeHiringIndexRoute
   PracticeInterviewsIndexRoute: typeof PracticeInterviewsIndexRoute
@@ -1353,6 +1632,13 @@ export interface RootRouteChildren {
   ResourcesCodingIndexRoute: typeof ResourcesCodingIndexRoute
   AdminCourseIdBuilderRoute: typeof AdminCourseIdBuilderRoute
   AdminCourseIdPreviewRoute: typeof AdminCourseIdPreviewRoute
+  AdminQuestionBankModulesIdRoute: typeof AdminQuestionBankModulesIdRoute
+  AdminQuestionBankTestsIdRoute: typeof AdminQuestionBankTestsIdRoute
+  AdminQuestionBankTestsNewRoute: typeof AdminQuestionBankTestsNewRoute
+  PracticeBankAttemptAttemptIdRoute: typeof PracticeBankAttemptAttemptIdRoute
+  PracticeBankResultAttemptIdRoute: typeof PracticeBankResultAttemptIdRoute
+  AdminQuestionBankModulesIndexRoute: typeof AdminQuestionBankModulesIndexRoute
+  AdminQuestionBankTestsIndexRoute: typeof AdminQuestionBankTestsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1485,10 +1771,10 @@ declare module '@tanstack/react-router' {
     }
     '/admin-login/': {
       id: '/admin-login/'
-      path: '/'
+      path: '/admin-login'
       fullPath: '/admin-login/'
       preLoaderRoute: typeof AdminLoginIndexRouteImport
-      parentRoute: typeof AdminLoginRoute
+      parentRoute: typeof rootRouteImport
     }
     '/admin/': {
       id: '/admin/'
@@ -1509,13 +1795,6 @@ declare module '@tanstack/react-router' {
       path: '/admin/assignments'
       fullPath: '/admin/assignments'
       preLoaderRoute: typeof AdminAssignmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/certificates': {
-      id: '/admin/certificates'
-      path: '/admin/certificates'
-      fullPath: '/admin/certificates'
-      preLoaderRoute: typeof AdminCertificatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/code-arena': {
@@ -1735,6 +2014,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCatalogNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/question-bank/': {
+      id: '/admin/question-bank/'
+      path: '/admin/question-bank'
+      fullPath: '/admin/question-bank/'
+      preLoaderRoute: typeof AdminQuestionBankIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/question-bank/results': {
+      id: '/admin/question-bank/results'
+      path: '/admin/question-bank/results'
+      fullPath: '/admin/question-bank/results'
+      preLoaderRoute: typeof AdminQuestionBankResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/question-bank/sections': {
+      id: '/admin/question-bank/sections'
+      path: '/admin/question-bank/sections'
+      fullPath: '/admin/question-bank/sections'
+      preLoaderRoute: typeof AdminQuestionBankSectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/reset/': {
       id: '/admin/reset/'
       path: '/'
@@ -1852,6 +2152,20 @@ declare module '@tanstack/react-router' {
       path: '/learn/workshops/$slug'
       fullPath: '/learn/workshops/$slug'
       preLoaderRoute: typeof LearnWorkshopsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice/bank/': {
+      id: '/practice/bank/'
+      path: '/practice/bank'
+      fullPath: '/practice/bank/'
+      preLoaderRoute: typeof PracticeBankIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice/bank/$testId': {
+      id: '/practice/bank/$testId'
+      path: '/practice/bank/$testId'
+      fullPath: '/practice/bank/$testId'
+      preLoaderRoute: typeof PracticeBankTestIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice/coding/': {
@@ -1973,6 +2287,97 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCourseIdPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/question-bank/modules/': {
+      id: '/admin/question-bank/modules/'
+      path: '/admin/question-bank/modules'
+      fullPath: '/admin/question-bank/modules/'
+      preLoaderRoute: typeof AdminQuestionBankModulesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/question-bank/modules/$id': {
+      id: '/admin/question-bank/modules/$id'
+      path: '/admin/question-bank/modules/$id'
+      fullPath: '/admin/question-bank/modules/$id'
+      preLoaderRoute: typeof AdminQuestionBankModulesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/question-bank/tests/': {
+      id: '/admin/question-bank/tests/'
+      path: '/admin/question-bank/tests'
+      fullPath: '/admin/question-bank/tests/'
+      preLoaderRoute: typeof AdminQuestionBankTestsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/question-bank/tests/$id': {
+      id: '/admin/question-bank/tests/$id'
+      path: '/admin/question-bank/tests/$id'
+      fullPath: '/admin/question-bank/tests/$id'
+      preLoaderRoute: typeof AdminQuestionBankTestsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/question-bank/tests/new': {
+      id: '/admin/question-bank/tests/new'
+      path: '/admin/question-bank/tests/new'
+      fullPath: '/admin/question-bank/tests/new'
+      preLoaderRoute: typeof AdminQuestionBankTestsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compete/campus/$slug/': {
+      id: '/compete/campus/$slug/'
+      path: '/'
+      fullPath: '/compete/campus/$slug/'
+      preLoaderRoute: typeof CompeteCampusSlugIndexRouteImport
+      parentRoute: typeof CompeteCampusSlugRoute
+    }
+    '/compete/campus/$slug/register': {
+      id: '/compete/campus/$slug/register'
+      path: '/register'
+      fullPath: '/compete/campus/$slug/register'
+      preLoaderRoute: typeof CompeteCampusSlugRegisterRouteImport
+      parentRoute: typeof CompeteCampusSlugRoute
+    }
+    '/compete/competitions/$slug/': {
+      id: '/compete/competitions/$slug/'
+      path: '/'
+      fullPath: '/compete/competitions/$slug/'
+      preLoaderRoute: typeof CompeteCompetitionsSlugIndexRouteImport
+      parentRoute: typeof CompeteCompetitionsSlugRoute
+    }
+    '/compete/competitions/$slug/register': {
+      id: '/compete/competitions/$slug/register'
+      path: '/register'
+      fullPath: '/compete/competitions/$slug/register'
+      preLoaderRoute: typeof CompeteCompetitionsSlugRegisterRouteImport
+      parentRoute: typeof CompeteCompetitionsSlugRoute
+    }
+    '/compete/hackathons/$slug/': {
+      id: '/compete/hackathons/$slug/'
+      path: '/'
+      fullPath: '/compete/hackathons/$slug/'
+      preLoaderRoute: typeof CompeteHackathonsSlugIndexRouteImport
+      parentRoute: typeof CompeteHackathonsSlugRoute
+    }
+    '/compete/hackathons/$slug/register': {
+      id: '/compete/hackathons/$slug/register'
+      path: '/register'
+      fullPath: '/compete/hackathons/$slug/register'
+      preLoaderRoute: typeof CompeteHackathonsSlugRegisterRouteImport
+      parentRoute: typeof CompeteHackathonsSlugRoute
+    }
+    '/compete/hackathons/$slug/submit': {
+      id: '/compete/hackathons/$slug/submit'
+      path: '/submit'
+      fullPath: '/compete/hackathons/$slug/submit'
+      preLoaderRoute: typeof CompeteHackathonsSlugSubmitRouteImport
+      parentRoute: typeof CompeteHackathonsSlugRoute
+    }
+    '/compete/hackathons/$slug/team': {
+      id: '/compete/hackathons/$slug/team'
+      path: '/team'
+      fullPath: '/compete/hackathons/$slug/team'
+      preLoaderRoute: typeof CompeteHackathonsSlugTeamRouteImport
+      parentRoute: typeof CompeteHackathonsSlugRoute
+    }
     '/learn/courses/$slug/': {
       id: '/learn/courses/$slug/'
       path: '/'
@@ -1986,6 +2391,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/learn/courses/$slug/learn'
       preLoaderRoute: typeof LearnCoursesSlugLearnRouteImport
       parentRoute: typeof LearnCoursesSlugRoute
+    }
+    '/learn/workshops/$slug/': {
+      id: '/learn/workshops/$slug/'
+      path: '/'
+      fullPath: '/learn/workshops/$slug/'
+      preLoaderRoute: typeof LearnWorkshopsSlugIndexRouteImport
+      parentRoute: typeof LearnWorkshopsSlugRoute
+    }
+    '/learn/workshops/$slug/register': {
+      id: '/learn/workshops/$slug/register'
+      path: '/register'
+      fullPath: '/learn/workshops/$slug/register'
+      preLoaderRoute: typeof LearnWorkshopsSlugRegisterRouteImport
+      parentRoute: typeof LearnWorkshopsSlugRoute
+    }
+    '/practice/bank/attempt/$attemptId': {
+      id: '/practice/bank/attempt/$attemptId'
+      path: '/practice/bank/attempt/$attemptId'
+      fullPath: '/practice/bank/attempt/$attemptId'
+      preLoaderRoute: typeof PracticeBankAttemptAttemptIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice/bank/result/$attemptId': {
+      id: '/practice/bank/result/$attemptId'
+      path: '/practice/bank/result/$attemptId'
+      fullPath: '/practice/bank/result/$attemptId'
+      preLoaderRoute: typeof PracticeBankResultAttemptIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/practice/coding/$slug/': {
       id: '/practice/coding/$slug/'
@@ -2071,6 +2504,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesCodingSlugSolveRouteImport
       parentRoute: typeof ResourcesCodingSlugRoute
     }
+    '/learn/courses/$slug/pages/$page': {
+      id: '/learn/courses/$slug/pages/$page'
+      path: '/pages/$page'
+      fullPath: '/learn/courses/$slug/pages/$page'
+      preLoaderRoute: typeof LearnCoursesSlugPagesPageRouteImport
+      parentRoute: typeof LearnCoursesSlugRoute
+    }
     '/practice/hiring/$slug/interviews/$roundId': {
       id: '/practice/hiring/$slug/interviews/$roundId'
       path: '/interviews/$roundId'
@@ -2102,18 +2542,81 @@ const AdminResetRouteWithChildren = AdminResetRoute._addFileChildren(
   AdminResetRouteChildren,
 )
 
+interface CompeteCampusSlugRouteChildren {
+  CompeteCampusSlugRegisterRoute: typeof CompeteCampusSlugRegisterRoute
+  CompeteCampusSlugIndexRoute: typeof CompeteCampusSlugIndexRoute
+}
+
+const CompeteCampusSlugRouteChildren: CompeteCampusSlugRouteChildren = {
+  CompeteCampusSlugRegisterRoute: CompeteCampusSlugRegisterRoute,
+  CompeteCampusSlugIndexRoute: CompeteCampusSlugIndexRoute,
+}
+
+const CompeteCampusSlugRouteWithChildren =
+  CompeteCampusSlugRoute._addFileChildren(CompeteCampusSlugRouteChildren)
+
+interface CompeteCompetitionsSlugRouteChildren {
+  CompeteCompetitionsSlugRegisterRoute: typeof CompeteCompetitionsSlugRegisterRoute
+  CompeteCompetitionsSlugIndexRoute: typeof CompeteCompetitionsSlugIndexRoute
+}
+
+const CompeteCompetitionsSlugRouteChildren: CompeteCompetitionsSlugRouteChildren =
+  {
+    CompeteCompetitionsSlugRegisterRoute: CompeteCompetitionsSlugRegisterRoute,
+    CompeteCompetitionsSlugIndexRoute: CompeteCompetitionsSlugIndexRoute,
+  }
+
+const CompeteCompetitionsSlugRouteWithChildren =
+  CompeteCompetitionsSlugRoute._addFileChildren(
+    CompeteCompetitionsSlugRouteChildren,
+  )
+
+interface CompeteHackathonsSlugRouteChildren {
+  CompeteHackathonsSlugRegisterRoute: typeof CompeteHackathonsSlugRegisterRoute
+  CompeteHackathonsSlugSubmitRoute: typeof CompeteHackathonsSlugSubmitRoute
+  CompeteHackathonsSlugTeamRoute: typeof CompeteHackathonsSlugTeamRoute
+  CompeteHackathonsSlugIndexRoute: typeof CompeteHackathonsSlugIndexRoute
+}
+
+const CompeteHackathonsSlugRouteChildren: CompeteHackathonsSlugRouteChildren = {
+  CompeteHackathonsSlugRegisterRoute: CompeteHackathonsSlugRegisterRoute,
+  CompeteHackathonsSlugSubmitRoute: CompeteHackathonsSlugSubmitRoute,
+  CompeteHackathonsSlugTeamRoute: CompeteHackathonsSlugTeamRoute,
+  CompeteHackathonsSlugIndexRoute: CompeteHackathonsSlugIndexRoute,
+}
+
+const CompeteHackathonsSlugRouteWithChildren =
+  CompeteHackathonsSlugRoute._addFileChildren(
+    CompeteHackathonsSlugRouteChildren,
+  )
+
 interface LearnCoursesSlugRouteChildren {
   LearnCoursesSlugLearnRoute: typeof LearnCoursesSlugLearnRoute
   LearnCoursesSlugIndexRoute: typeof LearnCoursesSlugIndexRoute
+  LearnCoursesSlugPagesPageRoute: typeof LearnCoursesSlugPagesPageRoute
 }
 
 const LearnCoursesSlugRouteChildren: LearnCoursesSlugRouteChildren = {
   LearnCoursesSlugLearnRoute: LearnCoursesSlugLearnRoute,
   LearnCoursesSlugIndexRoute: LearnCoursesSlugIndexRoute,
+  LearnCoursesSlugPagesPageRoute: LearnCoursesSlugPagesPageRoute,
 }
 
 const LearnCoursesSlugRouteWithChildren =
   LearnCoursesSlugRoute._addFileChildren(LearnCoursesSlugRouteChildren)
+
+interface LearnWorkshopsSlugRouteChildren {
+  LearnWorkshopsSlugRegisterRoute: typeof LearnWorkshopsSlugRegisterRoute
+  LearnWorkshopsSlugIndexRoute: typeof LearnWorkshopsSlugIndexRoute
+}
+
+const LearnWorkshopsSlugRouteChildren: LearnWorkshopsSlugRouteChildren = {
+  LearnWorkshopsSlugRegisterRoute: LearnWorkshopsSlugRegisterRoute,
+  LearnWorkshopsSlugIndexRoute: LearnWorkshopsSlugIndexRoute,
+}
+
+const LearnWorkshopsSlugRouteWithChildren =
+  LearnWorkshopsSlugRoute._addFileChildren(LearnWorkshopsSlugRouteChildren)
 
 interface PracticeCodingSlugRouteChildren {
   PracticeCodingSlugSolveRoute: typeof PracticeCodingSlugSolveRoute
@@ -2221,7 +2724,6 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   AdminAddAdmitsRoute: AdminAddAdmitsRoute,
   AdminAssignmentsRoute: AdminAssignmentsRoute,
-  AdminCertificatesRoute: AdminCertificatesRoute,
   AdminCodeArenaRoute: AdminCodeArenaRoute,
   AdminCoursesRoute: AdminCoursesRoute,
   AdminCreateCourseRoute: AdminCreateCourseRoute,
@@ -2245,6 +2747,7 @@ const rootRouteChildren: RootRouteChildren = {
   MentorApplyRoute: MentorApplyRoute,
   ResourcesResumeRoute: ResourcesResumeRoute,
   UHandleRoute: UHandleRoute,
+  AdminLoginIndexRoute: AdminLoginIndexRoute,
   AdminIndexRoute: AdminIndexRoute,
   CompeteIndexRoute: CompeteIndexRoute,
   DashboardIndexRoute: DashboardIndexRoute,
@@ -2253,14 +2756,17 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesIndexRoute: ResourcesIndexRoute,
   AdminCatalogIdRoute: AdminCatalogIdRoute,
   AdminCatalogNewRoute: AdminCatalogNewRoute,
-  CompeteCampusSlugRoute: CompeteCampusSlugRoute,
-  CompeteCompetitionsSlugRoute: CompeteCompetitionsSlugRoute,
-  CompeteHackathonsSlugRoute: CompeteHackathonsSlugRoute,
+  AdminQuestionBankResultsRoute: AdminQuestionBankResultsRoute,
+  AdminQuestionBankSectionsRoute: AdminQuestionBankSectionsRoute,
+  CompeteCampusSlugRoute: CompeteCampusSlugRouteWithChildren,
+  CompeteCompetitionsSlugRoute: CompeteCompetitionsSlugRouteWithChildren,
+  CompeteHackathonsSlugRoute: CompeteHackathonsSlugRouteWithChildren,
   DashboardCatalogSplatRoute: DashboardCatalogSplatRoute,
   LearnCoursesSlugRoute: LearnCoursesSlugRouteWithChildren,
   LearnLiveSlugRoute: LearnLiveSlugRoute,
   LearnMentorshipsSlugRoute: LearnMentorshipsSlugRoute,
-  LearnWorkshopsSlugRoute: LearnWorkshopsSlugRoute,
+  LearnWorkshopsSlugRoute: LearnWorkshopsSlugRouteWithChildren,
+  PracticeBankTestIdRoute: PracticeBankTestIdRoute,
   PracticeCodingSlugRoute: PracticeCodingSlugRouteWithChildren,
   PracticeHiringSlugRoute: PracticeHiringSlugRouteWithChildren,
   PracticeInterviewsSlugRoute: PracticeInterviewsSlugRoute,
@@ -2270,6 +2776,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesCodingSlugRoute: ResourcesCodingSlugRouteWithChildren,
   ShareCoursesIdRoute: ShareCoursesIdRoute,
   AdminCatalogIndexRoute: AdminCatalogIndexRoute,
+  AdminQuestionBankIndexRoute: AdminQuestionBankIndexRoute,
   CompeteCampusIndexRoute: CompeteCampusIndexRoute,
   CompeteCompetitionsIndexRoute: CompeteCompetitionsIndexRoute,
   CompeteHackathonsIndexRoute: CompeteHackathonsIndexRoute,
@@ -2277,6 +2784,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnLiveIndexRoute: LearnLiveIndexRoute,
   LearnMentorshipsIndexRoute: LearnMentorshipsIndexRoute,
   LearnWorkshopsIndexRoute: LearnWorkshopsIndexRoute,
+  PracticeBankIndexRoute: PracticeBankIndexRoute,
   PracticeCodingIndexRoute: PracticeCodingIndexRoute,
   PracticeHiringIndexRoute: PracticeHiringIndexRoute,
   PracticeInterviewsIndexRoute: PracticeInterviewsIndexRoute,
@@ -2286,6 +2794,13 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesCodingIndexRoute: ResourcesCodingIndexRoute,
   AdminCourseIdBuilderRoute: AdminCourseIdBuilderRoute,
   AdminCourseIdPreviewRoute: AdminCourseIdPreviewRoute,
+  AdminQuestionBankModulesIdRoute: AdminQuestionBankModulesIdRoute,
+  AdminQuestionBankTestsIdRoute: AdminQuestionBankTestsIdRoute,
+  AdminQuestionBankTestsNewRoute: AdminQuestionBankTestsNewRoute,
+  PracticeBankAttemptAttemptIdRoute: PracticeBankAttemptAttemptIdRoute,
+  PracticeBankResultAttemptIdRoute: PracticeBankResultAttemptIdRoute,
+  AdminQuestionBankModulesIndexRoute: AdminQuestionBankModulesIndexRoute,
+  AdminQuestionBankTestsIndexRoute: AdminQuestionBankTestsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,5 +1,6 @@
 import type { CatalogItem, ListingKind } from "@/lib/catalog";
 import { publicActionLabel } from "@/lib/app-path";
+import { courseMeta } from "@/lib/lms-store";
 
 const enrollKinds: ListingKind[] = [
   "course",
@@ -28,7 +29,10 @@ export function listingActionLabel(
     if (isEnrollKind(item.kind)) return "Sign in to enroll";
     return publicActionLabel(item, false);
   }
-  if (item.kind === "course") return options.enrolled ? "Continue learning" : "Enroll";
+  if (item.kind === "course") {
+    if (!options.enrolled) return "Enroll";
+    return courseMeta(item.id).courseType === "coding" ? "Open challenges" : "Open modules";
+  }
   if (item.kind === "live-course") return options.enrolled ? "Continue" : "Enroll";
   if (item.kind === "skill-topic") return options.enrolled ? "Start practice" : "Enroll";
   if (item.kind === "coding") return options.enrolled ? "Solve problem" : "Enroll";

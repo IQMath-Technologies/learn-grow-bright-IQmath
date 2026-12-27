@@ -12,6 +12,8 @@ import { useAdminSession } from "@/lib/admin-session";
 import { useSession } from "@/lib/session";
 import { useCatalog } from "@/lib/catalog-context";
 import { buildCatalogItem, managedCatalog, saveListing, uniqueSlug } from "@/lib/catalog-store";
+import { generatedCourseGuide } from "@/lib/course-guide";
+import { lessonsFromModules } from "@/lib/course-lessons";
 import { certCodeFromTitle, isCodingLanguage, isCourseKind, saveCourseMeta, type CodingLanguage, type CourseKind } from "@/lib/lms-store";
 import { usePushPath } from "@/lib/nav";
 
@@ -65,12 +67,18 @@ function CreateCoursePage() {
           });
           const next = saveListing(overrides, created);
           saveOverrides({ ...next, hidden: [...next.hidden.filter((id) => id !== created.id), created.id] });
-          if (courseType === "standard") {
-            saveContent({
-              ...contentOverrides,
-              courses: { ...contentOverrides.courses, [created.slug]: [] },
-            });
-          }
+          const guide = generatedCourseGuide(created, []);
+          saveContent({
+            ...contentOverrides,
+            courses:
+              courseType === "standard"
+                ? { ...contentOverrides.courses, [created.slug]: lessonsFromModules(guide.modules) }
+                : contentOverrides.courses,
+            courseGuides: {
+              ...contentOverrides.courseGuides,
+              [created.slug]: guide,
+            },
+          });
           saveCourseMeta({
             courseId: created.id,
             courseType,

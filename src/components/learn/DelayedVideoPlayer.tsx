@@ -19,17 +19,32 @@ const plyrOptions: Plyr.Options = {
   fullscreen: { enabled: false },
 };
 
-export function DelayedVideoPlayer({ lessonId, url }: { lessonId: string; url: string }) {
+export function DelayedVideoPlayer({
+  lessonId,
+  url,
+  onEnded,
+}: {
+  lessonId: string;
+  url: string;
+  onEnded?: () => void;
+}) {
   const youtubeId = youtubeIdFromUrl(url);
   const driveUrl = youtubeId ? null : driveEmbedUrlFromUrl(url);
   const containerRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<Plyr | null>(null);
+  const onEndedRef = useRef(onEnded);
+  const finishedRef = useRef(false);
   const [ready, setReady] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
 
   useEffect(() => {
+    onEndedRef.current = onEnded;
+  }, [onEnded]);
+
+  useEffect(() => {
     setReady(false);
+    finishedRef.current = false;
     let cancelled = false;
     let second = 0;
     const first = window.requestAnimationFrame(() => {
@@ -56,6 +71,11 @@ export function DelayedVideoPlayer({ lessonId, url }: { lessonId: string; url: s
     if (!host) return;
     let cancelled = false;
     let player: Plyr | null = null;
+    const finish = () => {
+      if (finishedRef.current) return;
+      finishedRef.current = true;
+      onEndedRef.current?.();
+    };
     void import("plyr")
       .then((mod) => {
         if (cancelled || !hostRef.current) return;
@@ -65,6 +85,12 @@ export function DelayedVideoPlayer({ lessonId, url }: { lessonId: string; url: s
         hostRef.current.appendChild(node);
         player = new mod.default(node, plyrOptions);
         playerRef.current = player;
+        player.on("ended", finish);
+        player.on("timeupdate", () => {
+          const duration = player?.duration ?? 0;
+          const current = player?.currentTime ?? 0;
+          if (duration > 0 && current / duration >= 0.98) finish();
+        });
       })
       .catch(() => undefined);
     return () => {

@@ -1,12 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-import { CatalogDetail } from "@/components/app/CatalogDetail";
+import { Outlet, createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/compete/hackathons/$slug")({
-  component: HackathonDetail,
+  component: () => <Outlet />,
 });
-
-function HackathonDetail() {
-  const { slug } = Route.useParams();
-  return <CatalogDetail kind="hackathon" slug={slug} />;
-}

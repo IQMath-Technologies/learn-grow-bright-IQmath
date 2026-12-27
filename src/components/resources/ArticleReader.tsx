@@ -32,7 +32,7 @@ export function ArticleReader({
 
   return (
     <article className="container-page max-w-3xl py-3">
-      <h1 className="font-display text-2xl font-bold text-navy sm:text-3xl">{title}</h1>
+      <h1 className="font-display text-2xl font-bold text-navy sm:text-3xl">{user ? "Article" : title}</h1>
       <p className="mt-3 text-base text-muted-foreground">{unlocked ? body.full : body.free}</p>
       {!unlocked ? (
         <Button

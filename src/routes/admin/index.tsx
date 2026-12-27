@@ -27,7 +27,7 @@ function AdminHome() {
   const managed = managedCatalog(overrides);
 
   useEffect(() => {
-    setInboxCount(readInbox().filter((item) => item.status === "new").length);
+    setInboxCount(readInbox().filter((item) => item.kind === "registration" && item.status === "new").length);
     setUserCount(listUsers().length);
   }, [listUsers]);
 
@@ -36,7 +36,7 @@ function AdminHome() {
       <dl className="grid gap-3 sm:grid-cols-4">
         <Stat label="Live listings" value={items.length} />
         <Stat label="Hidden" value={managed.length - items.length} />
-        <Stat label="New inbox" value={inboxCount} />
+        <Stat label="New registrations" value={inboxCount} />
         <Stat label="Users" value={userCount} />
       </dl>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -72,6 +72,11 @@ function OverviewLinks() {
           Manage catalog
         </AppLink>
       ) : null}
+      {canAccessAdminPath(admin.role, "/admin/question-bank") ? (
+        <AppLink href="/admin/question-bank" className="rounded-full border border-border px-4 py-2 text-sm font-semibold">
+          Question bank
+        </AppLink>
+      ) : null}
       {canAccessAdminPath(admin.role, "/admin/catalog/new") ? (
         <AppLink href="/admin/catalog/new" className="rounded-full border border-border px-4 py-2 text-sm font-semibold">
           Add listing
@@ -79,7 +84,7 @@ function OverviewLinks() {
       ) : null}
       {canAccessAdminPath(admin.role, "/admin/inbox") ? (
         <AppLink href="/admin/inbox" className="rounded-full border border-border px-4 py-2 text-sm font-semibold">
-          Open inbox
+          Open registrations
         </AppLink>
       ) : null}
     </>

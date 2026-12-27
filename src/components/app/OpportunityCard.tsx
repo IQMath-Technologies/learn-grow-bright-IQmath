@@ -11,6 +11,7 @@ import { listingMeta, type CatalogItem } from "@/lib/catalog-index";
 import { usePushPath } from "@/lib/nav";
 import { imageForItem } from "@/lib/item-images";
 import { useActivity } from "@/lib/activity";
+import { listingTitle } from "@/lib/listing-title";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +30,7 @@ export function OpportunityCard({
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const saved = state.saved.includes(item.id);
   const href = listingHref(item, surface ?? (pathname.startsWith("/dashboard") ? "app" : "public"));
+  const title = listingTitle(item, Boolean(user));
   const visibleTags = item.tags.slice(0, 3);
   const extraTags = item.tags.length - visibleTags.length;
 
@@ -50,7 +52,7 @@ export function OpportunityCard({
           <span className="relative mb-2 w-fit rounded-full bg-navy/55 px-2 py-1 text-[11px] font-semibold capitalize">
             {item.mode} {item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}
           </span>
-          <p className="relative line-clamp-3 text-lg font-bold">{item.title}</p>
+          <p className="relative line-clamp-3 text-lg font-bold">{title}</p>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           <span className="rounded-full border border-border px-2.5 py-1 text-xs capitalize text-muted-foreground">
@@ -60,7 +62,7 @@ export function OpportunityCard({
             {item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}
           </span>
         </div>
-        <p className="mt-2 line-clamp-2 text-sm font-semibold text-navy">{item.title}</p>
+        <p className="mt-2 line-clamp-2 text-sm font-semibold text-navy">{title}</p>
       </AppLink>
     );
   }
@@ -78,7 +80,7 @@ export function OpportunityCard({
             className="size-14 shrink-0 rounded-2xl object-cover"
           />
           <div className="min-w-0">
-            <p className="line-clamp-2 font-display text-sm font-bold text-navy">{item.title}</p>
+            <p className="line-clamp-2 font-display text-sm font-bold text-navy">{title}</p>
             <p className="mt-1 truncate text-xs text-muted-foreground">{item.organiser}</p>
           </div>
         </div>
@@ -104,7 +106,7 @@ export function OpportunityCard({
               className="size-11 shrink-0 rounded-xl object-cover"
             />
             <div className="min-w-0">
-              <p className="line-clamp-2 font-display text-sm font-bold text-navy">{item.title}</p>
+              <p className="line-clamp-2 font-display text-sm font-bold text-navy">{title}</p>
               <p className="mt-0.5 truncate text-xs text-muted-foreground">{item.organiser}</p>
             </div>
           </div>
@@ -128,9 +130,11 @@ export function OpportunityCard({
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <AppLink href={href}>
-            <h3 className="font-display text-base font-bold text-navy">{item.title}</h3>
+            <h3 className="font-display text-base font-bold text-navy">{title}</h3>
           </AppLink>
-          <p className="mt-0.5 truncate text-sm text-muted-foreground">{item.organiser}</p>
+          <p className="mt-0.5 truncate text-sm text-muted-foreground">
+            {item.kind === "live-course" ? `Author: ${item.organiser}` : item.organiser}
+          </p>
           <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground/80">
             <p className="flex items-center gap-1.5">
               <Users className="size-3.5 text-primary" aria-hidden="true" />
@@ -154,6 +158,10 @@ export function OpportunityCard({
               <span className="rounded-full bg-brand-green-soft px-2 py-1 text-xs text-brand-green-ink">
                 {item.prize}
               </span>
+            ) : item.kind === "live-course" ? (
+              <span className="rounded-full bg-brand-green-soft px-2 py-1 text-xs text-brand-green-ink">
+                {item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}
+              </span>
             ) : null}
           </div>
         </div>
@@ -163,11 +171,18 @@ export function OpportunityCard({
           className="size-14 shrink-0 rounded-xl object-cover"
         />
       </div>
-      <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1.5">
-          <CalendarDays className="size-3.5" aria-hidden="true" />
-          {listingMeta(item)}
-        </span>
+      <div
+        className={cn(
+          "mt-2 flex items-center gap-3 text-xs text-muted-foreground",
+          item.kind === "course" ? "justify-end" : "justify-between",
+        )}
+      >
+        {item.kind === "course" ? null : (
+          <span className="flex items-center gap-1.5">
+            <CalendarDays className="size-3.5" aria-hidden="true" />
+            {listingMeta(item)}
+          </span>
+        )}
         <div className="flex items-center gap-2">
           <ListingActionButton item={item} />
           <button

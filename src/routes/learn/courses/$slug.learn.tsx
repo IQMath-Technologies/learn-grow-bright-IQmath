@@ -1,25 +1,26 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { RequireAuth } from "@/components/app/RequireAuth";
 import { AppLink } from "@/components/common/AppLink";
 import { CodingCoursePlayer } from "@/components/coding/CodingCoursePlayer";
-import { CoursePlayer } from "@/components/learn/CoursePlayer";
 import { useActivity } from "@/lib/activity";
 import { useAdminSession } from "@/lib/admin-session";
 import { useCatalog } from "@/lib/catalog-context";
 import { managedCatalog } from "@/lib/catalog-store";
 import { courseAccess, isCoursePublished } from "@/lib/course-access";
+import { courseModulesHref } from "@/lib/course-lesson-context";
 import { courseMeta } from "@/lib/lms-store";
 import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/learn/courses/$slug/learn")({
-  head: () => ({ meta: [{ title: "Course player | IQmath Technologies" }] }),
+  head: () => ({ meta: [{ title: "Course | IQmath Technologies" }] }),
   component: CourseLearn,
 });
 
 function CourseLearn() {
   const { slug } = Route.useParams();
+  const navigate = useNavigate();
   const { overrides, ready } = useCatalog();
   const activity = useActivity();
   const { user } = useSession();
@@ -44,11 +45,19 @@ function CourseLearn() {
         })
       : null;
 
+  useEffect(() => {
+    if (!item || !meta || meta.courseType === "coding") return;
+    if (!ready || !activity.ready || !adminReady) return;
+    void navigate({ href: courseModulesHref(item.slug, user ? "app" : "public") });
+  }, [activity.ready, adminReady, item, meta, navigate, ready, user]);
+
   const body =
     !ready || !activity.ready || !adminReady || nowMs === null ? (
       <p className="container-page py-16 text-sm text-muted-foreground">Loading course…</p>
     ) : !item || !meta ? (
       <p className="container-page py-16">Course not found.</p>
+    ) : meta.courseType !== "coding" ? (
+      <p className="container-page py-16 text-sm text-muted-foreground">Opening course modules…</p>
     ) : access?.reason === "trial_expired" ? (
       <div className="container-page py-16">
         <h1 className="font-display text-2xl font-bold text-navy">Trial Expired</h1>
@@ -58,7 +67,7 @@ function CourseLearn() {
       <div className="container-page py-16">
         <h1 className="font-display text-2xl font-bold text-navy">{item.title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Enroll in this course to open the player. Lesson links stay hidden until enrollment.
+          Enroll in this course to open the challenges. Lesson links stay hidden until enrollment.
         </p>
         <AppLink
           href={`/dashboard/catalog/learn/courses/${item.slug}`}
@@ -67,15 +76,13 @@ function CourseLearn() {
           Open course to enroll
         </AppLink>
       </div>
-    ) : meta.courseType === "coding" ? (
+    ) : (
       <CodingCoursePlayer
         courseId={item.id}
         slug={item.slug}
         title={item.title}
         language={meta.language ?? "python"}
       />
-    ) : (
-      <CoursePlayer courseId={item.id} slug={item.slug} title={item.title} />
     );
 
   if (admin) return body;

@@ -175,11 +175,6 @@ export default {
     ".roo/**",
     ".windsurf/**",
     ".workspace/**",
-    "src/integrations/supabase/**",
-    "src/routes/email/unsubscribe.ts",
-    "src/lib/email-templates/**",
-    "src/generated/ai-gateway/models.d.ts",
-    "src/generated/ai-gateway/models.d.cts",
     // The database tool keeps `drizzle/schema.ts` as a placeholder next to the SQL migrations.
     "drizzle/**",
     // Edge functions run on Deno, with types this project's `tsconfig.json` does not load.

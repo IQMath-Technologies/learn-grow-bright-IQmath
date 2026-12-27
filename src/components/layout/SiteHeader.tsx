@@ -12,7 +12,7 @@ import { loginPath, withSearch } from "@/lib/auth-path";
 import { itemHref } from "@/lib/catalog-index";
 import { useCatalog } from "@/lib/catalog-context";
 import { usePushPath } from "@/lib/nav";
-import { planLabel } from "@/lib/plans";
+import { listingTitle } from "@/lib/listing-title";
 import { useSession } from "@/lib/session";
 import { navMenus, workspaceAccountLinks, workspaceNav } from "@/lib/site-data";
 
@@ -122,8 +122,6 @@ export function SiteHeader() {
               </AppLink>
               {!ready ? null : user ? (
                 <div className="mt-2 border-t border-border pt-2">
-                  <p className="px-3 py-1 text-sm font-semibold text-navy">{user.name}</p>
-                  <p className="px-3 pb-2 text-xs text-muted-foreground">{planLabel(user.plan)} plan</p>
                   <AppLink href="/dashboard" className="flex min-h-11 items-center px-3 py-2" onClick={() => setOpen(false)}>
                     Dashboard
                   </AppLink>
@@ -209,7 +207,7 @@ export function SiteHeader() {
                   className="block rounded-lg px-3 py-2 text-sm hover:bg-accent"
                   onClick={() => setQuery("")}
                 >
-                  {item.title}
+                  {listingTitle(item, Boolean(user))}
                 </AppLink>
               ))}
               <AppLink
@@ -233,10 +231,6 @@ export function SiteHeader() {
             <span className="inline-block h-9 w-24" aria-hidden="true" />
           ) : user ? (
             <>
-              <div className="hidden text-right xl:block">
-                <p className="text-sm font-semibold text-navy">{user.name}</p>
-                <p className="text-xs text-muted-foreground">{planLabel(user.plan)} plan</p>
-              </div>
               <Button asChild className="hidden rounded-full px-4 lg:inline-flex">
                 <AppLink href="/dashboard">Dashboard</AppLink>
               </Button>

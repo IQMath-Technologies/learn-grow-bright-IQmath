@@ -19,6 +19,7 @@ import {
   verifyPassword,
 } from "@/server/crypto";
 import { getDb } from "@/server/db";
+import { sendAdminPasswordResetEmail } from "@/server/email";
 import { getAdminSecret, isLocalDev, requestIp } from "@/server/env";
 import { adminLoginAttempts, adminPasswordResets, adminUsers } from "@/server/schema";
 
@@ -191,17 +192,25 @@ export async function requestAdminPasswordReset(emailInput: string) {
       createdAt: nowIso(),
     });
     const path = `/admin/reset/${token}`;
+    let emailed = false;
+    try {
+      emailed = (await sendAdminPasswordResetEmail(user.email, path)).sent;
+    } catch {
+      emailed = false;
+    }
     await writeAdminActivity({
       actorId: user.id,
       actorEmail: user.email,
       action: "password_reset_requested",
       entityType: "admin_user",
       entityId: user.id,
-      detail: isLocalDev()
-        ? `Email is not connected. Local reset path: ${path}`
-        : "Password reset requested. Email delivery is not connected.",
+      detail: emailed
+        ? "Password reset email sent through Brevo."
+        : isLocalDev()
+          ? `Email is not connected. Local reset path: ${path}`
+          : "Password reset requested. Email delivery is not connected.",
     });
-    if (isLocalDev()) localResetPath = path;
+    if (isLocalDev() && !emailed) localResetPath = path;
   }
   return { message: GENERIC_RESET_MESSAGE, localResetPath };
 }

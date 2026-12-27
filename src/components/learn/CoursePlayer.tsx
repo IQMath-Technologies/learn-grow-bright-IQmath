@@ -1,45 +1,60 @@
-import { Check, CirclePlay, FileText } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
-import { AppLink } from "@/components/common/AppLink";
 import { CodeCompiler } from "@/components/coding/CodeCompiler";
+import { CertificateClaim } from "@/components/learn/CertificateClaim";
+import { CourseLessonCopy } from "@/components/learn/CourseLessonCopy";
+import { CoursePlayerSidebar } from "@/components/learn/CoursePlayerSidebar";
+import { CourseQuizPanel } from "@/components/learn/CourseQuizPanel";
 import { DelayedVideoPlayer } from "@/components/learn/DelayedVideoPlayer";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
 import { useActivity } from "@/lib/activity";
 import { useCatalog } from "@/lib/catalog-context";
-import { lessonsForCourse } from "@/lib/course-lessons";
+import { managedCatalog } from "@/lib/catalog-store";
 import type { CourseLesson } from "@/lib/content-store";
-import { CertificateClaim } from "@/components/learn/CertificateClaim";
+import { lessonExplain } from "@/lib/course-lesson-context";
+import { syncedLessonsForCourse } from "@/lib/course-lessons";
+import type { CourseModule } from "@/lib/course-modules";
 import { readExtras, writeExtras } from "@/lib/lms-extras";
 import { useSession } from "@/lib/session";
 import { youtubeIdFromUrl } from "@/lib/video-url";
 
-export function CoursePlayer({ courseId, slug, title }: { courseId: string; slug: string; title: string }) {
+export function CoursePlayer({
+  courseId,
+  slug,
+  title,
+  modules,
+}: {
+  courseId: string;
+  slug: string;
+  title: string;
+  modules: CourseModule[];
+}) {
   const { state, completeLesson } = useActivity();
   const { user } = useSession();
-  const { content, ready } = useCatalog();
+  const { content, overrides, ready } = useCatalog();
   const [assignmentLink, setAssignmentLink] = useState("");
-  const lessons = useMemo(() => lessonsForCourse(slug, content.courses), [content.courses, slug]);
+  const item = managedCatalog(overrides).find((entry) => entry.kind === "course" && entry.slug === slug);
+  const lessons = useMemo(
+    () => (item ? syncedLessonsForCourse(slug, item, content.courses, content.courseGuides) : []),
+    [content.courseGuides, content.courses, item, slug],
+  );
   const [index, setIndex] = useState(0);
-  const [openModules, setOpenModules] = useState<string[]>([]);
+  const [openModules, setOpenModules] = useState<string[] | null>(null);
   const lesson = lessons[index] ?? lessons[0];
-  const done = state.completedLessons[courseId] ?? [];
+  const done = useMemo(() => state.completedLessons[courseId] ?? [], [courseId, state.completedLessons]);
   const completedCount = done.filter((id) => lessons.some((entry) => entry.id === id)).length;
   const percent = lessons.length === 0 ? 0 : Math.round((completedCount / lessons.length) * 100);
-  const modules = useMemo(() => groupLessons(lessons), [lessons]);
+  const grouped = useMemo(() => groupLessons(lessons), [lessons]);
+  const visibleModules = openModules ?? grouped.map((entry) => entry.title);
+  const explain = lesson ? lessonExplain(modules, lesson.id) : null;
 
-  useEffect(() => {
-    setOpenModules((current) => {
-      const titles = modules.map((entry) => entry.title);
-      if (current.length === titles.length && current.every((title, index) => title === titles[index])) {
-        return current;
-      }
-      return titles;
-    });
-  }, [modules]);
+  const markComplete = (lessonId: string) => {
+    if (done.includes(lessonId)) return;
+    completeLesson(courseId, lessonId);
+  };
 
   useEffect(() => {
     const ids = lessons
@@ -58,88 +73,53 @@ export function CoursePlayer({ courseId, slug, title }: { courseId: string; slug
     }
   }, [lessons]);
 
-  if (!ready) return <p className="container-page py-8 text-sm text-muted-foreground">Loading lessons…</p>;
-  if (!lesson) return <p className="container-page py-8">No lessons published for this course yet.</p>;
+  useEffect(() => {
+    if (!lesson || lesson.type !== "note") return;
+    if (done.includes(lesson.id)) return;
+    completeLesson(courseId, lesson.id);
+  }, [completeLesson, courseId, done, lesson]);
 
-  const completed = done.includes(lesson.id);
+  if (!ready) return <p className="py-6 text-sm text-muted-foreground">Loading lessons…</p>;
+  if (!lesson) return <p className="py-6">No lessons published for this course yet.</p>;
 
   return (
-    <div className="bg-navy pb-[env(safe-area-inset-bottom)] text-navy-foreground">
-      <div className="container-page flex flex-wrap items-center justify-between gap-3 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <div>
-          <AppLink
-            href={`/dashboard/catalog/learn/courses/${slug}`}
-            className="inline-flex min-h-11 items-center text-sm text-navy-muted"
-          >
-            Back to course
-          </AppLink>
-          <h1 className="font-display text-2xl font-bold">{title}</h1>
-        </div>
+    <div className="overflow-hidden rounded-2xl border border-border bg-navy text-navy-foreground shadow-soft">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <h2 className="font-display text-2xl font-bold">{title}</h2>
         <p className="text-sm text-navy-muted">{percent}% complete</p>
       </div>
-      <div className="container-page grid gap-4 pb-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <aside className="order-2 h-fit rounded-2xl bg-card p-4 text-foreground lg:order-1">
-          <p className="text-sm font-semibold text-navy">{title}</p>
-          <div className="mt-3 space-y-3">
-            {modules.map((module) => {
-              const open = openModules.includes(module.title);
-              const moduleDone = module.lessons.every((entry) => done.includes(entry.id));
-              return (
-                <section key={module.title}>
-                  <button
-                    type="button"
-                    className="flex min-h-11 w-full items-center justify-between text-left text-sm font-semibold text-navy"
-                    onClick={() =>
-                      setOpenModules((current) =>
-                        current.includes(module.title)
-                          ? current.filter((entry) => entry !== module.title)
-                          : [...current, module.title],
-                      )
-                    }
-                  >
-                    <span>
-                      {moduleDone ? "✓✓ " : ""}
-                      {module.title}
-                    </span>
-                    <span>{open ? "−" : "+"}</span>
-                  </button>
-                  {open ? (
-                    <ol className="mt-2 space-y-1">
-                      {module.lessons.map((entry) => {
-                        const lessonIndex = lessons.findIndex((item) => item.id === entry.id);
-                        const active = lessonIndex === index;
-                        const isDone = done.includes(entry.id);
-                        return (
-                          <li key={entry.id}>
-                            <button
-                              type="button"
-                              className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm ${
-                                active ? "bg-primary-soft text-navy" : "hover:bg-accent"
-                              } ${isDone ? "text-muted-foreground line-through" : ""}`}
-                              onClick={() => setIndex(lessonIndex)}
-                            >
-                              {isDone ? (
-                                <Check className="size-3.5 text-brand-green" aria-hidden="true" />
-                              ) : entry.type === "video" ? (
-                                <CirclePlay className="size-3.5" aria-hidden="true" />
-                              ) : (
-                                <FileText className="size-3.5" aria-hidden="true" />
-                              )}
-                              {entry.title}
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                  ) : null}
-                </section>
-              );
-            })}
-          </div>
-        </aside>
+      <div className="grid gap-4 px-4 pb-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <div className="order-2 lg:order-1">
+          <CoursePlayerSidebar
+            title={title}
+            modules={grouped}
+            openModules={visibleModules}
+            lessons={lessons}
+            activeId={lesson.id}
+            done={done}
+            onToggleModule={(moduleTitle) =>
+              setOpenModules((current) => {
+                const titles = current ?? grouped.map((entry) => entry.title);
+                return titles.includes(moduleTitle)
+                  ? titles.filter((entry) => entry !== moduleTitle)
+                  : [...titles, moduleTitle];
+              })
+            }
+            onSelectLesson={setIndex}
+          />
+        </div>
         <div className="order-1 rounded-2xl bg-card p-4 text-foreground sm:p-5 lg:order-2">
           {lesson.type === "video" || lesson.type === "live_class" ? (
-            <DelayedVideoPlayer key={lesson.id} lessonId={lesson.id} url={lesson.url} />
+            <DelayedVideoPlayer
+              key={lesson.id}
+              lessonId={lesson.id}
+              url={lesson.url}
+              onEnded={() => {
+                if (done.includes(lesson.id)) return;
+                markComplete(lesson.id);
+                toast.success("Lesson completed");
+              }}
+            />
           ) : null}
           {lesson.type === "code_test" ? <CodeCompiler problems={lesson.testConfig} /> : null}
           {lesson.type === "assignment" ? (
@@ -169,6 +149,7 @@ export function CoursePlayer({ courseId, slug, title }: { courseId: string; slug
                     ),
                   ],
                 });
+                markComplete(lesson.id);
                 toast.success("Assignment submitted.");
               }}
             >
@@ -180,7 +161,15 @@ export function CoursePlayer({ courseId, slug, title }: { courseId: string; slug
               <Button type="submit">Submit assignment</Button>
             </form>
           ) : null}
-          {lesson.type === "quiz" || lesson.type === "live_test" || lesson.type === "assignment" ? (
+          {lesson.type === "quiz" ? (
+            <CourseQuizPanel
+              questions={lesson.quizQuestions}
+              onChecked={() => {
+                markComplete(lesson.id);
+              }}
+            />
+          ) : null}
+          {lesson.type === "live_test" || lesson.type === "assignment" ? (
             <p className="rounded-xl border border-border p-3 text-sm">
               {lesson.url ? (
                 <a href={lesson.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary">
@@ -191,46 +180,7 @@ export function CoursePlayer({ courseId, slug, title }: { courseId: string; slug
               )}
             </p>
           ) : null}
-          <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold tracking-wide text-primary uppercase">
-                {lesson.type.replace("_", " ")}
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-bold text-navy">{lesson.title}</h2>
-            </div>
-            <Button
-              type="button"
-              variant={completed ? "outline" : "default"}
-              onClick={() => {
-                completeLesson(courseId, lesson.id);
-                toast.success(completed ? "Marked incomplete" : "Marked complete");
-              }}
-            >
-              {completed ? "Completed" : "Mark as complete"}
-            </Button>
-          </div>
-          <p className="mt-2 text-muted-foreground">{lesson.notes}</p>
-          {lesson.instructions ? <p className="mt-2 text-sm text-muted-foreground">{lesson.instructions}</p> : null}
-          {lesson.resourceLinks.length > 0 ? (
-            <section className="mt-4 rounded-2xl border border-border p-4">
-              <h3 className="font-semibold text-navy">Resources</h3>
-              <ul className="mt-2 space-y-2">
-                {lesson.resourceLinks.map((resource) => (
-                  <li key={`${resource.title}-${resource.link}`}>
-                    <a
-                      href={resource.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center text-sm font-medium text-primary"
-                    >
-                      {resource.title}
-                    </a>
-                    <p className="text-xs text-muted-foreground">{resource.link}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+          <CourseLessonCopy lesson={lesson} explain={explain} />
           <Progress className="mt-4" value={percent} />
           <div className="mt-4 flex flex-wrap gap-2">
             <Button type="button" variant="outline" disabled={index === 0} onClick={() => setIndex(index - 1)}>
@@ -253,11 +203,11 @@ export function CoursePlayer({ courseId, slug, title }: { courseId: string; slug
 }
 
 function groupLessons(lessons: CourseLesson[]) {
-  const modules: { title: string; lessons: CourseLesson[] }[] = [];
+  const grouped: { title: string; lessons: CourseLesson[] }[] = [];
   for (const lesson of lessons) {
-    const current = modules.find((entry) => entry.title === lesson.module);
+    const current = grouped.find((entry) => entry.title === lesson.module);
     if (current) current.lessons.push(lesson);
-    else modules.push({ title: lesson.module, lessons: [lesson] });
+    else grouped.push({ title: lesson.module, lessons: [lesson] });
   }
-  return modules;
+  return grouped;
 }

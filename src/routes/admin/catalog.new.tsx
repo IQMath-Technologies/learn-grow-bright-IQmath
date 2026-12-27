@@ -6,6 +6,11 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { ListingForm } from "@/components/admin/ListingForm";
 import { useCatalog } from "@/lib/catalog-context";
 import { buildCatalogItem, managedCatalog, saveListing, uniqueSlug } from "@/lib/catalog-store";
+import { generatedCourseGuide } from "@/lib/course-guide";
+import { lessonsFromModules } from "@/lib/course-lessons";
+import { emptyEventGuide } from "@/lib/event-guide";
+import { isEventKind } from "@/lib/event-kinds";
+import { generatedLiveGuide } from "@/lib/live-session";
 import { usePushPath } from "@/lib/nav";
 
 export const Route = createFileRoute("/admin/catalog/new")({
@@ -27,7 +32,7 @@ const blank = buildCatalogItem({
 });
 
 function AdminNewListing() {
-  const { overrides, saveOverrides } = useCatalog();
+  const { overrides, saveOverrides, contentOverrides, saveContent } = useCatalog();
   const pushPath = usePushPath();
 
   return (
@@ -42,6 +47,38 @@ function AdminNewListing() {
             slug: uniqueSlug(item.slug || item.title, managedCatalog(overrides)),
           };
           saveOverrides(saveListing(overrides, created));
+          if (created.kind === "course") {
+            const guide = generatedCourseGuide(created, []);
+            saveContent({
+              ...contentOverrides,
+              courses: {
+                ...contentOverrides.courses,
+                [created.slug]: lessonsFromModules(guide.modules),
+              },
+              courseGuides: {
+                ...contentOverrides.courseGuides,
+                [created.slug]: guide,
+              },
+            });
+          }
+          if (created.kind === "live-course") {
+            saveContent({
+              ...contentOverrides,
+              liveGuides: {
+                ...contentOverrides.liveGuides,
+                [created.slug]: generatedLiveGuide(created),
+              },
+            });
+          }
+          if (isEventKind(created.kind)) {
+            saveContent({
+              ...contentOverrides,
+              eventGuides: {
+                ...contentOverrides.eventGuides,
+                [created.slug]: emptyEventGuide(created),
+              },
+            });
+          }
           toast.success("Listing published.");
           pushPath(`/admin/catalog/${created.id}`);
         }}

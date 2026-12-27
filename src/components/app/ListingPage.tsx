@@ -97,7 +97,10 @@ export function ListingPage({
 
         {visible.length === 0 ? (
           <div className="mt-4">
-            <EmptyState title="No matches" note="Try another search." />
+            <EmptyState
+              title={items.length === 0 ? "Nothing published yet" : "No matches"}
+              note={items.length === 0 ? "New listings will appear here after an admin publishes them." : "Try another search."}
+            />
           </div>
         ) : (
           <div className="mt-3 grid items-start gap-3 md:grid-cols-2">

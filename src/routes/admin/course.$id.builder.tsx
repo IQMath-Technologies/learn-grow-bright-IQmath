@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { CodingCourseBuilder } from "@/components/admin/CodingCourseBuilder";
-import { StandardCourseBuilder } from "@/components/admin/StandardCourseBuilder";
+import { CourseGuideEditor } from "@/components/admin/CourseGuideEditor";
 import { AppLink } from "@/components/common/AppLink";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,17 +90,22 @@ function CourseBuilderPage() {
             setEditing(false);
           }}
         >
-          <Input value={title} onChange={(event) => setTitle(event.target.value)} />
-          <Textarea value={description} onChange={(event) => setDescription(event.target.value)} />
-          <Input type="number" min="0" value={price} onChange={(event) => setPrice(event.target.value)} />
+          <AdminField label="Title">
+            <Input value={title} onChange={(event) => setTitle(event.target.value)} />
+          </AdminField>
+          <AdminField label="Description">
+            <Textarea value={description} onChange={(event) => setDescription(event.target.value)} />
+          </AdminField>
+          <AdminField label="Price">
+            <Input type="number" min="0" value={price} onChange={(event) => setPrice(event.target.value)} />
+          </AdminField>
           <Button type="submit">Save details</Button>
         </form>
       ) : null}
-      {meta.courseType === "coding" ? (
-        <CodingCourseBuilder courseId={item.id} />
-      ) : (
-        <StandardCourseBuilder slug={item.slug} />
-      )}
+      <div className="mb-4">
+        <CourseGuideEditor item={item} />
+      </div>
+      {meta.courseType === "coding" ? <CodingCourseBuilder courseId={item.id} /> : null}
     </AdminShell>
   );
 }

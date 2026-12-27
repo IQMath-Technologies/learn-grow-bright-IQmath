@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useActivity } from "@/lib/activity";
 import type { CatalogItem } from "@/lib/catalog";
-import { addInboxItem } from "@/lib/inbox";
+import { addRegistration } from "@/lib/inbox";
 import type { UserProfile } from "@/lib/session";
 
 export function RegisterDialog({
@@ -48,12 +48,17 @@ export function RegisterDialog({
           onSubmit={(event) => {
             event.preventDefault();
             activity.register(item.id, item.title);
-            addInboxItem({
-              kind: "registration",
+            addRegistration({
+              listingId: item.id,
+              listingKind: item.kind,
+              title: item.title,
               name: user.name,
               email: user.email,
-              title: item.title,
-              body: [college, year, team, phone, note].filter(Boolean).join(" · "),
+              college,
+              year,
+              team,
+              phone,
+              note,
             });
             toast.success("Registration saved.");
             onOpenChange(false);

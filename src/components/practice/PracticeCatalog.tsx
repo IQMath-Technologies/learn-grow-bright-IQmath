@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/app/EmptyState";
 import { ListingActionButton } from "@/components/app/ListingActionButton";
 import { Input } from "@/components/ui/input";
-import type { Surface } from "@/lib/app-path";
 import { useCatalog } from "@/lib/catalog-context";
 import type { CatalogItem, ListingKind } from "@/lib/catalog";
 import { hiringTrack } from "@/lib/hiring-data";
@@ -20,7 +19,6 @@ export function PracticeCatalog({
   kind: ListingKind;
   title: string;
   description: string;
-  surface?: Surface;
 }) {
   const { items, content, ready } = useCatalog();
   const { user } = useSession();
@@ -118,7 +116,14 @@ export function PracticeCatalog({
 
         {filtered.length === 0 ? (
           <div className="mt-6">
-            <EmptyState title="No matches" note="Try another search." />
+            <EmptyState
+              title={listings.length === 0 ? "Nothing published yet" : "No matches"}
+              note={
+                listings.length === 0
+                  ? "New practice sets will appear here after an admin publishes them."
+                  : "Try another search."
+              }
+            />
           </div>
         ) : tab === "topics" && showTabs ? (
           <div className="mt-5 space-y-6">
@@ -155,7 +160,7 @@ function PracticeCard({ item, count }: { item: CatalogItem; count: number }) {
         <h3 className="font-semibold text-navy">{item.title}</h3>
         <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{item.summary}</p>
         <div className="mt-4 flex items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground">{count} sample questions</p>
+          <p className="text-sm text-muted-foreground">{count} questions</p>
           <ListingActionButton item={item} />
         </div>
       </div>

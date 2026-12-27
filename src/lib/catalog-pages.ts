@@ -19,7 +19,7 @@ export const catalogPages: CatalogPage[] = [
     path: "learn/live",
     kind: "live-course",
     title: "Live Classes",
-    description: "Weekly live classes with a mentor.",
+    description: "See the live session name, image, duration, pricing, author and structure, then ask the consultant.",
     statuses: ["open", "upcoming", "live", "ended"],
   },
   {
@@ -44,7 +44,7 @@ export const catalogPages: CatalogPage[] = [
     path: "practice/tests",
     kind: "mock-test",
     title: "Mock Tests",
-    description: "Timed sample tests with saved results.",
+    description: "Timed tests with saved results.",
   },
   {
     path: "practice/hiring",
@@ -56,7 +56,7 @@ export const catalogPages: CatalogPage[] = [
     path: "practice/interviews",
     kind: "mock-interview",
     title: "Mock Interviews",
-    description: "Scheduled sample interview slots.",
+    description: "Scheduled interview slots with feedback.",
   },
   {
     path: "compete/competitions",

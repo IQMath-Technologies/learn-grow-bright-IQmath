@@ -89,10 +89,7 @@ export function MockTestDetailPage({
           <PracticeProgress
             testResults={state.results.filter((result) => result.testId === item.id)}
             interviewResults={[]}
-            skills={[
-              { title: "Percentages", href: "/practice/skills/percentages" },
-              { title: "Logical Puzzles", href: "/practice/skills/logical-puzzles" },
-            ]}
+            skills={[]}
             learnHref={(href) => (surface === "app" || user ? appCatalogPath(href) : href)}
           />
         ) : (

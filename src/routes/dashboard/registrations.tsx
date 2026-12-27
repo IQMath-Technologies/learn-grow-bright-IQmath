@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { RedirectTo } from "@/components/app/RedirectTo";
-import { RequireAuth } from "@/components/app/RequireAuth";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { MyEventsPage } from "@/components/events/MyEventsPage";
 
 export const Route = createFileRoute("/dashboard/registrations")({
+  head: () => ({ meta: [{ title: "My Events | IQmath Technologies" }] }),
   component: () => (
-    <RequireAuth>
-      <RedirectTo href="/dashboard/catalog/compete/competitions" label="Competitions" />
-    </RequireAuth>
+    <DashboardShell title="My Events">
+      <MyEventsPage />
+    </DashboardShell>
   ),
 });

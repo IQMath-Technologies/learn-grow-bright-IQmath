@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import type { ActivityState } from "@/lib/activity";
 import { useCatalog } from "@/lib/catalog-context";
 import { itemHref, type CatalogItem } from "@/lib/catalog-index";
+import { listingTitle } from "@/lib/listing-title";
 import { imageForItem } from "@/lib/item-images";
 import { planLabel } from "@/lib/plans";
 import type { UserProfile } from "@/lib/session";
@@ -207,7 +208,7 @@ function ProfileListing({ item, status }: { item: CatalogItem; status: string })
       >
         <img src={imageForItem(item)} alt="" className="size-12 shrink-0 rounded-xl object-cover" />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold text-navy">{item.title}</p>
+          <p className="truncate font-semibold text-navy">{listingTitle(item, true)}</p>
           <p className="truncate text-xs text-muted-foreground">
             {item.organiser} · {item.category}
           </p>

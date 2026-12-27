@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -95,13 +96,19 @@ function AddAdmitsPage() {
         }}
       >
         <h2 className="font-semibold text-navy">Single admit</h2>
-        <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="Full name" required />
-        <Input value={email} type="email" onChange={(event) => setEmail(event.target.value)} placeholder="Email" required />
-        <Input
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          placeholder="Password (optional for new students)"
-        />
+        <AdminField label="Full name">
+          <Input value={name} onChange={(event) => setName(event.target.value)} required />
+        </AdminField>
+        <AdminField label="Email">
+          <Input value={email} type="email" onChange={(event) => setEmail(event.target.value)} required />
+        </AdminField>
+        <AdminField label="Password">
+          <Input
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Optional for new students"
+          />
+        </AdminField>
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium text-navy">Courses</legend>
           {courses.map((course) => (
@@ -155,19 +162,23 @@ function AddAdmitsPage() {
       >
         <h2 className="font-semibold text-navy">Bulk admit</h2>
         <p className="text-sm text-muted-foreground">CSV columns: Name,Email</p>
-        <select
-          className="h-11 w-full rounded-md border border-input px-2 text-sm"
-          value={bulkCourse}
-          onChange={(event) => setBulkCourse(event.target.value)}
-        >
-          <option value="">Select a course</option>
-          {courses.map((course) => (
-            <option key={course.id} value={course.id}>
-              {course.title}
-            </option>
-          ))}
-        </select>
-        <input name="csv" type="file" accept=".csv,text/csv" className="block text-sm" />
+        <AdminField label="Course">
+          <select
+            className="h-11 w-full rounded-md border border-input px-2 text-sm"
+            value={bulkCourse}
+            onChange={(event) => setBulkCourse(event.target.value)}
+          >
+            <option value="">Select a course</option>
+            {courses.map((course) => (
+              <option key={course.id} value={course.id}>
+                {course.title}
+              </option>
+            ))}
+          </select>
+        </AdminField>
+        <AdminField label="CSV file">
+          <input name="csv" type="file" accept=".csv,text/csv" className="block text-sm" />
+        </AdminField>
         <Button type="submit">Upload CSV</Button>
       </form>
 

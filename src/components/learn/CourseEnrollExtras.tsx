@@ -26,7 +26,7 @@ export function CourseEnrollExtras({ item }: { item: CatalogItem }) {
           onClick={() => {
             activity.enrollTrial(item.id, item.title);
             toast.success("7-day trial started.");
-            pushPath(`/learn/courses/${item.slug}/learn`);
+            pushPath(`/dashboard/catalog/learn/courses/${item.slug}?tab=Modules`);
           }}
         >
           Start 7-day trial
@@ -44,7 +44,7 @@ export function CourseEnrollExtras({ item }: { item: CatalogItem }) {
           if (result.promoId) consumePromo(result.promoId);
           activity.enroll(item.id, item.title);
           toast.success(result.price === 0 ? "Promo applied. Course unlocked." : `Promo applied. Pay ₹${result.price}.`);
-          pushPath(`/learn/courses/${item.slug}/learn`);
+          pushPath(`/dashboard/catalog/learn/courses/${item.slug}?tab=Modules`);
         }}
       >
         <Input value={code} onChange={(event) => setCode(event.target.value)} placeholder="Promo code" />

@@ -2,10 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { StaffAdmin } from "@/components/admin/StaffAdmin";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { requireAdminRoute } from "@/lib/admin-guard";
 import { useAdminSession } from "@/lib/admin-session";
 import { isPlanId, planLabel } from "@/lib/plans";
@@ -44,8 +46,21 @@ function AdminUsers() {
 
   const visible = users.filter((entry) => {
     const q = query.trim().toLowerCase();
-    return !q || [entry.name, entry.email, entry.role, entry.plan].join(" ").toLowerCase().includes(q);
+    return !q || [entry.name, entry.email, entry.role, entry.plan, entry.college, entry.handle].join(" ").toLowerCase().includes(q);
   });
+
+  const refreshUsers = () => setUsers(listUsers());
+
+  const updateUser = (entry: UserProfile, patch: Partial<Pick<UserProfile, "name" | "role" | "plan" | "college">>) => {
+    const message = adminUpdateUser(entry.id, {
+      name: patch.name ?? entry.name,
+      role: patch.role ?? entry.role,
+      plan: patch.plan ?? entry.plan,
+      college: patch.college ?? entry.college,
+    });
+    if (message) toast.error(message);
+    else refreshUsers();
+  };
 
   return (
     <AdminShell title="Users">
@@ -70,141 +85,166 @@ function AdminUsers() {
               setEmail("");
               setPassword("");
               setCollege("");
-              setUsers(listUsers());
+              refreshUsers();
             });
           }}
         >
-          <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="Name" required />
-          <Input value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email" type="email" required />
-          <Input value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Password" type="password" required />
-          <Input value={college} onChange={(event) => setCollege(event.target.value)} placeholder="College" />
-          <select
-            className="h-11 rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
-            value={role}
-            onChange={(event) => {
-              if (isRole(event.target.value)) setRole(event.target.value);
-            }}
-          >
-            <option value="student">student</option>
-            <option value="mentor">mentor</option>
-            <option value="organizer">organizer</option>
-          </select>
-          <select
-            className="h-11 rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
-            value={plan}
-            onChange={(event) => {
-              if (isPlan(event.target.value)) setPlan(event.target.value);
-            }}
-          >
-            <option value="free">Base</option>
-            <option value="pro">Pro</option>
-            <option value="pro-plus">Premium</option>
-          </select>
+          <AdminField label="Name">
+            <Input value={name} onChange={(event) => setName(event.target.value)} required />
+          </AdminField>
+          <AdminField label="Email">
+            <Input value={email} onChange={(event) => setEmail(event.target.value)} type="email" required />
+          </AdminField>
+          <AdminField label="Password">
+            <Input value={password} onChange={(event) => setPassword(event.target.value)} type="password" required />
+          </AdminField>
+          <AdminField label="College">
+            <Input value={college} onChange={(event) => setCollege(event.target.value)} />
+          </AdminField>
+          <AdminField label="Role">
+            <select
+              className="h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+              value={role}
+              onChange={(event) => {
+                if (isRole(event.target.value)) setRole(event.target.value);
+              }}
+            >
+              <option value="student">student</option>
+              <option value="mentor">mentor</option>
+              <option value="organizer">organizer</option>
+            </select>
+          </AdminField>
+          <AdminField label="Plan">
+            <select
+              className="h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+              value={plan}
+              onChange={(event) => {
+                if (isPlan(event.target.value)) setPlan(event.target.value);
+              }}
+            >
+              <option value="free">Base</option>
+              <option value="pro">Pro</option>
+              <option value="pro-plus">Premium</option>
+            </select>
+          </AdminField>
           <Button type="submit" className="sm:col-span-2">
             Create user
           </Button>
         </form>
       ) : null}
-      <Input className="mt-4" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search users" />
-      <ul className="mt-4 space-y-3">
-        {visible.map((entry) => (
-          <li key={entry.id} className="rounded-2xl border border-border bg-card p-4">
-            <p className="text-sm text-muted-foreground">
-              {entry.email} · /u/{entry.handle}
-            </p>
-            {canWrite ? (
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                <Input
-                  defaultValue={entry.name}
-                  onBlur={(event) => {
-                    const message = adminUpdateUser(entry.id, {
-                      name: event.target.value,
-                      role: entry.role,
-                      plan: entry.plan,
-                      college: entry.college,
-                    });
-                    if (message) toast.error(message);
-                    else setUsers(listUsers());
-                  }}
-                />
-                <Input
-                  defaultValue={entry.college}
-                  placeholder="College"
-                  onBlur={(event) => {
-                    const message = adminUpdateUser(entry.id, {
-                      name: entry.name,
-                      role: entry.role,
-                      plan: entry.plan,
-                      college: event.target.value,
-                    });
-                    if (message) toast.error(message);
-                    else setUsers(listUsers());
-                  }}
-                />
-                <select
-                  className="h-11 rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
-                  value={entry.role}
-                  onChange={(event) => {
-                    if (!isRole(event.target.value)) return;
-                    const message = adminUpdateUser(entry.id, {
-                      name: entry.name,
-                      role: event.target.value,
-                      plan: entry.plan,
-                      college: entry.college,
-                    });
-                    if (message) toast.error(message);
-                    else setUsers(listUsers());
-                  }}
-                >
-                  <option value="student">student</option>
-                  <option value="mentor">mentor</option>
-                  <option value="organizer">organizer</option>
-                </select>
-                <select
-                  className="h-11 rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
-                  value={entry.plan}
-                  onChange={(event) => {
-                    if (!isPlan(event.target.value)) return;
-                    const message = adminUpdateUser(entry.id, {
-                      name: entry.name,
-                      role: entry.role,
-                      plan: event.target.value,
-                      college: entry.college,
-                    });
-                    if (message) toast.error(message);
-                    else setUsers(listUsers());
-                  }}
-                >
-                  <option value="free">Base</option>
-                  <option value="pro">Pro</option>
-                  <option value="pro-plus">Premium</option>
-                </select>
-              </div>
+      <AdminField label="Search users" className="mt-4">
+        <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, email or college" />
+      </AdminField>
+      <div className="mt-4 max-w-full overflow-x-auto rounded-2xl border border-border bg-card">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Handle</TableHead>
+              <TableHead>Role</TableHead>
+              <TableHead>Plan</TableHead>
+              <TableHead>College</TableHead>
+              {canWrite ? <TableHead>Actions</TableHead> : null}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {visible.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={canWrite ? 7 : 6} className="text-muted-foreground">
+                  No matching users.
+                </TableCell>
+              </TableRow>
             ) : (
-              <p className="mt-2 text-sm">
-                {entry.name} · {entry.role} · {planLabel(entry.plan)} · {entry.college || "No college"}
-              </p>
+              visible.map((entry) => (
+                <TableRow key={entry.id}>
+                  <TableCell>
+                    {canWrite ? (
+                      <Input
+                        defaultValue={entry.name}
+                        aria-label={`Name for ${entry.email}`}
+                        onBlur={(event) => updateUser(entry, { name: event.target.value })}
+                      />
+                    ) : (
+                      entry.name
+                    )}
+                  </TableCell>
+                  <TableCell>{entry.email}</TableCell>
+                  <TableCell>/u/{entry.handle}</TableCell>
+                  <TableCell>
+                    {canWrite ? (
+                      <select
+                        className="h-11 min-w-28 rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+                        value={entry.role}
+                        aria-label={`Role for ${entry.email}`}
+                        onChange={(event) => {
+                          if (!isRole(event.target.value)) return;
+                          updateUser(entry, { role: event.target.value });
+                        }}
+                      >
+                        <option value="student">student</option>
+                        <option value="mentor">mentor</option>
+                        <option value="organizer">organizer</option>
+                      </select>
+                    ) : (
+                      entry.role
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {canWrite ? (
+                      <select
+                        className="h-11 min-w-28 rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+                        value={entry.plan}
+                        aria-label={`Plan for ${entry.email}`}
+                        onChange={(event) => {
+                          if (!isPlan(event.target.value)) return;
+                          updateUser(entry, { plan: event.target.value });
+                        }}
+                      >
+                        <option value="free">Base</option>
+                        <option value="pro">Pro</option>
+                        <option value="pro-plus">Premium</option>
+                      </select>
+                    ) : (
+                      planLabel(entry.plan)
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {canWrite ? (
+                      <Input
+                        defaultValue={entry.college}
+                        placeholder="College"
+                        aria-label={`College for ${entry.email}`}
+                        onBlur={(event) => updateUser(entry, { college: event.target.value })}
+                      />
+                    ) : (
+                      entry.college || "No college"
+                    )}
+                  </TableCell>
+                  {canWrite ? (
+                    <TableCell>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          const message = adminDeleteUser(entry.id);
+                          if (message) toast.error(message);
+                          else {
+                            toast.success("User removed.");
+                            refreshUsers();
+                          }
+                        }}
+                      >
+                        Delete
+                      </Button>
+                    </TableCell>
+                  ) : null}
+                </TableRow>
+              ))
             )}
-            {canWrite ? (
-              <Button
-                type="button"
-                variant="outline"
-                className="mt-3"
-                onClick={() => {
-                  const message = adminDeleteUser(entry.id);
-                  if (message) toast.error(message);
-                  else {
-                    toast.success("User removed.");
-                    setUsers(listUsers());
-                  }
-                }}
-              >
-                Delete user
-              </Button>
-            ) : null}
-          </li>
-        ))}
-      </ul>
+          </TableBody>
+        </Table>
+      </div>
     </AdminShell>
   );
 }

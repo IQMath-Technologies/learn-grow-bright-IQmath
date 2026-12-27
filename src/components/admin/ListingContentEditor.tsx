@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { CourseLessonsEditor } from "@/components/admin/CourseLessonsEditor";
+import { CourseGuideEditor } from "@/components/admin/CourseGuideEditor";
+import { EventGuideEditor } from "@/components/admin/EventGuideEditor";
+import { LiveSessionEditor } from "@/components/admin/LiveSessionEditor";
 import { useCatalog } from "@/lib/catalog-context";
 import type { CatalogItem } from "@/lib/catalog";
+import { isEventKind } from "@/lib/event-kinds";
 import type { ChoiceQuestion } from "@/lib/questions";
 
 function blankQuestion(topic: string, index: number): ChoiceQuestion {
@@ -31,7 +35,17 @@ export function ListingContentEditor({ item }: { item: CatalogItem }) {
   if (!ready) {
     return <p className="text-sm text-muted-foreground">Loading saved content…</p>;
   }
-  if (item.kind === "course") return <CourseLessonsEditor slug={item.slug} />;
+  if (item.kind === "course") {
+    return (
+      <CourseGuideEditor item={item} />
+    );
+  }
+  if (item.kind === "live-course") {
+    return <LiveSessionEditor item={item} />;
+  }
+  if (isEventKind(item.kind)) {
+    return <EventGuideEditor item={item} />;
+  }
   if (item.kind === "skill-topic" || item.kind === "hiring-track") {
     return <QuestionBankEditor slug={item.slug} topic={item.slug} kind="skills" />;
   }
@@ -68,92 +82,101 @@ function QuestionBankEditor({
     <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
       <h2 className="font-semibold text-navy">{kind === "tests" ? "Mock test content" : "Question bank"}</h2>
       {kind === "tests" ? (
-        <Input value={minutes} onChange={(event) => setMinutes(event.target.value)} placeholder="Minutes" />
+        <AdminField label="Minutes">
+          <Input value={minutes} onChange={(event) => setMinutes(event.target.value)} />
+        </AdminField>
       ) : null}
       {questions.map((question, index) => (
         <div key={question.id} className="space-y-2 rounded-xl border border-border p-3">
-          <Textarea
-            value={question.prompt}
-            onChange={(event) =>
-              setQuestions((current) =>
-                current.map((entry, entryIndex) =>
-                  entryIndex === index ? { ...entry, prompt: event.target.value } : entry,
-                ),
-              )
-            }
-            placeholder="Question"
-          />
-          {question.options.map((option, optionIndex) => (
-            <Input
-              key={`${question.id}-${optionIndex}`}
-              value={option}
+          <AdminField label="Question">
+            <Textarea
+              value={question.prompt}
               onChange={(event) =>
                 setQuestions((current) =>
                   current.map((entry, entryIndex) =>
-                    entryIndex === index
-                      ? {
-                          ...entry,
-                          options: entry.options.map((value, valueIndex) =>
-                            valueIndex === optionIndex ? event.target.value : value,
-                          ),
-                        }
-                      : entry,
+                    entryIndex === index ? { ...entry, prompt: event.target.value } : entry,
                   ),
                 )
               }
-              placeholder={`Option ${optionIndex + 1}`}
             />
+          </AdminField>
+          {question.options.map((option, optionIndex) => (
+            <AdminField key={`${question.id}-${optionIndex}`} label={`Option ${optionIndex + 1}`}>
+              <Input
+                value={option}
+                onChange={(event) =>
+                  setQuestions((current) =>
+                    current.map((entry, entryIndex) =>
+                      entryIndex === index
+                        ? {
+                            ...entry,
+                            options: entry.options.map((value, valueIndex) =>
+                              valueIndex === optionIndex ? event.target.value : value,
+                            ),
+                          }
+                        : entry,
+                    ),
+                  )
+                }
+              />
+            </AdminField>
           ))}
           <div className="grid gap-2 sm:grid-cols-2">
+            <AdminField label="Correct option">
+              <Input
+                value={String(question.answer)}
+                onChange={(event) =>
+                  setQuestions((current) =>
+                    current.map((entry, entryIndex) =>
+                      entryIndex === index ? { ...entry, answer: Number(event.target.value) || 0 } : entry,
+                    ),
+                  )
+                }
+                placeholder="Index starting at 0"
+              />
+            </AdminField>
+            <AdminField label="Difficulty">
+              <select
+                className="h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+                value={question.difficulty}
+                onChange={(event) => {
+                  if (!isDifficulty(event.target.value)) return;
+                  const difficulty = event.target.value;
+                  setQuestions((current) =>
+                    current.map((entry, entryIndex) => (entryIndex === index ? { ...entry, difficulty } : entry)),
+                  );
+                }}
+              >
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </AdminField>
+          </div>
+          <AdminField label="Hint">
             <Input
-              value={String(question.answer)}
+              value={question.hint}
               onChange={(event) =>
                 setQuestions((current) =>
                   current.map((entry, entryIndex) =>
-                    entryIndex === index ? { ...entry, answer: Number(event.target.value) || 0 } : entry,
+                    entryIndex === index ? { ...entry, hint: event.target.value } : entry,
                   ),
                 )
               }
-              placeholder="Correct option index, starting at 0"
             />
-            <select
-              className="h-9 rounded-md border border-input px-2 text-sm"
-              value={question.difficulty}
-              onChange={(event) => {
-                if (!isDifficulty(event.target.value)) return;
-                const difficulty = event.target.value;
+          </AdminField>
+          <AdminField label="Solution">
+            <Textarea
+              value={question.solution}
+              onChange={(event) =>
                 setQuestions((current) =>
-                  current.map((entry, entryIndex) => (entryIndex === index ? { ...entry, difficulty } : entry)),
-                );
-              }}
-            >
-              <option value="Easy">Easy</option>
-              <option value="Medium">Medium</option>
-              <option value="Hard">Hard</option>
-            </select>
-          </div>
-          <Input
-            value={question.hint}
-            onChange={(event) =>
-              setQuestions((current) =>
-                current.map((entry, entryIndex) =>
-                  entryIndex === index ? { ...entry, hint: event.target.value } : entry,
-                ),
-              )
-            }
-            placeholder="Hint"
-          />
-          <Textarea
-            value={question.solution}
-            onChange={(event) =>
-              setQuestions((current) =>
-                current.map((entry, entryIndex) =>
-                  entryIndex === index ? { ...entry, solution: event.target.value } : entry,
-                ),
-              )
-            }
-            placeholder="Solution"
-          />
+                  current.map((entry, entryIndex) =>
+                    entryIndex === index ? { ...entry, solution: event.target.value } : entry,
+                  ),
+                )
+              }
+            />
+          </AdminField>
           <Button
             type="button"
             variant="outline"
@@ -209,12 +232,24 @@ function CodingEditor({ slug }: { slug: string }) {
   return (
     <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
       <h2 className="font-semibold text-navy">Coding problem</h2>
-      <Textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="Prompt" />
-      <Textarea value={starter} onChange={(event) => setStarter(event.target.value)} placeholder="Starter code" />
-      <Input value={hint} onChange={(event) => setHint(event.target.value)} placeholder="Hint" />
-      <Textarea value={solution} onChange={(event) => setSolution(event.target.value)} placeholder="Solution" />
-      <Textarea value={sampleIn} onChange={(event) => setSampleIn(event.target.value)} placeholder="Sample input" />
-      <Input value={sampleOut} onChange={(event) => setSampleOut(event.target.value)} placeholder="Sample output" />
+      <AdminField label="Prompt">
+        <Textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} />
+      </AdminField>
+      <AdminField label="Starter code">
+        <Textarea value={starter} onChange={(event) => setStarter(event.target.value)} />
+      </AdminField>
+      <AdminField label="Hint">
+        <Input value={hint} onChange={(event) => setHint(event.target.value)} />
+      </AdminField>
+      <AdminField label="Solution">
+        <Textarea value={solution} onChange={(event) => setSolution(event.target.value)} />
+      </AdminField>
+      <AdminField label="Sample input">
+        <Textarea value={sampleIn} onChange={(event) => setSampleIn(event.target.value)} />
+      </AdminField>
+      <AdminField label="Sample output">
+        <Input value={sampleOut} onChange={(event) => setSampleOut(event.target.value)} />
+      </AdminField>
       <Button
         type="button"
         onClick={() => {
@@ -249,8 +284,12 @@ function ArticleEditor({ slug }: { slug: string }) {
   return (
     <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
       <h2 className="font-semibold text-navy">Article body</h2>
-      <Textarea value={free} onChange={(event) => setFree(event.target.value)} placeholder="Free preview" />
-      <Textarea value={full} onChange={(event) => setFull(event.target.value)} placeholder="Full article" />
+      <AdminField label="Free preview">
+        <Textarea value={free} onChange={(event) => setFree(event.target.value)} />
+      </AdminField>
+      <AdminField label="Full article">
+        <Textarea value={full} onChange={(event) => setFull(event.target.value)} />
+      </AdminField>
       <Button
         type="button"
         onClick={() => {

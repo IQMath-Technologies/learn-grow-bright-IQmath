@@ -6,8 +6,17 @@ import { toast } from "sonner";
 import { EmptyState } from "@/components/app/EmptyState";
 import { OpportunityCard } from "@/components/app/OpportunityCard";
 import { RegisterDialog } from "@/components/app/RegisterDialog";
+import { CourseDetailsPanel } from "@/components/learn/CourseDetailsPanel";
 import { CourseEnrollExtras } from "@/components/learn/CourseEnrollExtras";
+import { CourseGuidePanel } from "@/components/learn/CourseGuidePanel";
+import { CourseModulesStage } from "@/components/learn/CourseModulesStage";
+import { LiveConsultantPanel } from "@/components/learn/LiveConsultantPanel";
+import { LiveAuthorPanel, LiveSessionDetailsPanel, LiveStructurePanel } from "@/components/learn/LiveSessionPanels";
 import { useCatalog } from "@/lib/catalog-context";
+import { courseGuideFor } from "@/lib/course-guide";
+import { lessonsForCourse } from "@/lib/course-lessons";
+import { courseMeta } from "@/lib/lms-store";
+import { liveConsultantFor, liveGuideFor } from "@/lib/live-session";
 import { AppLink } from "@/components/common/AppLink";
 import { HomePhoto } from "@/components/common/HomePhoto";
 import { Button } from "@/components/ui/button";
@@ -18,11 +27,16 @@ import { listingMeta, relatedItems } from "@/lib/catalog-index";
 import { appItemHref, isPublicReadable, publicActionLabel, type Surface } from "@/lib/app-path";
 import { usePushPath } from "@/lib/nav";
 import { hasPlusPlan } from "@/lib/plans";
+import { addRegistration } from "@/lib/inbox";
+import { listingTitle } from "@/lib/listing-title";
 import { useSession } from "@/lib/session";
 import { imageForItem } from "@/lib/item-images";
 import { cn } from "@/lib/utils";
 
-const tabs = ["Details", "Dates & Deadlines", "FAQs"] as const;
+const listingTabs = ["Details", "Dates & Deadlines", "FAQs"] as const;
+const courseTabs = ["Details", "Agenda", "Modules", "Reference notes"] as const;
+const liveTabs = ["Details", "Author", "Structure", "Consultant"] as const;
+type DetailTab = (typeof listingTabs)[number] | (typeof courseTabs)[number] | (typeof liveTabs)[number];
 
 export function DetailPage({
   item,
@@ -39,14 +53,21 @@ export function DetailPage({
     select: (state) => withSearch(state.location.pathname, state.location.searchStr ?? ""),
   });
   const signInHref = loginPath(item ? appItemHref(item) : nextPath);
-  const { features } = useCatalog();
+  const { features, content } = useCatalog();
   const [slot, setSlot] = useState("2027-01-15 18:00 IST");
-  const [tab, setTab] = useState<(typeof tabs)[number]>("Details");
+  const searchTab = useRouterState({
+    select: (state) => tabFromLocation(state.location.search, state.location.searchStr ?? ""),
+  });
+  const [tab, setTab] = useState<DetailTab>(searchTab ?? "Details");
   const [registerOpen, setRegisterOpen] = useState(false);
 
   useEffect(() => {
     if (item && user) activity.viewItem(item.id);
   }, [activity, item, user]);
+
+  useEffect(() => {
+    if (searchTab) setTab(searchTab);
+  }, [searchTab]);
 
   if (!item) {
     return (
@@ -59,6 +80,14 @@ export function DetailPage({
   const enrolled = activity.state.enrolled.includes(item.id);
   const registered = activity.state.registrations.includes(item.id);
   const saved = activity.state.saved.includes(item.id);
+  const tabs = item.kind === "course" ? courseTabs : item.kind === "live-course" ? liveTabs : listingTabs;
+  const courseGuide =
+    item.kind === "course"
+      ? courseGuideFor(item.slug, item, lessonsForCourse(item.slug, content.courses), content.courseGuides)
+      : null;
+  const liveGuide = item.kind === "live-course" ? liveGuideFor(item.slug, item, content.liveGuides) : null;
+  const liveConsultant = liveConsultantFor(content.liveConsultant);
+  const watchingModules = item.kind === "course" && tab === "Modules" && enrolled;
 
   const goLogin = () => {
     toast.error("Sign in to continue.");
@@ -89,7 +118,11 @@ export function DetailPage({
     if (item.kind === "course" || item.kind === "live-course") {
       if (enrolled) {
         if (item.kind === "course") {
-          pushPath(`/learn/courses/${item.slug}/learn`);
+          if (courseMeta(item.id).courseType === "coding") {
+            pushPath(`/learn/courses/${item.slug}/learn`);
+            return;
+          }
+          setTab("Modules");
           return;
         }
         toast.success("You are already enrolled.");
@@ -98,12 +131,12 @@ export function DetailPage({
       if (item.priceInr > 0 && !hasPlusPlan(user.plan)) {
         activity.enroll(item.id, item.title);
         toast.success("Sample checkout complete. Razorpay keys are not connected yet.");
-        if (item.kind === "course") pushPath(`/learn/courses/${item.slug}/learn`);
+        if (item.kind === "course") setTab("Modules");
         return;
       }
       activity.enroll(item.id, item.title);
       toast.success("Enrolled.");
-      if (item.kind === "course") pushPath(`/learn/courses/${item.slug}/learn`);
+      if (item.kind === "course") setTab("Modules");
       return;
     }
     if (
@@ -121,6 +154,14 @@ export function DetailPage({
         return;
       }
       activity.register(item.id, item.title);
+      addRegistration({
+        listingId: item.id,
+        listingKind: item.kind,
+        title: item.title,
+        name: user.name,
+        email: user.email,
+        college: user.college,
+      });
       toast.success("Registered.");
       return;
     }
@@ -154,7 +195,10 @@ export function DetailPage({
 
   const primaryLabel = () => {
     if (surface === "public") return publicActionLabel(item, Boolean(user));
-    if (item.kind === "course") return enrolled ? "Continue learning" : "Enroll";
+    if (item.kind === "course") {
+      if (!enrolled) return "Enroll";
+      return courseMeta(item.id).courseType === "coding" ? "Open challenges" : "Open modules";
+    }
     if (item.kind === "workshop") return registered ? "Registered" : "Register";
     if (item.kind === "competition" || item.kind === "hackathon" || item.kind === "campus") {
       return registered ? "Registered" : "Register";
@@ -181,7 +225,16 @@ export function DetailPage({
   };
 
   return (
-    <div className="bg-card pb-[calc(12rem+env(safe-area-inset-bottom))] lg:bg-background lg:pb-4">
+    <div
+      className={cn(
+        "bg-card lg:bg-background lg:pb-4",
+        watchingModules && enrolled
+          ? "pb-4"
+          : item.kind === "live-course"
+            ? "pb-[calc(16rem+env(safe-area-inset-bottom))]"
+            : "pb-[calc(12rem+env(safe-area-inset-bottom))]",
+      )}
+    >
       <div className="container-page py-2 sm:py-3">
         <div className="flex items-center gap-2">
           <button
@@ -208,11 +261,12 @@ export function DetailPage({
             ))}
           </div>
         </div>
-        <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className={cn("mt-3 grid gap-4", watchingModules ? "" : "lg:grid-cols-[minmax(0,1fr)_18rem]")}>
           <div className="space-y-3">
+            {watchingModules ? null : (
             <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
               <div className="relative h-28 overflow-hidden sm:h-32">
-                <HomePhoto src={imageForItem(item)} alt={item.title} className="absolute inset-0" />
+                <HomePhoto src={imageForItem(item)} alt={listingTitle(item, Boolean(user))} className="absolute inset-0" />
               </div>
               <div className="p-4">
               <div className="flex items-start justify-between gap-3">
@@ -252,11 +306,13 @@ export function DetailPage({
               <div className="mt-2 min-w-0">
                 <p className="text-sm font-semibold text-primary">{kindLabels[item.kind]}</p>
                 <h1 className="mt-1 font-display text-2xl font-extrabold text-navy sm:text-3xl">
-                  {item.title}
+                  {listingTitle(item, Boolean(user))}
                 </h1>
-                <p className="mt-1 text-sm text-muted-foreground">{item.organiser}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {item.kind === "live-course" ? `Author: ${item.organiser}` : item.organiser}
+                </p>
               </div>
-              <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+              <dl className={cn("mt-3 grid gap-2 text-sm", item.kind === "course" ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
                 <div className="flex gap-3">
                   <MapPin className="mt-0.5 size-4 text-primary" />
                   <div>
@@ -271,13 +327,15 @@ export function DetailPage({
                     <dd className="text-muted-foreground">{item.teamSize ?? item.duration}</dd>
                   </div>
                 </div>
-                <div className="flex gap-3">
-                  <CalendarDays className="mt-0.5 size-4 text-primary" />
-                  <div>
-                    <dt className="font-medium text-navy">Schedule</dt>
-                    <dd className="text-muted-foreground">{listingMeta(item)}</dd>
+                {item.kind === "course" ? null : (
+                  <div className="flex gap-3">
+                    <CalendarDays className="mt-0.5 size-4 text-primary" />
+                    <div>
+                      <dt className="font-medium text-navy">Schedule</dt>
+                      <dd className="text-muted-foreground">{listingMeta(item)}</dd>
+                    </div>
                   </div>
-                </div>
+                )}
               </dl>
               <div className="mt-3 flex flex-wrap gap-2">
                 {item.tags.map((tag) => (
@@ -288,8 +346,21 @@ export function DetailPage({
               </div>
               </div>
             </section>
+            )}
 
-            {tab === "Details" ? (
+            {tab === "Details" && item.kind === "course" ? <CourseDetailsPanel item={item} /> : null}
+
+            {tab === "Details" && item.kind === "live-course" ? <LiveSessionDetailsPanel item={item} /> : null}
+
+            {tab === "Author" && item.kind === "live-course" ? <LiveAuthorPanel item={item} /> : null}
+
+            {tab === "Structure" && liveGuide ? <LiveStructurePanel guide={liveGuide} /> : null}
+
+            {tab === "Consultant" && item.kind === "live-course" ? (
+              <LiveConsultantPanel item={item} consultant={liveConsultant} surface={surface} />
+            ) : null}
+
+            {tab === "Details" && item.kind !== "course" && item.kind !== "live-course" ? (
               <>
                 <section className="rounded-2xl border border-border bg-card p-4">
                   <h2 className="flex items-center gap-2 text-lg font-bold text-navy">
@@ -311,6 +382,14 @@ export function DetailPage({
                   </ul>
                 </section>
               </>
+            ) : null}
+
+            {item.kind === "course" && courseGuide && tab === "Modules" ? (
+              <CourseModulesStage item={item} guide={courseGuide} />
+            ) : null}
+
+            {item.kind === "course" && courseGuide && (tab === "Agenda" || tab === "Reference notes") ? (
+              <CourseGuidePanel tab={tab} guide={courseGuide} />
             ) : null}
 
             {tab === "Dates & Deadlines" ? (
@@ -347,6 +426,7 @@ export function DetailPage({
               </section>
             ) : null}
 
+            {watchingModules ? null : (
             <section>
               <h2 className="text-lg font-bold text-navy">Related</h2>
               <div className="mt-2 grid gap-3 md:grid-cols-2">
@@ -355,14 +435,18 @@ export function DetailPage({
                 ))}
               </div>
             </section>
+            )}
           </div>
 
+          {watchingModules ? null : (
           <aside className="hidden h-fit rounded-2xl border border-border bg-card p-4 shadow-soft lg:block">
             <p className="font-display text-2xl font-extrabold text-navy">
               {item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}
             </p>
             {item.prize ? <p className="mt-2 text-sm">Prize: {item.prize}</p> : null}
-            <p className="mt-2 text-sm text-muted-foreground">{listingMeta(item)}</p>
+            {item.kind === "course" ? null : (
+              <p className="mt-2 text-sm text-muted-foreground">{listingMeta(item)}</p>
+            )}
             {surface === "app" && (item.kind === "mentorship" || item.kind === "mock-interview") && (
               <label className="mt-4 block text-sm">
                 Slot
@@ -380,9 +464,9 @@ export function DetailPage({
             <Button type="button" className="mt-4 w-full rounded-full" onClick={primary}>
               {primaryLabel()}
             </Button>
-            {surface === "app" && item.kind === "course" && enrolled ? (
-              <Button asChild variant="outline" className="mt-2 w-full rounded-full">
-                <AppLink href={`/learn/courses/${item.slug}/learn`}>Open player</AppLink>
+            {item.kind === "live-course" ? (
+              <Button type="button" variant="outline" className="mt-2 w-full rounded-full" onClick={() => setTab("Consultant")}>
+                Ask the consultant
               </Button>
             ) : null}
             {surface === "app" && user ? <CourseEnrollExtras item={item} /> : null}
@@ -395,14 +479,23 @@ export function DetailPage({
               </p>
             ) : null}
           </aside>
+          )}
         </div>
       </div>
 
+      {watchingModules && enrolled ? null : (
       <div className="fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-30 px-4 lg:hidden">
-        <div className="relative rounded-3xl border border-border bg-card px-3 pb-3 pt-5 shadow-lift">
-          <p className="absolute -top-3 left-1/2 max-w-[calc(100%-2rem)] -translate-x-1/2 truncate rounded-full bg-navy px-3 py-1 text-[11px] font-semibold text-navy-foreground">
-            {listingMeta(item)}
-          </p>
+        <div
+          className={cn(
+            "relative rounded-3xl border border-border bg-card px-3 pb-3 shadow-lift",
+            item.kind === "course" ? "pt-3" : "pt-5",
+          )}
+        >
+          {item.kind === "course" ? null : (
+            <p className="absolute -top-3 left-1/2 max-w-[calc(100%-2rem)] -translate-x-1/2 truncate rounded-full bg-navy px-3 py-1 text-[11px] font-semibold text-navy-foreground">
+              {listingMeta(item)}
+            </p>
+          )}
           {surface === "app" && (item.kind === "mentorship" || item.kind === "mock-interview") ? (
             <label className="mb-2 block text-sm">
               Slot
@@ -420,6 +513,11 @@ export function DetailPage({
           <Button type="button" className="h-12 w-full rounded-full text-base" onClick={primary}>
             {primaryLabel()}
           </Button>
+          {item.kind === "live-course" ? (
+            <Button type="button" variant="outline" className="mt-2 h-11 w-full rounded-full" onClick={() => setTab("Consultant")}>
+              Ask the consultant
+            </Button>
+          ) : null}
           {!user && !isPublicReadable(item.kind) ? (
             <p className="mt-2 text-center text-xs text-muted-foreground">
               Sign in to use this on IQmath.{" "}
@@ -430,9 +528,18 @@ export function DetailPage({
           ) : null}
         </div>
       </div>
+      )}
       {surface === "app" && user ? (
         <RegisterDialog item={item} user={user} open={registerOpen} onOpenChange={setRegisterOpen} />
       ) : null}
     </div>
   );
+}
+
+function tabFromLocation(search: unknown, searchStr: string): DetailTab | null {
+  if (typeof search === "object" && search !== null && "tab" in search && search.tab === "Modules") {
+    return "Modules";
+  }
+  if (searchStr.includes("tab=Modules")) return "Modules";
+  return null;
 }

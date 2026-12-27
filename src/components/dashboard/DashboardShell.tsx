@@ -3,8 +3,6 @@ import { useRouterState } from "@tanstack/react-router";
 
 import { AppLink } from "@/components/common/AppLink";
 import { RequireAuth } from "@/components/app/RequireAuth";
-import { planLabel } from "@/lib/plans";
-import { useSession } from "@/lib/session";
 import { workspaceAccountLinks, workspaceNav } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
@@ -19,17 +17,12 @@ export function DashboardShell({
   children: ReactNode;
   padded?: boolean;
 }) {
-  const { user } = useSession();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
     <RequireAuth>
       <div className="lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
         <aside className="hidden overflow-hidden border-r border-border bg-card lg:sticky lg:top-16 lg:flex lg:h-[calc(100dvh-4rem)] lg:flex-col">
-          <div className="shrink-0 border-b border-border px-4 py-3">
-            <p className="font-semibold text-navy">{user?.name}</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">{planLabel(user?.plan)} plan</p>
-          </div>
           <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-2" aria-label="Workspace">
             {workspaceNav.map((group) => (
               <NavGroup key={group.title} title={group.title} links={group.items} pathname={pathname} />

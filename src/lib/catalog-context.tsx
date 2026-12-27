@@ -13,7 +13,6 @@ import { seedItems, setLiveItems } from "@/lib/catalog-live";
 import {
   emptyOverrides,
   mergeCatalog,
-  readCatalogOverrides,
   writeCatalogOverrides,
   type CatalogOverrides,
 } from "@/lib/catalog-store";
@@ -26,6 +25,7 @@ import {
   type LiveContent,
 } from "@/lib/content-store";
 import { defaultFeatures, readFeatures, writeFeatures, type FeatureFlags } from "@/lib/feature-store";
+import { purgeLeftoverSampleState } from "@/lib/sample-purge";
 
 interface CatalogValue {
   items: CatalogItem[];
@@ -60,7 +60,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const content = useMemo(() => mergeContent(contentOverrides), [contentOverrides]);
 
   useEffect(() => {
-    const nextOverrides = readCatalogOverrides();
+    const nextOverrides = purgeLeftoverSampleState();
     const nextFeatures = readFeatures();
     const nextContent = readContentOverrides();
     setOverrides(nextOverrides);

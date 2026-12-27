@@ -135,6 +135,34 @@ export function emptyOverrides(): CatalogOverrides {
   return { extras: [], patches: {}, hidden: [] };
 }
 
+function isLeftoverSampleListing(item: CatalogItem) {
+  const text = `${item.title} ${item.slug} ${item.summary} ${item.description}`.toLowerCase();
+  return (
+    text.includes("demo") ||
+    text.includes("sample") ||
+    text.includes("verification") ||
+    text.includes("catalog sync") ||
+    text.includes(" lms") ||
+    text.endsWith(" lms") ||
+    item.title.toLowerCase().endsWith(" lms")
+  );
+}
+
+export function leftoverSampleListings(overrides: CatalogOverrides) {
+  return overrides.extras.filter(isLeftoverSampleListing);
+}
+
+export function withoutLeftoverSamples(overrides: CatalogOverrides): CatalogOverrides {
+  const removed = leftoverSampleListings(overrides);
+  if (removed.length === 0 && Object.keys(overrides.patches).length === 0) return overrides;
+  const extras = overrides.extras.filter((item) => !removed.some((entry) => entry.id === item.id));
+  return {
+    extras,
+    patches: {},
+    hidden: overrides.hidden.filter((id) => extras.some((item) => item.id === id)),
+  };
+}
+
 export function readCatalogOverrides(): CatalogOverrides {
   try {
     const raw = localStorage.getItem(CATALOG_KEY);
@@ -282,6 +310,10 @@ export function buildCatalogItem(input: {
     ...(input.prize ? { prize: input.prize } : {}),
     ...(input.teamSize ? { teamSize: input.teamSize } : {}),
     ...(typeof input.premium === "boolean" ? { premium: input.premium } : {}),
+    ...(input.imageUrl?.trim() ? { imageUrl: input.imageUrl.trim() } : {}),
+    ...(input.authorTitle?.trim() ? { authorTitle: input.authorTitle.trim() } : {}),
+    ...(input.authorBio?.trim() ? { authorBio: input.authorBio.trim() } : {}),
+    ...(input.authorImage?.trim() ? { authorImage: input.authorImage.trim() } : {}),
   };
 }
 

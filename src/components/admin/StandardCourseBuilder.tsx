@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,8 +33,10 @@ export function StandardCourseBuilder({ slug }: { slug: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
-        <Input value={moduleName} onChange={(event) => setModuleName(event.target.value)} placeholder="Module title" />
+      <div className="flex flex-wrap items-end gap-2">
+        <AdminField label="Module title" className="min-w-56 flex-1">
+          <Input value={moduleName} onChange={(event) => setModuleName(event.target.value)} />
+        </AdminField>
         <Button
           type="button"
           variant="outline"
@@ -106,93 +109,106 @@ export function StandardCourseBuilder({ slug }: { slug: string }) {
       <ul className="space-y-3">
         {lessons.map((lesson, index) => (
           <li key={lesson.id} className="space-y-2 rounded-xl border border-border p-3">
-            <Input
-              value={lesson.module}
-              onChange={(event) =>
-                persist(lessons.map((entry, entryIndex) => (entryIndex === index ? { ...entry, module: event.target.value } : entry)))
-              }
-            />
-            <Input
-              value={lesson.title}
-              onChange={(event) =>
-                persist(lessons.map((entry, entryIndex) => (entryIndex === index ? { ...entry, title: event.target.value } : entry)))
-              }
-            />
-            <select
-              className="h-11 rounded-md border border-input px-2 text-sm"
-              value={lesson.type}
-              onChange={(event) => {
-                const nextType = event.target.value;
-                if (!isLessonType(nextType)) return;
-                persist(
-                  lessons.map((entry, entryIndex) =>
-                    entryIndex === index ? { ...entry, type: nextType } : entry,
-                  ),
-                );
-              }}
-            >
-              {lessonTypes.map((entry) => (
-                <option key={entry.type} value={entry.type}>
-                  {entry.label}
-                </option>
-              ))}
-            </select>
-            <Input
-              value={lesson.url}
-              onChange={(event) =>
-                persist(lessons.map((entry, entryIndex) => (entryIndex === index ? { ...entry, url: event.target.value } : entry)))
-              }
-              placeholder="YouTube, Drive, or form URL"
-            />
-            {lesson.type === "video" ? (
-              <Textarea
-                value={lesson.resourceLinks.map((entry) => `${entry.title} | ${entry.link}`).join("\n")}
-                onChange={(event) => {
-                  const resourceLinks = event.target.value
-                    .split("\n")
-                    .map((line) => line.trim())
-                    .filter(Boolean)
-                    .flatMap((line) => {
-                      const [title, ...rest] = line.split("|");
-                      const link = rest.join("|").trim();
-                      return title?.trim() && link ? [{ title: title.trim(), link }] : [];
-                    });
-                  persist(lessons.map((entry, entryIndex) => (entryIndex === index ? { ...entry, resourceLinks } : entry)));
-                }}
-                placeholder="Resources: title | https://..."
-              />
-            ) : null}
-            {lesson.type === "assignment" || lesson.type === "note" ? (
-              <Textarea
-                value={lesson.instructions || lesson.notes}
+            <AdminField label="Module">
+              <Input
+                value={lesson.module}
                 onChange={(event) =>
+                  persist(lessons.map((entry, entryIndex) => (entryIndex === index ? { ...entry, module: event.target.value } : entry)))
+                }
+              />
+            </AdminField>
+            <AdminField label="Lesson title">
+              <Input
+                value={lesson.title}
+                onChange={(event) =>
+                  persist(lessons.map((entry, entryIndex) => (entryIndex === index ? { ...entry, title: event.target.value } : entry)))
+                }
+              />
+            </AdminField>
+            <AdminField label="Lesson type">
+              <select
+                className="h-11 w-full rounded-md border border-input px-2 text-sm"
+                value={lesson.type}
+                onChange={(event) => {
+                  const nextType = event.target.value;
+                  if (!isLessonType(nextType)) return;
                   persist(
                     lessons.map((entry, entryIndex) =>
-                      entryIndex === index
-                        ? { ...entry, instructions: event.target.value, notes: event.target.value }
-                        : entry,
+                      entryIndex === index ? { ...entry, type: nextType } : entry,
                     ),
-                  )
+                  );
+                }}
+              >
+                {lessonTypes.map((entry) => (
+                  <option key={entry.type} value={entry.type}>
+                    {entry.label}
+                  </option>
+                ))}
+              </select>
+            </AdminField>
+            <AdminField label="URL">
+              <Input
+                value={lesson.url}
+                onChange={(event) =>
+                  persist(lessons.map((entry, entryIndex) => (entryIndex === index ? { ...entry, url: event.target.value } : entry)))
                 }
-                placeholder="Instructions or notes"
+                placeholder="YouTube, Drive, or form URL"
               />
+            </AdminField>
+            {lesson.type === "video" ? (
+              <AdminField label="Resources">
+                <Textarea
+                  value={lesson.resourceLinks.map((entry) => `${entry.title} | ${entry.link}`).join("\n")}
+                  onChange={(event) => {
+                    const resourceLinks = event.target.value
+                      .split("\n")
+                      .map((line) => line.trim())
+                      .filter(Boolean)
+                      .flatMap((line) => {
+                        const [title, ...rest] = line.split("|");
+                        const link = rest.join("|").trim();
+                        return title?.trim() && link ? [{ title: title.trim(), link }] : [];
+                      });
+                    persist(lessons.map((entry, entryIndex) => (entryIndex === index ? { ...entry, resourceLinks } : entry)));
+                  }}
+                  placeholder="title | https://..."
+                />
+              </AdminField>
             ) : null}
-            {lesson.type === "code_test" ? (
-              <Textarea
-                value={JSON.stringify(lesson.testConfig, null, 2)}
-                onChange={(event) => {
-                  try {
-                    const parsed: unknown = JSON.parse(event.target.value);
+            {lesson.type === "assignment" || lesson.type === "note" ? (
+              <AdminField label="Instructions or notes">
+                <Textarea
+                  value={lesson.instructions || lesson.notes}
+                  onChange={(event) =>
                     persist(
                       lessons.map((entry, entryIndex) =>
-                        entryIndex === index ? { ...entry, testConfig: readCodeTestProblems(parsed) } : entry,
+                        entryIndex === index
+                          ? { ...entry, instructions: event.target.value, notes: event.target.value }
+                          : entry,
                       ),
-                    );
-                  } catch {
-                    return;
+                    )
                   }
-                }}
-              />
+                />
+              </AdminField>
+            ) : null}
+            {lesson.type === "code_test" ? (
+              <AdminField label="Code test problems">
+                <Textarea
+                  value={JSON.stringify(lesson.testConfig, null, 2)}
+                  onChange={(event) => {
+                    try {
+                      const parsed: unknown = JSON.parse(event.target.value);
+                      persist(
+                        lessons.map((entry, entryIndex) =>
+                          entryIndex === index ? { ...entry, testConfig: readCodeTestProblems(parsed) } : entry,
+                        ),
+                      );
+                    } catch {
+                      return;
+                    }
+                  }}
+                />
+              </AdminField>
             ) : null}
             <Button
               type="button"

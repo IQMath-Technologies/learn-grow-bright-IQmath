@@ -84,7 +84,9 @@ export function imageForKind(kind: string) {
   return kindImages[kind] ?? fallbackImage;
 }
 
-export function imageForItem(item: { slug: string; kind: string }) {
+export function imageForItem(item: { slug: string; kind: string; imageUrl?: string }) {
+  const custom = item.imageUrl?.trim();
+  if (custom) return custom;
   const mapped = slugImages[item.slug];
   if (mapped) return mapped;
   const fallback = topicPool[hashSlug(item.slug) % topicPool.length];

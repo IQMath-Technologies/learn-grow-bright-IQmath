@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -65,7 +66,7 @@ function StudentsPage() {
               </div>
               {resetId === student.id ? (
                 <form
-                  className="mt-3 flex flex-wrap gap-2"
+                  className="mt-3 flex flex-wrap items-end gap-2"
                   onSubmit={(event) => {
                     event.preventDefault();
                     void adminResetPassword(student.id, password).then((error) => {
@@ -79,13 +80,14 @@ function StudentsPage() {
                     });
                   }}
                 >
-                  <Input
-                    type="password"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    placeholder="New password"
-                    required
-                  />
+                  <AdminField label="New password">
+                    <Input
+                      type="password"
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                      required
+                    />
+                  </AdminField>
                   <Button type="submit">Save password</Button>
                 </form>
               ) : null}

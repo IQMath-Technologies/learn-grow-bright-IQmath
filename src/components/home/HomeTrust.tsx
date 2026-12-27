@@ -7,8 +7,11 @@ import { useCatalog } from "@/lib/catalog-context";
 import { homeSteps, homeTrustPoints, homeTrustStats } from "@/lib/site-data";
 
 export function HomeTrust() {
-  const { content } = useCatalog();
+  const { content, items } = useCatalog();
   const homeReviews = content.reviews;
+  const trustStats = homeTrustStats.map((stat) =>
+    stat.label === "Live listings" ? { ...stat, value: items.length } : stat,
+  );
   return (
     <div className="bg-card">
       <div className="container-page space-y-6 pb-6">
@@ -47,7 +50,7 @@ export function HomeTrust() {
                   Learner activity, certificates and ratings from IQmath cohorts.
                 </p>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  {homeTrustStats.map((stat) => (
+                  {trustStats.map((stat) => (
                     <article key={stat.label} className="rounded-2xl bg-navy-foreground/10 p-4">
                       <p className="font-display text-3xl font-bold">
                         {stat.decimals ? (stat.value / 10).toFixed(stat.decimals) : <Counter value={stat.value} />}

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/learn/live/")({
   component: () => (
     <KindListing
       title="Live Classes"
-      description="Read the class details, then sign in to enroll."
+      description="Open a live session to see the image, details, duration, pricing, author and structure. Ask the consultant for information or registration."
       kind="live-course"
       statuses={["open", "upcoming", "live", "ended"]}
     />

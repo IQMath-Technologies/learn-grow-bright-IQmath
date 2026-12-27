@@ -6,9 +6,12 @@ import { appItemHref } from "@/lib/app-path";
 import { loginPath } from "@/lib/auth-path";
 import type { CatalogItem } from "@/lib/catalog";
 import { useCatalog } from "@/lib/catalog-context";
+import { courseModulesHref } from "@/lib/course-lesson-context";
 import { isEnrollKind, isRegisterKind, listingActionLabel } from "@/lib/listing-action";
+import { courseMeta } from "@/lib/lms-store";
 import { playPath } from "@/lib/mcq-data";
 import { usePushPath } from "@/lib/nav";
+import { addRegistration } from "@/lib/inbox";
 import { useSession } from "@/lib/session";
 
 export function ListingActionButton({ item }: { item: CatalogItem }) {
@@ -27,7 +30,11 @@ export function ListingActionButton({ item }: { item: CatalogItem }) {
 
   const continueAfterEnroll = () => {
     if (item.kind === "course") {
-      pushPath(`/learn/courses/${item.slug}/learn`);
+      if (courseMeta(item.id).courseType === "coding") {
+        pushPath(`/learn/courses/${item.slug}/learn`);
+        return;
+      }
+      pushPath(courseModulesHref(item.slug, "app"));
       return;
     }
     if (item.kind === "skill-topic") {
@@ -75,6 +82,14 @@ export function ListingActionButton({ item }: { item: CatalogItem }) {
         return;
       }
       activity.register(item.id, item.title);
+      addRegistration({
+        listingId: item.id,
+        listingKind: item.kind,
+        title: item.title,
+        name: user.name,
+        email: user.email,
+        college: user.college,
+      });
       toast.success("Registered.");
       return;
     }

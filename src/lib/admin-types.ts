@@ -37,12 +37,12 @@ export function canAccessAdminPath(role: AdminRole, pathname: string) {
   if (pathname.startsWith("/admin/login") || pathname.startsWith("/admin/reset")) return true;
   if (
     pathname.startsWith("/admin/catalog") ||
+    pathname.startsWith("/admin/question-bank") ||
     pathname.startsWith("/admin/listings") ||
     pathname.startsWith("/admin/courses") ||
     pathname.startsWith("/admin/create-course") ||
     pathname.startsWith("/admin/course") ||
     pathname.startsWith("/admin/code-arena") ||
-    pathname.startsWith("/admin/certificates") ||
     pathname.startsWith("/admin/promo-codes") ||
     pathname.startsWith("/admin/assignments")
   ) {
