@@ -54,6 +54,7 @@ export function SiteFooter() {
               </AppLink>
             ))}
             <span className="inline-flex min-h-11 items-center">X</span>
+            <span className="inline-flex min-h-11 items-center">Facebook</span>
           </div>
           <p>© IQmath Technologies. All rights reserved.</p>
           <p>
