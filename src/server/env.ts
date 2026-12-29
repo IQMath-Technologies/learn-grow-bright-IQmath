@@ -66,7 +66,7 @@ export function getDatabaseConfig(): DatabaseConfig {
 }
 
 export function getAppUrl() {
-  return processEnvValue("APP_URL") ?? "http://localhost:8080";
+  return (processEnvValue("APP_URL") ?? "http://localhost:8080").replace(/\/+$/, "");
 }
 
 export function requestIsHttps() {

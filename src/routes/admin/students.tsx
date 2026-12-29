@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { demoLearners } from "@/lib/demo-learners";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { requireAdminRoute } from "@/lib/admin-guard";
@@ -11,7 +12,7 @@ import { readStoredActivity } from "@/lib/activity";
 import { removeUserLmsRecords } from "@/lib/course-access";
 import { useCatalog } from "@/lib/catalog-context";
 import { managedCatalog } from "@/lib/catalog-store";
-import { useSession, type UserProfile } from "@/lib/session";
+import { type UserProfile } from "@/lib/session";
 
 export const Route = createFileRoute("/admin/students")({
   beforeLoad: () => requireAdminRoute("/admin/students"),
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/admin/students")({
 });
 
 function StudentsPage() {
-  const { listUsers, adminDeleteUser, adminResetPassword } = useSession();
+  const { listUsers, adminDeleteUser, adminResetPassword } = demoLearners;
   const { overrides } = useCatalog();
   const courses = managedCatalog(overrides).filter((item) => item.kind === "course");
   const [users, setUsers] = useState<UserProfile[]>([]);

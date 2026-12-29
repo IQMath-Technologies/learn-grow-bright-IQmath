@@ -4,13 +4,13 @@ import { toast } from "sonner";
 
 import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { demoLearners } from "@/lib/demo-learners";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { requireAdminRoute } from "@/lib/admin-guard";
 import { notifyUsers, readStoredActivity } from "@/lib/activity";
 import { useCatalog } from "@/lib/catalog-context";
 import { managedCatalog } from "@/lib/catalog-store";
-import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/admin/messages")({
   beforeLoad: () => requireAdminRoute("/admin/messages"),
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/admin/messages")({
 });
 
 function MessagesPage() {
-  const { listUsers } = useSession();
+  const { listUsers } = demoLearners;
   const { overrides } = useCatalog();
   const courses = managedCatalog(overrides).filter((item) => item.kind === "course");
   const students = listUsers().filter((entry) => entry.role === "student");

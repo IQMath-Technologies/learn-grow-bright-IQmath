@@ -1,13 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { RedirectTo } from "@/components/app/RedirectTo";
-import { RequireAuth } from "@/components/app/RequireAuth";
-
+/** Kept for old links. */
 export const Route = createFileRoute("/profile")({
-  head: () => ({ meta: [{ title: "My Profile | IQmath Technologies" }] }),
-  component: () => (
-    <RequireAuth>
-      <RedirectTo href="/dashboard/profile" label="My Profile" />
-    </RequireAuth>
-  ),
+  beforeLoad: () => {
+    throw redirect({ to: "/dashboard/profile" });
+  },
 });

@@ -15,6 +15,7 @@ import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as HostRouteImport } from './routes/host'
 import { Route as LoginRouteImport } from './routes/login'
@@ -23,17 +24,23 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RefundsRouteImport } from './routes/refunds'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as AdminLoginIndexRouteImport } from './routes/admin-login/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAccountsRouteImport } from './routes/admin/accounts'
 import { Route as AdminAddAdmitsRouteImport } from './routes/admin/add-admits'
 import { Route as AdminAssignmentsRouteImport } from './routes/admin/assignments'
 import { Route as AdminCodeArenaRouteImport } from './routes/admin/code-arena'
+import { Route as AdminCompetitionsRouteImport } from './routes/admin/competitions'
+import { Route as AdminContactMessagesRouteImport } from './routes/admin/contact-messages'
 import { Route as AdminCoursesRouteImport } from './routes/admin/courses'
 import { Route as AdminCreateCourseRouteImport } from './routes/admin/create-course'
+import { Route as AdminEmailsRouteImport } from './routes/admin/emails'
 import { Route as AdminInboxRouteImport } from './routes/admin/inbox'
 import { Route as AdminListingsRouteImport } from './routes/admin/listings'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
@@ -43,7 +50,9 @@ import { Route as AdminResetRouteImport } from './routes/admin/reset'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminStudentsRouteImport } from './routes/admin/students'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as CompeteIndexRouteImport } from './routes/compete/index'
+import { Route as CompetitionsIndexRouteImport } from './routes/competitions/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardBillingRouteImport } from './routes/dashboard/billing'
 import { Route as DashboardBookingsRouteImport } from './routes/dashboard/bookings'
@@ -53,8 +62,10 @@ import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile
 import { Route as DashboardRegistrationsRouteImport } from './routes/dashboard/registrations'
 import { Route as DashboardResultsRouteImport } from './routes/dashboard/results'
 import { Route as DashboardSavedRouteImport } from './routes/dashboard/saved'
+import { Route as InviteTokenRouteImport } from './routes/invite/$token'
 import { Route as LearnIndexRouteImport } from './routes/learn/index'
 import { Route as MentorApplyRouteImport } from './routes/mentor.apply'
+import { Route as OrganiseIndexRouteImport } from './routes/organise/index'
 import { Route as PracticeIndexRouteImport } from './routes/practice/index'
 import { Route as ResourcesIndexRouteImport } from './routes/resources/index'
 import { Route as ResourcesResumeRouteImport } from './routes/resources/resume'
@@ -67,13 +78,21 @@ import { Route as AdminQuestionBankResultsRouteImport } from './routes/admin/que
 import { Route as AdminQuestionBankSectionsRouteImport } from './routes/admin/question-bank/sections'
 import { Route as AdminResetIndexRouteImport } from './routes/admin/reset.index'
 import { Route as AdminResetTokenRouteImport } from './routes/admin/reset.$token'
+import { Route as AdminReviewIndexRouteImport } from './routes/admin/review/index'
+import { Route as AdminReviewIdRouteImport } from './routes/admin/review/$id'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiBannersIdRouteImport } from './routes/api/banners/$id'
+import { Route as ApiFilesIdRouteImport } from './routes/api/files/$id'
 import { Route as CompeteCampusIndexRouteImport } from './routes/compete/campus/index'
 import { Route as CompeteCampusSlugRouteImport } from './routes/compete/campus/$slug'
 import { Route as CompeteCompetitionsIndexRouteImport } from './routes/compete/competitions/index'
 import { Route as CompeteCompetitionsSlugRouteImport } from './routes/compete/competitions/$slug'
 import { Route as CompeteHackathonsIndexRouteImport } from './routes/compete/hackathons/index'
 import { Route as CompeteHackathonsSlugRouteImport } from './routes/compete/hackathons/$slug'
+import { Route as CompetitionsSlugIndexRouteImport } from './routes/competitions/$slug.index'
+import { Route as CompetitionsSlugRegisterRouteImport } from './routes/competitions/$slug.register'
 import { Route as DashboardCatalogSplatRouteImport } from './routes/dashboard/catalog.$'
+import { Route as DashboardEntriesIdRouteImport } from './routes/dashboard/entries/$id'
 import { Route as LearnCoursesIndexRouteImport } from './routes/learn/courses/index'
 import { Route as LearnCoursesSlugRouteImport } from './routes/learn/courses/$slug'
 import { Route as LearnLiveIndexRouteImport } from './routes/learn/live/index'
@@ -82,6 +101,10 @@ import { Route as LearnMentorshipsIndexRouteImport } from './routes/learn/mentor
 import { Route as LearnMentorshipsSlugRouteImport } from './routes/learn/mentorships/$slug'
 import { Route as LearnWorkshopsIndexRouteImport } from './routes/learn/workshops/index'
 import { Route as LearnWorkshopsSlugRouteImport } from './routes/learn/workshops/$slug'
+import { Route as OrganiseCompetitionsIdRouteImport } from './routes/organise/competitions/$id'
+import { Route as OrganiseCompetitionsNewRouteImport } from './routes/organise/competitions/new'
+import { Route as OrganiseOrganisationsIdRouteImport } from './routes/organise/organisations/$id'
+import { Route as OrganiseOrganisationsNewRouteImport } from './routes/organise/organisations/new'
 import { Route as PracticeBankIndexRouteImport } from './routes/practice/bank/index'
 import { Route as PracticeBankTestIdRouteImport } from './routes/practice/bank/$testId'
 import { Route as PracticeCodingIndexRouteImport } from './routes/practice/coding/index'
@@ -118,6 +141,9 @@ import { Route as LearnCoursesSlugIndexRouteImport } from './routes/learn/course
 import { Route as LearnCoursesSlugLearnRouteImport } from './routes/learn/courses/$slug.learn'
 import { Route as LearnWorkshopsSlugIndexRouteImport } from './routes/learn/workshops/$slug.index'
 import { Route as LearnWorkshopsSlugRegisterRouteImport } from './routes/learn/workshops/$slug.register'
+import { Route as OrganiseCompetitionsIdIndexRouteImport } from './routes/organise/competitions/$id.index'
+import { Route as OrganiseCompetitionsIdEntriesRouteImport } from './routes/organise/competitions/$id.entries'
+import { Route as OrganiseCompetitionsIdPreviewRouteImport } from './routes/organise/competitions/$id.preview'
 import { Route as PracticeBankAttemptAttemptIdRouteImport } from './routes/practice/bank/attempt.$attemptId'
 import { Route as PracticeBankResultAttemptIdRouteImport } from './routes/practice/bank/result.$attemptId'
 import { Route as PracticeCodingSlugIndexRouteImport } from './routes/practice/coding/$slug.index'
@@ -133,6 +159,7 @@ import { Route as ResourcesArticlesSlugReadRouteImport } from './routes/resource
 import { Route as ResourcesCodingSlugIndexRouteImport } from './routes/resources/coding/$slug.index'
 import { Route as ResourcesCodingSlugSolveRouteImport } from './routes/resources/coding/$slug.solve'
 import { Route as LearnCoursesSlugPagesPageRouteImport } from './routes/learn/courses/$slug.pages.$page'
+import { Route as OrganiseCompetitionsIdRoundsRoundIdRouteImport } from './routes/organise/competitions/$id.rounds.$roundId'
 import { Route as PracticeHiringSlugInterviewsRoundIdRouteImport } from './routes/practice/hiring/$slug.interviews.$roundId'
 import { Route as PracticeHiringSlugTestsRoundIdRouteImport } from './routes/practice/hiring/$slug.tests.$roundId'
 
@@ -164,6 +191,11 @@ const ExploreRoute = ExploreRouteImport.update({
 const FaqsRoute = FaqsRouteImport.update({
   id: '/faqs',
   path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HelpRoute = HelpRouteImport.update({
@@ -206,6 +238,11 @@ const RefundsRoute = RefundsRouteImport.update({
   path: '/refunds',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -226,6 +263,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifyEmailRoute = VerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminLoginIndexRoute = AdminLoginIndexRouteImport.update({
   id: '/admin-login/',
   path: '/admin-login/',
@@ -234,6 +276,11 @@ const AdminLoginIndexRoute = AdminLoginIndexRouteImport.update({
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAccountsRoute = AdminAccountsRouteImport.update({
+  id: '/admin/accounts',
+  path: '/admin/accounts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminAddAdmitsRoute = AdminAddAdmitsRouteImport.update({
@@ -251,6 +298,16 @@ const AdminCodeArenaRoute = AdminCodeArenaRouteImport.update({
   path: '/admin/code-arena',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminCompetitionsRoute = AdminCompetitionsRouteImport.update({
+  id: '/admin/competitions',
+  path: '/admin/competitions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminContactMessagesRoute = AdminContactMessagesRouteImport.update({
+  id: '/admin/contact-messages',
+  path: '/admin/contact-messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminCoursesRoute = AdminCoursesRouteImport.update({
   id: '/admin/courses',
   path: '/admin/courses',
@@ -259,6 +316,11 @@ const AdminCoursesRoute = AdminCoursesRouteImport.update({
 const AdminCreateCourseRoute = AdminCreateCourseRouteImport.update({
   id: '/admin/create-course',
   path: '/admin/create-course',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminEmailsRoute = AdminEmailsRouteImport.update({
+  id: '/admin/emails',
+  path: '/admin/emails',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminInboxRoute = AdminInboxRouteImport.update({
@@ -306,9 +368,19 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
   path: '/admin/users',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CompeteIndexRoute = CompeteIndexRouteImport.update({
   id: '/compete/',
   path: '/compete/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompetitionsIndexRoute = CompetitionsIndexRouteImport.update({
+  id: '/competitions/',
+  path: '/competitions/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -356,6 +428,11 @@ const DashboardSavedRoute = DashboardSavedRouteImport.update({
   path: '/dashboard/saved',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/learn/',
   path: '/learn/',
@@ -364,6 +441,11 @@ const LearnIndexRoute = LearnIndexRouteImport.update({
 const MentorApplyRoute = MentorApplyRouteImport.update({
   id: '/mentor/apply',
   path: '/mentor/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganiseIndexRoute = OrganiseIndexRouteImport.update({
+  id: '/organise/',
+  path: '/organise/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PracticeIndexRoute = PracticeIndexRouteImport.update({
@@ -428,6 +510,31 @@ const AdminResetTokenRoute = AdminResetTokenRouteImport.update({
   path: '/$token',
   getParentRoute: () => AdminResetRoute,
 } as any)
+const AdminReviewIndexRoute = AdminReviewIndexRouteImport.update({
+  id: '/admin/review/',
+  path: '/admin/review/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminReviewIdRoute = AdminReviewIdRouteImport.update({
+  id: '/admin/review/$id',
+  path: '/admin/review/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBannersIdRoute = ApiBannersIdRouteImport.update({
+  id: '/api/banners/$id',
+  path: '/api/banners/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiFilesIdRoute = ApiFilesIdRouteImport.update({
+  id: '/api/files/$id',
+  path: '/api/files/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CompeteCampusIndexRoute = CompeteCampusIndexRouteImport.update({
   id: '/compete/campus/',
   path: '/compete/campus/',
@@ -459,9 +566,25 @@ const CompeteHackathonsSlugRoute = CompeteHackathonsSlugRouteImport.update({
   path: '/compete/hackathons/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompetitionsSlugIndexRoute = CompetitionsSlugIndexRouteImport.update({
+  id: '/competitions/$slug/',
+  path: '/competitions/$slug/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompetitionsSlugRegisterRoute =
+  CompetitionsSlugRegisterRouteImport.update({
+    id: '/competitions/$slug/register',
+    path: '/competitions/$slug/register',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DashboardCatalogSplatRoute = DashboardCatalogSplatRouteImport.update({
   id: '/dashboard/catalog/$',
   path: '/dashboard/catalog/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardEntriesIdRoute = DashboardEntriesIdRouteImport.update({
+  id: '/dashboard/entries/$id',
+  path: '/dashboard/entries/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnCoursesIndexRoute = LearnCoursesIndexRouteImport.update({
@@ -504,6 +627,27 @@ const LearnWorkshopsSlugRoute = LearnWorkshopsSlugRouteImport.update({
   path: '/learn/workshops/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrganiseCompetitionsIdRoute = OrganiseCompetitionsIdRouteImport.update({
+  id: '/organise/competitions/$id',
+  path: '/organise/competitions/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganiseCompetitionsNewRoute = OrganiseCompetitionsNewRouteImport.update({
+  id: '/organise/competitions/new',
+  path: '/organise/competitions/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganiseOrganisationsIdRoute = OrganiseOrganisationsIdRouteImport.update({
+  id: '/organise/organisations/$id',
+  path: '/organise/organisations/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganiseOrganisationsNewRoute =
+  OrganiseOrganisationsNewRouteImport.update({
+    id: '/organise/organisations/new',
+    path: '/organise/organisations/new',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PracticeBankIndexRoute = PracticeBankIndexRouteImport.update({
   id: '/practice/bank/',
   path: '/practice/bank/',
@@ -697,6 +841,24 @@ const LearnWorkshopsSlugRegisterRoute =
     path: '/register',
     getParentRoute: () => LearnWorkshopsSlugRoute,
   } as any)
+const OrganiseCompetitionsIdIndexRoute =
+  OrganiseCompetitionsIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => OrganiseCompetitionsIdRoute,
+  } as any)
+const OrganiseCompetitionsIdEntriesRoute =
+  OrganiseCompetitionsIdEntriesRouteImport.update({
+    id: '/entries',
+    path: '/entries',
+    getParentRoute: () => OrganiseCompetitionsIdRoute,
+  } as any)
+const OrganiseCompetitionsIdPreviewRoute =
+  OrganiseCompetitionsIdPreviewRouteImport.update({
+    id: '/preview',
+    path: '/preview',
+    getParentRoute: () => OrganiseCompetitionsIdRoute,
+  } as any)
 const PracticeBankAttemptAttemptIdRoute =
   PracticeBankAttemptAttemptIdRouteImport.update({
     id: '/practice/bank/attempt/$attemptId',
@@ -780,6 +942,12 @@ const LearnCoursesSlugPagesPageRoute =
     path: '/pages/$page',
     getParentRoute: () => LearnCoursesSlugRoute,
   } as any)
+const OrganiseCompetitionsIdRoundsRoundIdRoute =
+  OrganiseCompetitionsIdRoundsRoundIdRouteImport.update({
+    id: '/rounds/$roundId',
+    path: '/rounds/$roundId',
+    getParentRoute: () => OrganiseCompetitionsIdRoute,
+  } as any)
 const PracticeHiringSlugInterviewsRoundIdRoute =
   PracticeHiringSlugInterviewsRoundIdRouteImport.update({
     id: '/interviews/$roundId',
@@ -800,6 +968,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/explore': typeof ExploreRoute
   '/faqs': typeof FaqsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/help': typeof HelpRoute
   '/host': typeof HostRoute
   '/login': typeof LoginRoute
@@ -808,15 +977,21 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/refunds': typeof RefundsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/verify-email': typeof VerifyEmailRoute
+  '/admin/accounts': typeof AdminAccountsRoute
   '/admin/add-admits': typeof AdminAddAdmitsRoute
   '/admin/assignments': typeof AdminAssignmentsRoute
   '/admin/code-arena': typeof AdminCodeArenaRoute
+  '/admin/competitions': typeof AdminCompetitionsRoute
+  '/admin/contact-messages': typeof AdminContactMessagesRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/create-course': typeof AdminCreateCourseRoute
+  '/admin/emails': typeof AdminEmailsRoute
   '/admin/inbox': typeof AdminInboxRoute
   '/admin/listings': typeof AdminListingsRoute
   '/admin/login': typeof AdminLoginRoute
@@ -826,6 +1001,7 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/api/health': typeof ApiHealthRoute
   '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/bookings': typeof DashboardBookingsRoute
   '/dashboard/code-arena': typeof DashboardCodeArenaRoute
@@ -834,14 +1010,17 @@ export interface FileRoutesByFullPath {
   '/dashboard/registrations': typeof DashboardRegistrationsRoute
   '/dashboard/results': typeof DashboardResultsRoute
   '/dashboard/saved': typeof DashboardSavedRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/mentor/apply': typeof MentorApplyRoute
   '/resources/resume': typeof ResourcesResumeRoute
   '/u/$handle': typeof UHandleRoute
   '/admin-login/': typeof AdminLoginIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/compete/': typeof CompeteIndexRoute
+  '/competitions/': typeof CompetitionsIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/learn/': typeof LearnIndexRoute
+  '/organise/': typeof OrganiseIndexRoute
   '/practice/': typeof PracticeIndexRoute
   '/resources/': typeof ResourcesIndexRoute
   '/admin/catalog/$id': typeof AdminCatalogIdRoute
@@ -849,14 +1028,24 @@ export interface FileRoutesByFullPath {
   '/admin/question-bank/results': typeof AdminQuestionBankResultsRoute
   '/admin/question-bank/sections': typeof AdminQuestionBankSectionsRoute
   '/admin/reset/$token': typeof AdminResetTokenRoute
+  '/admin/review/$id': typeof AdminReviewIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/banners/$id': typeof ApiBannersIdRoute
+  '/api/files/$id': typeof ApiFilesIdRoute
   '/compete/campus/$slug': typeof CompeteCampusSlugRouteWithChildren
   '/compete/competitions/$slug': typeof CompeteCompetitionsSlugRouteWithChildren
   '/compete/hackathons/$slug': typeof CompeteHackathonsSlugRouteWithChildren
+  '/competitions/$slug/register': typeof CompetitionsSlugRegisterRoute
   '/dashboard/catalog/$': typeof DashboardCatalogSplatRoute
+  '/dashboard/entries/$id': typeof DashboardEntriesIdRoute
   '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/learn/live/$slug': typeof LearnLiveSlugRoute
   '/learn/mentorships/$slug': typeof LearnMentorshipsSlugRoute
   '/learn/workshops/$slug': typeof LearnWorkshopsSlugRouteWithChildren
+  '/organise/competitions/$id': typeof OrganiseCompetitionsIdRouteWithChildren
+  '/organise/competitions/new': typeof OrganiseCompetitionsNewRoute
+  '/organise/organisations/$id': typeof OrganiseOrganisationsIdRoute
+  '/organise/organisations/new': typeof OrganiseOrganisationsNewRoute
   '/practice/bank/$testId': typeof PracticeBankTestIdRoute
   '/practice/coding/$slug': typeof PracticeCodingSlugRouteWithChildren
   '/practice/hiring/$slug': typeof PracticeHiringSlugRouteWithChildren
@@ -869,9 +1058,11 @@ export interface FileRoutesByFullPath {
   '/admin/catalog/': typeof AdminCatalogIndexRoute
   '/admin/question-bank/': typeof AdminQuestionBankIndexRoute
   '/admin/reset/': typeof AdminResetIndexRoute
+  '/admin/review/': typeof AdminReviewIndexRoute
   '/compete/campus/': typeof CompeteCampusIndexRoute
   '/compete/competitions/': typeof CompeteCompetitionsIndexRoute
   '/compete/hackathons/': typeof CompeteHackathonsIndexRoute
+  '/competitions/$slug/': typeof CompetitionsSlugIndexRoute
   '/learn/courses/': typeof LearnCoursesIndexRoute
   '/learn/live/': typeof LearnLiveIndexRoute
   '/learn/mentorships/': typeof LearnMentorshipsIndexRoute
@@ -896,6 +1087,8 @@ export interface FileRoutesByFullPath {
   '/compete/hackathons/$slug/team': typeof CompeteHackathonsSlugTeamRoute
   '/learn/courses/$slug/learn': typeof LearnCoursesSlugLearnRoute
   '/learn/workshops/$slug/register': typeof LearnWorkshopsSlugRegisterRoute
+  '/organise/competitions/$id/entries': typeof OrganiseCompetitionsIdEntriesRoute
+  '/organise/competitions/$id/preview': typeof OrganiseCompetitionsIdPreviewRoute
   '/practice/bank/attempt/$attemptId': typeof PracticeBankAttemptAttemptIdRoute
   '/practice/bank/result/$attemptId': typeof PracticeBankResultAttemptIdRoute
   '/practice/coding/$slug/solve': typeof PracticeCodingSlugSolveRoute
@@ -911,6 +1104,7 @@ export interface FileRoutesByFullPath {
   '/compete/hackathons/$slug/': typeof CompeteHackathonsSlugIndexRoute
   '/learn/courses/$slug/': typeof LearnCoursesSlugIndexRoute
   '/learn/workshops/$slug/': typeof LearnWorkshopsSlugIndexRoute
+  '/organise/competitions/$id/': typeof OrganiseCompetitionsIdIndexRoute
   '/practice/coding/$slug/': typeof PracticeCodingSlugIndexRoute
   '/practice/hiring/$slug/': typeof PracticeHiringSlugIndexRoute
   '/practice/skills/$slug/': typeof PracticeSkillsSlugIndexRoute
@@ -918,6 +1112,7 @@ export interface FileRoutesByFullPath {
   '/resources/articles/$slug/': typeof ResourcesArticlesSlugIndexRoute
   '/resources/coding/$slug/': typeof ResourcesCodingSlugIndexRoute
   '/learn/courses/$slug/pages/$page': typeof LearnCoursesSlugPagesPageRoute
+  '/organise/competitions/$id/rounds/$roundId': typeof OrganiseCompetitionsIdRoundsRoundIdRoute
   '/practice/hiring/$slug/interviews/$roundId': typeof PracticeHiringSlugInterviewsRoundIdRoute
   '/practice/hiring/$slug/tests/$roundId': typeof PracticeHiringSlugTestsRoundIdRoute
 }
@@ -928,6 +1123,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/explore': typeof ExploreRoute
   '/faqs': typeof FaqsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/help': typeof HelpRoute
   '/host': typeof HostRoute
   '/login': typeof LoginRoute
@@ -936,15 +1132,21 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/refunds': typeof RefundsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/verify-email': typeof VerifyEmailRoute
+  '/admin/accounts': typeof AdminAccountsRoute
   '/admin/add-admits': typeof AdminAddAdmitsRoute
   '/admin/assignments': typeof AdminAssignmentsRoute
   '/admin/code-arena': typeof AdminCodeArenaRoute
+  '/admin/competitions': typeof AdminCompetitionsRoute
+  '/admin/contact-messages': typeof AdminContactMessagesRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/create-course': typeof AdminCreateCourseRoute
+  '/admin/emails': typeof AdminEmailsRoute
   '/admin/inbox': typeof AdminInboxRoute
   '/admin/listings': typeof AdminListingsRoute
   '/admin/login': typeof AdminLoginRoute
@@ -953,6 +1155,7 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/api/health': typeof ApiHealthRoute
   '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/bookings': typeof DashboardBookingsRoute
   '/dashboard/code-arena': typeof DashboardCodeArenaRoute
@@ -961,14 +1164,17 @@ export interface FileRoutesByTo {
   '/dashboard/registrations': typeof DashboardRegistrationsRoute
   '/dashboard/results': typeof DashboardResultsRoute
   '/dashboard/saved': typeof DashboardSavedRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/mentor/apply': typeof MentorApplyRoute
   '/resources/resume': typeof ResourcesResumeRoute
   '/u/$handle': typeof UHandleRoute
   '/admin-login': typeof AdminLoginIndexRoute
   '/admin': typeof AdminIndexRoute
   '/compete': typeof CompeteIndexRoute
+  '/competitions': typeof CompetitionsIndexRoute
   '/dashboard': typeof DashboardIndexRoute
   '/learn': typeof LearnIndexRoute
+  '/organise': typeof OrganiseIndexRoute
   '/practice': typeof PracticeIndexRoute
   '/resources': typeof ResourcesIndexRoute
   '/admin/catalog/$id': typeof AdminCatalogIdRoute
@@ -976,18 +1182,29 @@ export interface FileRoutesByTo {
   '/admin/question-bank/results': typeof AdminQuestionBankResultsRoute
   '/admin/question-bank/sections': typeof AdminQuestionBankSectionsRoute
   '/admin/reset/$token': typeof AdminResetTokenRoute
+  '/admin/review/$id': typeof AdminReviewIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/banners/$id': typeof ApiBannersIdRoute
+  '/api/files/$id': typeof ApiFilesIdRoute
+  '/competitions/$slug/register': typeof CompetitionsSlugRegisterRoute
   '/dashboard/catalog/$': typeof DashboardCatalogSplatRoute
+  '/dashboard/entries/$id': typeof DashboardEntriesIdRoute
   '/learn/live/$slug': typeof LearnLiveSlugRoute
   '/learn/mentorships/$slug': typeof LearnMentorshipsSlugRoute
+  '/organise/competitions/new': typeof OrganiseCompetitionsNewRoute
+  '/organise/organisations/$id': typeof OrganiseOrganisationsIdRoute
+  '/organise/organisations/new': typeof OrganiseOrganisationsNewRoute
   '/practice/bank/$testId': typeof PracticeBankTestIdRoute
   '/practice/interviews/$slug': typeof PracticeInterviewsSlugRoute
   '/share/courses/$id': typeof ShareCoursesIdRoute
   '/admin/catalog': typeof AdminCatalogIndexRoute
   '/admin/question-bank': typeof AdminQuestionBankIndexRoute
   '/admin/reset': typeof AdminResetIndexRoute
+  '/admin/review': typeof AdminReviewIndexRoute
   '/compete/campus': typeof CompeteCampusIndexRoute
   '/compete/competitions': typeof CompeteCompetitionsIndexRoute
   '/compete/hackathons': typeof CompeteHackathonsIndexRoute
+  '/competitions/$slug': typeof CompetitionsSlugIndexRoute
   '/learn/courses': typeof LearnCoursesIndexRoute
   '/learn/live': typeof LearnLiveIndexRoute
   '/learn/mentorships': typeof LearnMentorshipsIndexRoute
@@ -1012,6 +1229,8 @@ export interface FileRoutesByTo {
   '/compete/hackathons/$slug/team': typeof CompeteHackathonsSlugTeamRoute
   '/learn/courses/$slug/learn': typeof LearnCoursesSlugLearnRoute
   '/learn/workshops/$slug/register': typeof LearnWorkshopsSlugRegisterRoute
+  '/organise/competitions/$id/entries': typeof OrganiseCompetitionsIdEntriesRoute
+  '/organise/competitions/$id/preview': typeof OrganiseCompetitionsIdPreviewRoute
   '/practice/bank/attempt/$attemptId': typeof PracticeBankAttemptAttemptIdRoute
   '/practice/bank/result/$attemptId': typeof PracticeBankResultAttemptIdRoute
   '/practice/coding/$slug/solve': typeof PracticeCodingSlugSolveRoute
@@ -1027,6 +1246,7 @@ export interface FileRoutesByTo {
   '/compete/hackathons/$slug': typeof CompeteHackathonsSlugIndexRoute
   '/learn/courses/$slug': typeof LearnCoursesSlugIndexRoute
   '/learn/workshops/$slug': typeof LearnWorkshopsSlugIndexRoute
+  '/organise/competitions/$id': typeof OrganiseCompetitionsIdIndexRoute
   '/practice/coding/$slug': typeof PracticeCodingSlugIndexRoute
   '/practice/hiring/$slug': typeof PracticeHiringSlugIndexRoute
   '/practice/skills/$slug': typeof PracticeSkillsSlugIndexRoute
@@ -1034,6 +1254,7 @@ export interface FileRoutesByTo {
   '/resources/articles/$slug': typeof ResourcesArticlesSlugIndexRoute
   '/resources/coding/$slug': typeof ResourcesCodingSlugIndexRoute
   '/learn/courses/$slug/pages/$page': typeof LearnCoursesSlugPagesPageRoute
+  '/organise/competitions/$id/rounds/$roundId': typeof OrganiseCompetitionsIdRoundsRoundIdRoute
   '/practice/hiring/$slug/interviews/$roundId': typeof PracticeHiringSlugInterviewsRoundIdRoute
   '/practice/hiring/$slug/tests/$roundId': typeof PracticeHiringSlugTestsRoundIdRoute
 }
@@ -1045,6 +1266,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/explore': typeof ExploreRoute
   '/faqs': typeof FaqsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/help': typeof HelpRoute
   '/host': typeof HostRoute
   '/login': typeof LoginRoute
@@ -1053,15 +1275,21 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/refunds': typeof RefundsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/verify-email': typeof VerifyEmailRoute
+  '/admin/accounts': typeof AdminAccountsRoute
   '/admin/add-admits': typeof AdminAddAdmitsRoute
   '/admin/assignments': typeof AdminAssignmentsRoute
   '/admin/code-arena': typeof AdminCodeArenaRoute
+  '/admin/competitions': typeof AdminCompetitionsRoute
+  '/admin/contact-messages': typeof AdminContactMessagesRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/create-course': typeof AdminCreateCourseRoute
+  '/admin/emails': typeof AdminEmailsRoute
   '/admin/inbox': typeof AdminInboxRoute
   '/admin/listings': typeof AdminListingsRoute
   '/admin/login': typeof AdminLoginRoute
@@ -1071,6 +1299,7 @@ export interface FileRoutesById {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/api/health': typeof ApiHealthRoute
   '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/bookings': typeof DashboardBookingsRoute
   '/dashboard/code-arena': typeof DashboardCodeArenaRoute
@@ -1079,14 +1308,17 @@ export interface FileRoutesById {
   '/dashboard/registrations': typeof DashboardRegistrationsRoute
   '/dashboard/results': typeof DashboardResultsRoute
   '/dashboard/saved': typeof DashboardSavedRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/mentor/apply': typeof MentorApplyRoute
   '/resources/resume': typeof ResourcesResumeRoute
   '/u/$handle': typeof UHandleRoute
   '/admin-login/': typeof AdminLoginIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/compete/': typeof CompeteIndexRoute
+  '/competitions/': typeof CompetitionsIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/learn/': typeof LearnIndexRoute
+  '/organise/': typeof OrganiseIndexRoute
   '/practice/': typeof PracticeIndexRoute
   '/resources/': typeof ResourcesIndexRoute
   '/admin/catalog/$id': typeof AdminCatalogIdRoute
@@ -1094,14 +1326,24 @@ export interface FileRoutesById {
   '/admin/question-bank/results': typeof AdminQuestionBankResultsRoute
   '/admin/question-bank/sections': typeof AdminQuestionBankSectionsRoute
   '/admin/reset/$token': typeof AdminResetTokenRoute
+  '/admin/review/$id': typeof AdminReviewIdRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/banners/$id': typeof ApiBannersIdRoute
+  '/api/files/$id': typeof ApiFilesIdRoute
   '/compete/campus/$slug': typeof CompeteCampusSlugRouteWithChildren
   '/compete/competitions/$slug': typeof CompeteCompetitionsSlugRouteWithChildren
   '/compete/hackathons/$slug': typeof CompeteHackathonsSlugRouteWithChildren
+  '/competitions/$slug/register': typeof CompetitionsSlugRegisterRoute
   '/dashboard/catalog/$': typeof DashboardCatalogSplatRoute
+  '/dashboard/entries/$id': typeof DashboardEntriesIdRoute
   '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/learn/live/$slug': typeof LearnLiveSlugRoute
   '/learn/mentorships/$slug': typeof LearnMentorshipsSlugRoute
   '/learn/workshops/$slug': typeof LearnWorkshopsSlugRouteWithChildren
+  '/organise/competitions/$id': typeof OrganiseCompetitionsIdRouteWithChildren
+  '/organise/competitions/new': typeof OrganiseCompetitionsNewRoute
+  '/organise/organisations/$id': typeof OrganiseOrganisationsIdRoute
+  '/organise/organisations/new': typeof OrganiseOrganisationsNewRoute
   '/practice/bank/$testId': typeof PracticeBankTestIdRoute
   '/practice/coding/$slug': typeof PracticeCodingSlugRouteWithChildren
   '/practice/hiring/$slug': typeof PracticeHiringSlugRouteWithChildren
@@ -1114,9 +1356,11 @@ export interface FileRoutesById {
   '/admin/catalog/': typeof AdminCatalogIndexRoute
   '/admin/question-bank/': typeof AdminQuestionBankIndexRoute
   '/admin/reset/': typeof AdminResetIndexRoute
+  '/admin/review/': typeof AdminReviewIndexRoute
   '/compete/campus/': typeof CompeteCampusIndexRoute
   '/compete/competitions/': typeof CompeteCompetitionsIndexRoute
   '/compete/hackathons/': typeof CompeteHackathonsIndexRoute
+  '/competitions/$slug/': typeof CompetitionsSlugIndexRoute
   '/learn/courses/': typeof LearnCoursesIndexRoute
   '/learn/live/': typeof LearnLiveIndexRoute
   '/learn/mentorships/': typeof LearnMentorshipsIndexRoute
@@ -1141,6 +1385,8 @@ export interface FileRoutesById {
   '/compete/hackathons/$slug/team': typeof CompeteHackathonsSlugTeamRoute
   '/learn/courses/$slug/learn': typeof LearnCoursesSlugLearnRoute
   '/learn/workshops/$slug/register': typeof LearnWorkshopsSlugRegisterRoute
+  '/organise/competitions/$id/entries': typeof OrganiseCompetitionsIdEntriesRoute
+  '/organise/competitions/$id/preview': typeof OrganiseCompetitionsIdPreviewRoute
   '/practice/bank/attempt/$attemptId': typeof PracticeBankAttemptAttemptIdRoute
   '/practice/bank/result/$attemptId': typeof PracticeBankResultAttemptIdRoute
   '/practice/coding/$slug/solve': typeof PracticeCodingSlugSolveRoute
@@ -1156,6 +1402,7 @@ export interface FileRoutesById {
   '/compete/hackathons/$slug/': typeof CompeteHackathonsSlugIndexRoute
   '/learn/courses/$slug/': typeof LearnCoursesSlugIndexRoute
   '/learn/workshops/$slug/': typeof LearnWorkshopsSlugIndexRoute
+  '/organise/competitions/$id/': typeof OrganiseCompetitionsIdIndexRoute
   '/practice/coding/$slug/': typeof PracticeCodingSlugIndexRoute
   '/practice/hiring/$slug/': typeof PracticeHiringSlugIndexRoute
   '/practice/skills/$slug/': typeof PracticeSkillsSlugIndexRoute
@@ -1163,6 +1410,7 @@ export interface FileRoutesById {
   '/resources/articles/$slug/': typeof ResourcesArticlesSlugIndexRoute
   '/resources/coding/$slug/': typeof ResourcesCodingSlugIndexRoute
   '/learn/courses/$slug/pages/$page': typeof LearnCoursesSlugPagesPageRoute
+  '/organise/competitions/$id/rounds/$roundId': typeof OrganiseCompetitionsIdRoundsRoundIdRoute
   '/practice/hiring/$slug/interviews/$roundId': typeof PracticeHiringSlugInterviewsRoundIdRoute
   '/practice/hiring/$slug/tests/$roundId': typeof PracticeHiringSlugTestsRoundIdRoute
 }
@@ -1175,6 +1423,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/explore'
     | '/faqs'
+    | '/forgot-password'
     | '/help'
     | '/host'
     | '/login'
@@ -1183,15 +1432,21 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/refunds'
+    | '/reset-password'
     | '/search'
     | '/signup'
     | '/support'
     | '/terms'
+    | '/verify-email'
+    | '/admin/accounts'
     | '/admin/add-admits'
     | '/admin/assignments'
     | '/admin/code-arena'
+    | '/admin/competitions'
+    | '/admin/contact-messages'
     | '/admin/courses'
     | '/admin/create-course'
+    | '/admin/emails'
     | '/admin/inbox'
     | '/admin/listings'
     | '/admin/login'
@@ -1201,6 +1456,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/students'
     | '/admin/users'
+    | '/api/health'
     | '/dashboard/billing'
     | '/dashboard/bookings'
     | '/dashboard/code-arena'
@@ -1209,14 +1465,17 @@ export interface FileRouteTypes {
     | '/dashboard/registrations'
     | '/dashboard/results'
     | '/dashboard/saved'
+    | '/invite/$token'
     | '/mentor/apply'
     | '/resources/resume'
     | '/u/$handle'
     | '/admin-login/'
     | '/admin/'
     | '/compete/'
+    | '/competitions/'
     | '/dashboard/'
     | '/learn/'
+    | '/organise/'
     | '/practice/'
     | '/resources/'
     | '/admin/catalog/$id'
@@ -1224,14 +1483,24 @@ export interface FileRouteTypes {
     | '/admin/question-bank/results'
     | '/admin/question-bank/sections'
     | '/admin/reset/$token'
+    | '/admin/review/$id'
+    | '/api/auth/$'
+    | '/api/banners/$id'
+    | '/api/files/$id'
     | '/compete/campus/$slug'
     | '/compete/competitions/$slug'
     | '/compete/hackathons/$slug'
+    | '/competitions/$slug/register'
     | '/dashboard/catalog/$'
+    | '/dashboard/entries/$id'
     | '/learn/courses/$slug'
     | '/learn/live/$slug'
     | '/learn/mentorships/$slug'
     | '/learn/workshops/$slug'
+    | '/organise/competitions/$id'
+    | '/organise/competitions/new'
+    | '/organise/organisations/$id'
+    | '/organise/organisations/new'
     | '/practice/bank/$testId'
     | '/practice/coding/$slug'
     | '/practice/hiring/$slug'
@@ -1244,9 +1513,11 @@ export interface FileRouteTypes {
     | '/admin/catalog/'
     | '/admin/question-bank/'
     | '/admin/reset/'
+    | '/admin/review/'
     | '/compete/campus/'
     | '/compete/competitions/'
     | '/compete/hackathons/'
+    | '/competitions/$slug/'
     | '/learn/courses/'
     | '/learn/live/'
     | '/learn/mentorships/'
@@ -1271,6 +1542,8 @@ export interface FileRouteTypes {
     | '/compete/hackathons/$slug/team'
     | '/learn/courses/$slug/learn'
     | '/learn/workshops/$slug/register'
+    | '/organise/competitions/$id/entries'
+    | '/organise/competitions/$id/preview'
     | '/practice/bank/attempt/$attemptId'
     | '/practice/bank/result/$attemptId'
     | '/practice/coding/$slug/solve'
@@ -1286,6 +1559,7 @@ export interface FileRouteTypes {
     | '/compete/hackathons/$slug/'
     | '/learn/courses/$slug/'
     | '/learn/workshops/$slug/'
+    | '/organise/competitions/$id/'
     | '/practice/coding/$slug/'
     | '/practice/hiring/$slug/'
     | '/practice/skills/$slug/'
@@ -1293,6 +1567,7 @@ export interface FileRouteTypes {
     | '/resources/articles/$slug/'
     | '/resources/coding/$slug/'
     | '/learn/courses/$slug/pages/$page'
+    | '/organise/competitions/$id/rounds/$roundId'
     | '/practice/hiring/$slug/interviews/$roundId'
     | '/practice/hiring/$slug/tests/$roundId'
   fileRoutesByTo: FileRoutesByTo
@@ -1303,6 +1578,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/explore'
     | '/faqs'
+    | '/forgot-password'
     | '/help'
     | '/host'
     | '/login'
@@ -1311,15 +1587,21 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/refunds'
+    | '/reset-password'
     | '/search'
     | '/signup'
     | '/support'
     | '/terms'
+    | '/verify-email'
+    | '/admin/accounts'
     | '/admin/add-admits'
     | '/admin/assignments'
     | '/admin/code-arena'
+    | '/admin/competitions'
+    | '/admin/contact-messages'
     | '/admin/courses'
     | '/admin/create-course'
+    | '/admin/emails'
     | '/admin/inbox'
     | '/admin/listings'
     | '/admin/login'
@@ -1328,6 +1610,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/students'
     | '/admin/users'
+    | '/api/health'
     | '/dashboard/billing'
     | '/dashboard/bookings'
     | '/dashboard/code-arena'
@@ -1336,14 +1619,17 @@ export interface FileRouteTypes {
     | '/dashboard/registrations'
     | '/dashboard/results'
     | '/dashboard/saved'
+    | '/invite/$token'
     | '/mentor/apply'
     | '/resources/resume'
     | '/u/$handle'
     | '/admin-login'
     | '/admin'
     | '/compete'
+    | '/competitions'
     | '/dashboard'
     | '/learn'
+    | '/organise'
     | '/practice'
     | '/resources'
     | '/admin/catalog/$id'
@@ -1351,18 +1637,29 @@ export interface FileRouteTypes {
     | '/admin/question-bank/results'
     | '/admin/question-bank/sections'
     | '/admin/reset/$token'
+    | '/admin/review/$id'
+    | '/api/auth/$'
+    | '/api/banners/$id'
+    | '/api/files/$id'
+    | '/competitions/$slug/register'
     | '/dashboard/catalog/$'
+    | '/dashboard/entries/$id'
     | '/learn/live/$slug'
     | '/learn/mentorships/$slug'
+    | '/organise/competitions/new'
+    | '/organise/organisations/$id'
+    | '/organise/organisations/new'
     | '/practice/bank/$testId'
     | '/practice/interviews/$slug'
     | '/share/courses/$id'
     | '/admin/catalog'
     | '/admin/question-bank'
     | '/admin/reset'
+    | '/admin/review'
     | '/compete/campus'
     | '/compete/competitions'
     | '/compete/hackathons'
+    | '/competitions/$slug'
     | '/learn/courses'
     | '/learn/live'
     | '/learn/mentorships'
@@ -1387,6 +1684,8 @@ export interface FileRouteTypes {
     | '/compete/hackathons/$slug/team'
     | '/learn/courses/$slug/learn'
     | '/learn/workshops/$slug/register'
+    | '/organise/competitions/$id/entries'
+    | '/organise/competitions/$id/preview'
     | '/practice/bank/attempt/$attemptId'
     | '/practice/bank/result/$attemptId'
     | '/practice/coding/$slug/solve'
@@ -1402,6 +1701,7 @@ export interface FileRouteTypes {
     | '/compete/hackathons/$slug'
     | '/learn/courses/$slug'
     | '/learn/workshops/$slug'
+    | '/organise/competitions/$id'
     | '/practice/coding/$slug'
     | '/practice/hiring/$slug'
     | '/practice/skills/$slug'
@@ -1409,6 +1709,7 @@ export interface FileRouteTypes {
     | '/resources/articles/$slug'
     | '/resources/coding/$slug'
     | '/learn/courses/$slug/pages/$page'
+    | '/organise/competitions/$id/rounds/$roundId'
     | '/practice/hiring/$slug/interviews/$roundId'
     | '/practice/hiring/$slug/tests/$roundId'
   id:
@@ -1419,6 +1720,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/explore'
     | '/faqs'
+    | '/forgot-password'
     | '/help'
     | '/host'
     | '/login'
@@ -1427,15 +1729,21 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/refunds'
+    | '/reset-password'
     | '/search'
     | '/signup'
     | '/support'
     | '/terms'
+    | '/verify-email'
+    | '/admin/accounts'
     | '/admin/add-admits'
     | '/admin/assignments'
     | '/admin/code-arena'
+    | '/admin/competitions'
+    | '/admin/contact-messages'
     | '/admin/courses'
     | '/admin/create-course'
+    | '/admin/emails'
     | '/admin/inbox'
     | '/admin/listings'
     | '/admin/login'
@@ -1445,6 +1753,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/students'
     | '/admin/users'
+    | '/api/health'
     | '/dashboard/billing'
     | '/dashboard/bookings'
     | '/dashboard/code-arena'
@@ -1453,14 +1762,17 @@ export interface FileRouteTypes {
     | '/dashboard/registrations'
     | '/dashboard/results'
     | '/dashboard/saved'
+    | '/invite/$token'
     | '/mentor/apply'
     | '/resources/resume'
     | '/u/$handle'
     | '/admin-login/'
     | '/admin/'
     | '/compete/'
+    | '/competitions/'
     | '/dashboard/'
     | '/learn/'
+    | '/organise/'
     | '/practice/'
     | '/resources/'
     | '/admin/catalog/$id'
@@ -1468,14 +1780,24 @@ export interface FileRouteTypes {
     | '/admin/question-bank/results'
     | '/admin/question-bank/sections'
     | '/admin/reset/$token'
+    | '/admin/review/$id'
+    | '/api/auth/$'
+    | '/api/banners/$id'
+    | '/api/files/$id'
     | '/compete/campus/$slug'
     | '/compete/competitions/$slug'
     | '/compete/hackathons/$slug'
+    | '/competitions/$slug/register'
     | '/dashboard/catalog/$'
+    | '/dashboard/entries/$id'
     | '/learn/courses/$slug'
     | '/learn/live/$slug'
     | '/learn/mentorships/$slug'
     | '/learn/workshops/$slug'
+    | '/organise/competitions/$id'
+    | '/organise/competitions/new'
+    | '/organise/organisations/$id'
+    | '/organise/organisations/new'
     | '/practice/bank/$testId'
     | '/practice/coding/$slug'
     | '/practice/hiring/$slug'
@@ -1488,9 +1810,11 @@ export interface FileRouteTypes {
     | '/admin/catalog/'
     | '/admin/question-bank/'
     | '/admin/reset/'
+    | '/admin/review/'
     | '/compete/campus/'
     | '/compete/competitions/'
     | '/compete/hackathons/'
+    | '/competitions/$slug/'
     | '/learn/courses/'
     | '/learn/live/'
     | '/learn/mentorships/'
@@ -1515,6 +1839,8 @@ export interface FileRouteTypes {
     | '/compete/hackathons/$slug/team'
     | '/learn/courses/$slug/learn'
     | '/learn/workshops/$slug/register'
+    | '/organise/competitions/$id/entries'
+    | '/organise/competitions/$id/preview'
     | '/practice/bank/attempt/$attemptId'
     | '/practice/bank/result/$attemptId'
     | '/practice/coding/$slug/solve'
@@ -1530,6 +1856,7 @@ export interface FileRouteTypes {
     | '/compete/hackathons/$slug/'
     | '/learn/courses/$slug/'
     | '/learn/workshops/$slug/'
+    | '/organise/competitions/$id/'
     | '/practice/coding/$slug/'
     | '/practice/hiring/$slug/'
     | '/practice/skills/$slug/'
@@ -1537,6 +1864,7 @@ export interface FileRouteTypes {
     | '/resources/articles/$slug/'
     | '/resources/coding/$slug/'
     | '/learn/courses/$slug/pages/$page'
+    | '/organise/competitions/$id/rounds/$roundId'
     | '/practice/hiring/$slug/interviews/$roundId'
     | '/practice/hiring/$slug/tests/$roundId'
   fileRoutesById: FileRoutesById
@@ -1548,6 +1876,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ExploreRoute: typeof ExploreRoute
   FaqsRoute: typeof FaqsRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   HelpRoute: typeof HelpRoute
   HostRoute: typeof HostRoute
   LoginRoute: typeof LoginRoute
@@ -1556,15 +1885,21 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   RefundsRoute: typeof RefundsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
   SignupRoute: typeof SignupRoute
   SupportRoute: typeof SupportRoute
   TermsRoute: typeof TermsRoute
+  VerifyEmailRoute: typeof VerifyEmailRoute
+  AdminAccountsRoute: typeof AdminAccountsRoute
   AdminAddAdmitsRoute: typeof AdminAddAdmitsRoute
   AdminAssignmentsRoute: typeof AdminAssignmentsRoute
   AdminCodeArenaRoute: typeof AdminCodeArenaRoute
+  AdminCompetitionsRoute: typeof AdminCompetitionsRoute
+  AdminContactMessagesRoute: typeof AdminContactMessagesRoute
   AdminCoursesRoute: typeof AdminCoursesRoute
   AdminCreateCourseRoute: typeof AdminCreateCourseRoute
+  AdminEmailsRoute: typeof AdminEmailsRoute
   AdminInboxRoute: typeof AdminInboxRoute
   AdminListingsRoute: typeof AdminListingsRoute
   AdminLoginRoute: typeof AdminLoginRoute
@@ -1574,6 +1909,7 @@ export interface RootRouteChildren {
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminStudentsRoute: typeof AdminStudentsRoute
   AdminUsersRoute: typeof AdminUsersRoute
+  ApiHealthRoute: typeof ApiHealthRoute
   DashboardBillingRoute: typeof DashboardBillingRoute
   DashboardBookingsRoute: typeof DashboardBookingsRoute
   DashboardCodeArenaRoute: typeof DashboardCodeArenaRoute
@@ -1582,28 +1918,41 @@ export interface RootRouteChildren {
   DashboardRegistrationsRoute: typeof DashboardRegistrationsRoute
   DashboardResultsRoute: typeof DashboardResultsRoute
   DashboardSavedRoute: typeof DashboardSavedRoute
+  InviteTokenRoute: typeof InviteTokenRoute
   MentorApplyRoute: typeof MentorApplyRoute
   ResourcesResumeRoute: typeof ResourcesResumeRoute
   UHandleRoute: typeof UHandleRoute
   AdminLoginIndexRoute: typeof AdminLoginIndexRoute
   AdminIndexRoute: typeof AdminIndexRoute
   CompeteIndexRoute: typeof CompeteIndexRoute
+  CompetitionsIndexRoute: typeof CompetitionsIndexRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
+  OrganiseIndexRoute: typeof OrganiseIndexRoute
   PracticeIndexRoute: typeof PracticeIndexRoute
   ResourcesIndexRoute: typeof ResourcesIndexRoute
   AdminCatalogIdRoute: typeof AdminCatalogIdRoute
   AdminCatalogNewRoute: typeof AdminCatalogNewRoute
   AdminQuestionBankResultsRoute: typeof AdminQuestionBankResultsRoute
   AdminQuestionBankSectionsRoute: typeof AdminQuestionBankSectionsRoute
+  AdminReviewIdRoute: typeof AdminReviewIdRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiBannersIdRoute: typeof ApiBannersIdRoute
+  ApiFilesIdRoute: typeof ApiFilesIdRoute
   CompeteCampusSlugRoute: typeof CompeteCampusSlugRouteWithChildren
   CompeteCompetitionsSlugRoute: typeof CompeteCompetitionsSlugRouteWithChildren
   CompeteHackathonsSlugRoute: typeof CompeteHackathonsSlugRouteWithChildren
+  CompetitionsSlugRegisterRoute: typeof CompetitionsSlugRegisterRoute
   DashboardCatalogSplatRoute: typeof DashboardCatalogSplatRoute
+  DashboardEntriesIdRoute: typeof DashboardEntriesIdRoute
   LearnCoursesSlugRoute: typeof LearnCoursesSlugRouteWithChildren
   LearnLiveSlugRoute: typeof LearnLiveSlugRoute
   LearnMentorshipsSlugRoute: typeof LearnMentorshipsSlugRoute
   LearnWorkshopsSlugRoute: typeof LearnWorkshopsSlugRouteWithChildren
+  OrganiseCompetitionsIdRoute: typeof OrganiseCompetitionsIdRouteWithChildren
+  OrganiseCompetitionsNewRoute: typeof OrganiseCompetitionsNewRoute
+  OrganiseOrganisationsIdRoute: typeof OrganiseOrganisationsIdRoute
+  OrganiseOrganisationsNewRoute: typeof OrganiseOrganisationsNewRoute
   PracticeBankTestIdRoute: typeof PracticeBankTestIdRoute
   PracticeCodingSlugRoute: typeof PracticeCodingSlugRouteWithChildren
   PracticeHiringSlugRoute: typeof PracticeHiringSlugRouteWithChildren
@@ -1615,9 +1964,11 @@ export interface RootRouteChildren {
   ShareCoursesIdRoute: typeof ShareCoursesIdRoute
   AdminCatalogIndexRoute: typeof AdminCatalogIndexRoute
   AdminQuestionBankIndexRoute: typeof AdminQuestionBankIndexRoute
+  AdminReviewIndexRoute: typeof AdminReviewIndexRoute
   CompeteCampusIndexRoute: typeof CompeteCampusIndexRoute
   CompeteCompetitionsIndexRoute: typeof CompeteCompetitionsIndexRoute
   CompeteHackathonsIndexRoute: typeof CompeteHackathonsIndexRoute
+  CompetitionsSlugIndexRoute: typeof CompetitionsSlugIndexRoute
   LearnCoursesIndexRoute: typeof LearnCoursesIndexRoute
   LearnLiveIndexRoute: typeof LearnLiveIndexRoute
   LearnMentorshipsIndexRoute: typeof LearnMentorshipsIndexRoute
@@ -1685,6 +2036,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/help': {
       id: '/help'
       path: '/help'
@@ -1741,6 +2099,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefundsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
@@ -1769,6 +2134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verify-email': {
+      id: '/verify-email'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof VerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin-login/': {
       id: '/admin-login/'
       path: '/admin-login'
@@ -1781,6 +2153,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/accounts': {
+      id: '/admin/accounts'
+      path: '/admin/accounts'
+      fullPath: '/admin/accounts'
+      preLoaderRoute: typeof AdminAccountsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/add-admits': {
@@ -1804,6 +2183,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCodeArenaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/competitions': {
+      id: '/admin/competitions'
+      path: '/admin/competitions'
+      fullPath: '/admin/competitions'
+      preLoaderRoute: typeof AdminCompetitionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/contact-messages': {
+      id: '/admin/contact-messages'
+      path: '/admin/contact-messages'
+      fullPath: '/admin/contact-messages'
+      preLoaderRoute: typeof AdminContactMessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/courses': {
       id: '/admin/courses'
       path: '/admin/courses'
@@ -1816,6 +2209,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/create-course'
       fullPath: '/admin/create-course'
       preLoaderRoute: typeof AdminCreateCourseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/emails': {
+      id: '/admin/emails'
+      path: '/admin/emails'
+      fullPath: '/admin/emails'
+      preLoaderRoute: typeof AdminEmailsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/inbox': {
@@ -1881,11 +2281,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/compete/': {
       id: '/compete/'
       path: '/compete'
       fullPath: '/compete/'
       preLoaderRoute: typeof CompeteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/competitions/': {
+      id: '/competitions/'
+      path: '/competitions'
+      fullPath: '/competitions/'
+      preLoaderRoute: typeof CompetitionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/': {
@@ -1951,6 +2365,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardSavedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/': {
       id: '/learn/'
       path: '/learn'
@@ -1963,6 +2384,13 @@ declare module '@tanstack/react-router' {
       path: '/mentor/apply'
       fullPath: '/mentor/apply'
       preLoaderRoute: typeof MentorApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organise/': {
+      id: '/organise/'
+      path: '/organise'
+      fullPath: '/organise/'
+      preLoaderRoute: typeof OrganiseIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice/': {
@@ -2049,6 +2477,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminResetTokenRouteImport
       parentRoute: typeof AdminResetRoute
     }
+    '/admin/review/': {
+      id: '/admin/review/'
+      path: '/admin/review'
+      fullPath: '/admin/review/'
+      preLoaderRoute: typeof AdminReviewIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/review/$id': {
+      id: '/admin/review/$id'
+      path: '/admin/review/$id'
+      fullPath: '/admin/review/$id'
+      preLoaderRoute: typeof AdminReviewIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/banners/$id': {
+      id: '/api/banners/$id'
+      path: '/api/banners/$id'
+      fullPath: '/api/banners/$id'
+      preLoaderRoute: typeof ApiBannersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/files/$id': {
+      id: '/api/files/$id'
+      path: '/api/files/$id'
+      fullPath: '/api/files/$id'
+      preLoaderRoute: typeof ApiFilesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/compete/campus/': {
       id: '/compete/campus/'
       path: '/compete/campus'
@@ -2091,11 +2554,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompeteHackathonsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/competitions/$slug/': {
+      id: '/competitions/$slug/'
+      path: '/competitions/$slug'
+      fullPath: '/competitions/$slug/'
+      preLoaderRoute: typeof CompetitionsSlugIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/competitions/$slug/register': {
+      id: '/competitions/$slug/register'
+      path: '/competitions/$slug/register'
+      fullPath: '/competitions/$slug/register'
+      preLoaderRoute: typeof CompetitionsSlugRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard/catalog/$': {
       id: '/dashboard/catalog/$'
       path: '/dashboard/catalog/$'
       fullPath: '/dashboard/catalog/$'
       preLoaderRoute: typeof DashboardCatalogSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/entries/$id': {
+      id: '/dashboard/entries/$id'
+      path: '/dashboard/entries/$id'
+      fullPath: '/dashboard/entries/$id'
+      preLoaderRoute: typeof DashboardEntriesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/courses/': {
@@ -2152,6 +2636,34 @@ declare module '@tanstack/react-router' {
       path: '/learn/workshops/$slug'
       fullPath: '/learn/workshops/$slug'
       preLoaderRoute: typeof LearnWorkshopsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organise/competitions/$id': {
+      id: '/organise/competitions/$id'
+      path: '/organise/competitions/$id'
+      fullPath: '/organise/competitions/$id'
+      preLoaderRoute: typeof OrganiseCompetitionsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organise/competitions/new': {
+      id: '/organise/competitions/new'
+      path: '/organise/competitions/new'
+      fullPath: '/organise/competitions/new'
+      preLoaderRoute: typeof OrganiseCompetitionsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organise/organisations/$id': {
+      id: '/organise/organisations/$id'
+      path: '/organise/organisations/$id'
+      fullPath: '/organise/organisations/$id'
+      preLoaderRoute: typeof OrganiseOrganisationsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organise/organisations/new': {
+      id: '/organise/organisations/new'
+      path: '/organise/organisations/new'
+      fullPath: '/organise/organisations/new'
+      preLoaderRoute: typeof OrganiseOrganisationsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice/bank/': {
@@ -2406,6 +2918,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnWorkshopsSlugRegisterRouteImport
       parentRoute: typeof LearnWorkshopsSlugRoute
     }
+    '/organise/competitions/$id/': {
+      id: '/organise/competitions/$id/'
+      path: '/'
+      fullPath: '/organise/competitions/$id/'
+      preLoaderRoute: typeof OrganiseCompetitionsIdIndexRouteImport
+      parentRoute: typeof OrganiseCompetitionsIdRoute
+    }
+    '/organise/competitions/$id/entries': {
+      id: '/organise/competitions/$id/entries'
+      path: '/entries'
+      fullPath: '/organise/competitions/$id/entries'
+      preLoaderRoute: typeof OrganiseCompetitionsIdEntriesRouteImport
+      parentRoute: typeof OrganiseCompetitionsIdRoute
+    }
+    '/organise/competitions/$id/preview': {
+      id: '/organise/competitions/$id/preview'
+      path: '/preview'
+      fullPath: '/organise/competitions/$id/preview'
+      preLoaderRoute: typeof OrganiseCompetitionsIdPreviewRouteImport
+      parentRoute: typeof OrganiseCompetitionsIdRoute
+    }
     '/practice/bank/attempt/$attemptId': {
       id: '/practice/bank/attempt/$attemptId'
       path: '/practice/bank/attempt/$attemptId'
@@ -2510,6 +3043,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/learn/courses/$slug/pages/$page'
       preLoaderRoute: typeof LearnCoursesSlugPagesPageRouteImport
       parentRoute: typeof LearnCoursesSlugRoute
+    }
+    '/organise/competitions/$id/rounds/$roundId': {
+      id: '/organise/competitions/$id/rounds/$roundId'
+      path: '/rounds/$roundId'
+      fullPath: '/organise/competitions/$id/rounds/$roundId'
+      preLoaderRoute: typeof OrganiseCompetitionsIdRoundsRoundIdRouteImport
+      parentRoute: typeof OrganiseCompetitionsIdRoute
     }
     '/practice/hiring/$slug/interviews/$roundId': {
       id: '/practice/hiring/$slug/interviews/$roundId'
@@ -2618,6 +3158,27 @@ const LearnWorkshopsSlugRouteChildren: LearnWorkshopsSlugRouteChildren = {
 const LearnWorkshopsSlugRouteWithChildren =
   LearnWorkshopsSlugRoute._addFileChildren(LearnWorkshopsSlugRouteChildren)
 
+interface OrganiseCompetitionsIdRouteChildren {
+  OrganiseCompetitionsIdEntriesRoute: typeof OrganiseCompetitionsIdEntriesRoute
+  OrganiseCompetitionsIdPreviewRoute: typeof OrganiseCompetitionsIdPreviewRoute
+  OrganiseCompetitionsIdIndexRoute: typeof OrganiseCompetitionsIdIndexRoute
+  OrganiseCompetitionsIdRoundsRoundIdRoute: typeof OrganiseCompetitionsIdRoundsRoundIdRoute
+}
+
+const OrganiseCompetitionsIdRouteChildren: OrganiseCompetitionsIdRouteChildren =
+  {
+    OrganiseCompetitionsIdEntriesRoute: OrganiseCompetitionsIdEntriesRoute,
+    OrganiseCompetitionsIdPreviewRoute: OrganiseCompetitionsIdPreviewRoute,
+    OrganiseCompetitionsIdIndexRoute: OrganiseCompetitionsIdIndexRoute,
+    OrganiseCompetitionsIdRoundsRoundIdRoute:
+      OrganiseCompetitionsIdRoundsRoundIdRoute,
+  }
+
+const OrganiseCompetitionsIdRouteWithChildren =
+  OrganiseCompetitionsIdRoute._addFileChildren(
+    OrganiseCompetitionsIdRouteChildren,
+  )
+
 interface PracticeCodingSlugRouteChildren {
   PracticeCodingSlugSolveRoute: typeof PracticeCodingSlugSolveRoute
   PracticeCodingSlugIndexRoute: typeof PracticeCodingSlugIndexRoute
@@ -2710,6 +3271,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ExploreRoute: ExploreRoute,
   FaqsRoute: FaqsRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   HelpRoute: HelpRoute,
   HostRoute: HostRoute,
   LoginRoute: LoginRoute,
@@ -2718,15 +3280,21 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   RefundsRoute: RefundsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
   SignupRoute: SignupRoute,
   SupportRoute: SupportRoute,
   TermsRoute: TermsRoute,
+  VerifyEmailRoute: VerifyEmailRoute,
+  AdminAccountsRoute: AdminAccountsRoute,
   AdminAddAdmitsRoute: AdminAddAdmitsRoute,
   AdminAssignmentsRoute: AdminAssignmentsRoute,
   AdminCodeArenaRoute: AdminCodeArenaRoute,
+  AdminCompetitionsRoute: AdminCompetitionsRoute,
+  AdminContactMessagesRoute: AdminContactMessagesRoute,
   AdminCoursesRoute: AdminCoursesRoute,
   AdminCreateCourseRoute: AdminCreateCourseRoute,
+  AdminEmailsRoute: AdminEmailsRoute,
   AdminInboxRoute: AdminInboxRoute,
   AdminListingsRoute: AdminListingsRoute,
   AdminLoginRoute: AdminLoginRoute,
@@ -2736,6 +3304,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSettingsRoute: AdminSettingsRoute,
   AdminStudentsRoute: AdminStudentsRoute,
   AdminUsersRoute: AdminUsersRoute,
+  ApiHealthRoute: ApiHealthRoute,
   DashboardBillingRoute: DashboardBillingRoute,
   DashboardBookingsRoute: DashboardBookingsRoute,
   DashboardCodeArenaRoute: DashboardCodeArenaRoute,
@@ -2744,28 +3313,41 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRegistrationsRoute: DashboardRegistrationsRoute,
   DashboardResultsRoute: DashboardResultsRoute,
   DashboardSavedRoute: DashboardSavedRoute,
+  InviteTokenRoute: InviteTokenRoute,
   MentorApplyRoute: MentorApplyRoute,
   ResourcesResumeRoute: ResourcesResumeRoute,
   UHandleRoute: UHandleRoute,
   AdminLoginIndexRoute: AdminLoginIndexRoute,
   AdminIndexRoute: AdminIndexRoute,
   CompeteIndexRoute: CompeteIndexRoute,
+  CompetitionsIndexRoute: CompetitionsIndexRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
+  OrganiseIndexRoute: OrganiseIndexRoute,
   PracticeIndexRoute: PracticeIndexRoute,
   ResourcesIndexRoute: ResourcesIndexRoute,
   AdminCatalogIdRoute: AdminCatalogIdRoute,
   AdminCatalogNewRoute: AdminCatalogNewRoute,
   AdminQuestionBankResultsRoute: AdminQuestionBankResultsRoute,
   AdminQuestionBankSectionsRoute: AdminQuestionBankSectionsRoute,
+  AdminReviewIdRoute: AdminReviewIdRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiBannersIdRoute: ApiBannersIdRoute,
+  ApiFilesIdRoute: ApiFilesIdRoute,
   CompeteCampusSlugRoute: CompeteCampusSlugRouteWithChildren,
   CompeteCompetitionsSlugRoute: CompeteCompetitionsSlugRouteWithChildren,
   CompeteHackathonsSlugRoute: CompeteHackathonsSlugRouteWithChildren,
+  CompetitionsSlugRegisterRoute: CompetitionsSlugRegisterRoute,
   DashboardCatalogSplatRoute: DashboardCatalogSplatRoute,
+  DashboardEntriesIdRoute: DashboardEntriesIdRoute,
   LearnCoursesSlugRoute: LearnCoursesSlugRouteWithChildren,
   LearnLiveSlugRoute: LearnLiveSlugRoute,
   LearnMentorshipsSlugRoute: LearnMentorshipsSlugRoute,
   LearnWorkshopsSlugRoute: LearnWorkshopsSlugRouteWithChildren,
+  OrganiseCompetitionsIdRoute: OrganiseCompetitionsIdRouteWithChildren,
+  OrganiseCompetitionsNewRoute: OrganiseCompetitionsNewRoute,
+  OrganiseOrganisationsIdRoute: OrganiseOrganisationsIdRoute,
+  OrganiseOrganisationsNewRoute: OrganiseOrganisationsNewRoute,
   PracticeBankTestIdRoute: PracticeBankTestIdRoute,
   PracticeCodingSlugRoute: PracticeCodingSlugRouteWithChildren,
   PracticeHiringSlugRoute: PracticeHiringSlugRouteWithChildren,
@@ -2777,9 +3359,11 @@ const rootRouteChildren: RootRouteChildren = {
   ShareCoursesIdRoute: ShareCoursesIdRoute,
   AdminCatalogIndexRoute: AdminCatalogIndexRoute,
   AdminQuestionBankIndexRoute: AdminQuestionBankIndexRoute,
+  AdminReviewIndexRoute: AdminReviewIndexRoute,
   CompeteCampusIndexRoute: CompeteCampusIndexRoute,
   CompeteCompetitionsIndexRoute: CompeteCompetitionsIndexRoute,
   CompeteHackathonsIndexRoute: CompeteHackathonsIndexRoute,
+  CompetitionsSlugIndexRoute: CompetitionsSlugIndexRoute,
   LearnCoursesIndexRoute: LearnCoursesIndexRoute,
   LearnLiveIndexRoute: LearnLiveIndexRoute,
   LearnMentorshipsIndexRoute: LearnMentorshipsIndexRoute,

@@ -72,7 +72,7 @@ export async function buildQuestionTemplate() {
 
 export async function readQuestionWorkbook(base64: string): Promise<QbImportSourceRow[]> {
   const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.load(base64ToBytes(base64));
+  await workbook.xlsx.load(base64ToBytes(base64).buffer);
   const sheet = workbook.worksheets[0];
   if (!sheet) throw new Error("The Excel file has no worksheet.");
 

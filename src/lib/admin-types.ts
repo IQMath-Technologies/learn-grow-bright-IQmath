@@ -36,6 +36,8 @@ export function canAccessAdminPath(role: AdminRole, pathname: string) {
   if (pathname === "/admin" || pathname === "/admin/") return true;
   if (pathname.startsWith("/admin/login") || pathname.startsWith("/admin/reset")) return true;
   if (
+    pathname.startsWith("/admin/review") ||
+    pathname.startsWith("/admin/competitions") ||
     pathname.startsWith("/admin/catalog") ||
     pathname.startsWith("/admin/question-bank") ||
     pathname.startsWith("/admin/listings") ||
@@ -48,11 +50,12 @@ export function canAccessAdminPath(role: AdminRole, pathname: string) {
   ) {
     return role === "super_admin" || role === "content_editor";
   }
-  if (pathname.startsWith("/admin/inbox") || pathname.startsWith("/admin/messages")) {
-    return role === "super_admin" || role === "support";
-  }
   if (
-    pathname.startsWith("/admin/users") ||
+    pathname.startsWith("/admin/accounts") ||
+    pathname.startsWith("/admin/contact-messages") ||
+    pathname.startsWith("/admin/emails") ||
+    pathname.startsWith("/admin/inbox") ||
+    pathname.startsWith("/admin/messages") ||
     pathname.startsWith("/admin/students") ||
     pathname.startsWith("/admin/add-admits") ||
     pathname.startsWith("/admin/settings")

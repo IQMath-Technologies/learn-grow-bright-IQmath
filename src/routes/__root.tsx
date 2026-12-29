@@ -3,6 +3,7 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  redirect,
   useRouter,
   HeadContent,
   Scripts,
@@ -18,6 +19,8 @@ import { SiteHeader } from "../components/layout/SiteHeader";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { RecommendPopup } from "../components/student/RecommendPopup";
 import { Toaster } from "../components/ui/sonner";
+
+import { redirectForHiddenPath, siteConfig } from "../lib/site-config";
 
 import appCss from "../styles.css?url";
 
@@ -79,6 +82,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  beforeLoad: ({ location }) => {
+    const href = redirectForHiddenPath(location.pathname);
+    if (href) throw redirect({ href });
+  },
   head: () => ({
     // Each content route, including /, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -88,23 +95,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#1176BF" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "apple-mobile-web-app-title", content: "IQmath" },
+      { name: "apple-mobile-web-app-title", content: siteConfig.name },
       { name: "mobile-web-app-capable", content: "yes" },
-      { title: "IQmath Technologies" },
+      { title: siteConfig.legalName },
       {
         name: "description",
-        content:
-          "IQmath Technologies helps students and professionals learn, practise, compete and get job-ready in one place.",
+        content: siteConfig.tagline,
       },
-      { name: "author", content: "IQmath Technologies" },
-      { property: "og:title", content: "IQmath Technologies" },
+      { name: "author", content: siteConfig.legalName },
+      { property: "og:title", content: siteConfig.legalName },
       {
         property: "og:description",
-        content:
-          "Learn, practise, compete and get job-ready in one place with IQmath Technologies.",
+        content: siteConfig.tagline,
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "IQmath Technologies" },
+      { property: "og:site_name", content: siteConfig.legalName },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -117,11 +122,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "preconnect", href: "https://www.youtube.com" },
-      { rel: "preconnect", href: "https://www.youtube-nocookie.com" },
-      { rel: "preconnect", href: "https://i.ytimg.com", crossOrigin: "anonymous" },
-      { rel: "dns-prefetch", href: "https://www.youtube.com" },
-      { rel: "dns-prefetch", href: "https://i.ytimg.com" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
@@ -189,7 +189,7 @@ function RootComponent() {
             </AnimatePresence>
             {adminRoute || focusedRoute ? null : <SiteFooter />}
             {adminRoute || focusedRoute ? null : <MobileBottomNav />}
-            {adminRoute || focusedRoute ? null : <RecommendPopup />}
+            {adminRoute || focusedRoute || !siteConfig.showLearningSections ? null : <RecommendPopup />}
             <Toaster />
           </div>
         </MotionConfig>

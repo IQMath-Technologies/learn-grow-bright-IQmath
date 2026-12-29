@@ -1,231 +1,151 @@
-import { useRouterState } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { Eye, EyeOff } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 
 import { AppLink } from "@/components/common/AppLink";
-import { BrandLogo } from "@/components/common/BrandLogo";
+import { Field } from "@/components/platform/Field";
+import { Problem } from "@/components/platform/Notice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { destinationAfterAuth, isAuthPath, readNextFromSearch, withSearch } from "@/lib/auth-path";
-import { usePushPath } from "@/lib/nav";
-import { useCatalog } from "@/lib/catalog-context";
-import { DEMO_EMAIL, DEMO_PASSWORD, useSession } from "@/lib/session";
+import { useSession } from "@/lib/session";
+import { cn } from "@/lib/utils";
 
-export function AuthForm({ mode }: { mode: "login" | "signup" }) {
-  const { ready, user, login, signup, loginWithGoogle } = useSession();
-  const { features } = useCatalog();
-  const pushPath = usePushPath();
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const searchStr = useRouterState({ select: (state) => state.location.searchStr ?? "" });
-  const nextPath = readNextFromSearch(searchStr);
-  const nextRef = useRef(nextPath);
-  const tabSearch = withSearch("", searchStr);
+/** The card every login-related page sits in. */
+export function AuthCard({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
+  return (
+    <div className="container-page flex min-h-[70dvh] items-start justify-center py-8 sm:items-center sm:py-12">
+      <div className="w-full max-w-md rounded-3xl border border-border bg-card p-5 shadow-soft sm:p-8">
+        <h1 className="font-display text-2xl font-bold text-navy">{title}</h1>
+        {intro ? <p className="mt-2 text-sm text-muted-foreground">{intro}</p> : null}
+        <div className="mt-6">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+export function PasswordInput({ className, ...props }: ComponentProps<typeof Input>) {
+  const [shown, setShown] = useState(false);
+  return (
+    <span className="relative block">
+      <Input {...props} type={shown ? "text" : "password"} className={cn("pr-11", className)} />
+      <button
+        type="button"
+        className="absolute top-1/2 right-0 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground"
+        aria-label={shown ? "Hide password" : "Show password"}
+        onClick={() => setShown((value) => !value)}
+      >
+        {shown ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+      </button>
+    </span>
+  );
+}
+
+export function AuthForm({ mode, next }: { mode: "login" | "signup"; next: string | null }) {
+  const { ready, user, login, signup } = useSession();
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
   const [remember, setRemember] = useState(true);
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const signingUp = mode === "signup";
+  const otherPage = `${signingUp ? "/login" : "/signup"}${next ? `?next=${encodeURIComponent(next)}` : ""}`;
 
+  // Covers someone who just logged in here and someone who opens this page while logged in.
   useEffect(() => {
-    if (nextPath) nextRef.current = nextPath;
-  }, [nextPath]);
+    if (ready && user) void navigate({ href: next ?? "/dashboard", replace: true });
+  }, [navigate, next, ready, user]);
 
-  useEffect(() => {
-    if (!ready || !user) return;
-    const currentPath = typeof window === "undefined" ? pathname : window.location.pathname;
-    if (!isAuthPath(pathname) || !isAuthPath(currentPath)) return;
-    const next =
-      typeof window === "undefined"
-        ? (nextRef.current ?? nextPath)
-        : (readNextFromSearch(window.location.search) ?? nextRef.current ?? nextPath);
-    pushPath(destinationAfterAuth(user.onboarded, next, user.role));
-  }, [nextPath, pathname, pushPath, ready, user]);
-
-  const submit = (nextEmail: string, nextPassword: string) => {
+  const submit = async () => {
     setPending(true);
     setError(null);
-    if (mode === "signup" && nextPassword !== confirm) {
-      setPending(false);
-      setError("Passwords do not match.");
-      return;
+    try {
+      setError(
+        signingUp
+          ? await signup(name.trim(), email.trim(), password, next)
+          : await login(email.trim(), password, remember),
+      );
+    } catch {
+      setError("Could not reach the server. Check your connection and try again.");
     }
-    const run =
-      mode === "signup" ? signup(name, nextEmail, nextPassword, remember) : login(nextEmail, nextPassword, remember);
-    void run.then((message) => {
-      setPending(false);
-      if (message) setError(message);
-    });
+    setPending(false);
   };
 
   return (
-    <div className="bg-background">
-      <div className="container-page grid min-h-[calc(100dvh-3.5rem)] items-stretch gap-0 py-0 lg:grid-cols-2 lg:gap-8 lg:py-6">
-        <aside className="hidden rounded-3xl bg-navy p-10 text-navy-foreground lg:flex lg:flex-col lg:justify-between">
-          <div>
-            <span className="inline-flex rounded-xl bg-card px-3 py-2">
-              <BrandLogo className="h-8 w-auto" />
-            </span>
-            <h2 className="mt-8 font-display text-4xl font-extrabold">Welcome to IQmath</h2>
-            <p className="mt-3 max-w-md text-navy-muted">
-              Sign in to enroll in courses, attempt practice, register for challenges and keep your dashboard in one
-              place.
-            </p>
+    <AuthCard
+      title={signingUp ? "Create your account" : "Log in"}
+      intro={signingUp ? "One account to enter competitions and to host your own." : "Use the email and password you signed up with."}
+    >
+      <form
+        // Without this, sending the form before the page is ready would put the password in the address bar.
+        method="post"
+        className="space-y-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void submit();
+        }}
+      >
+        {signingUp ? (
+          <Field label="Full name">
+            {(control) => (
+              <Input {...control} name="name" autoComplete="name" maxLength={191} value={name} onChange={(event) => setName(event.target.value)} required />
+            )}
+          </Field>
+        ) : null}
+        <Field label="Email" hint={signingUp ? "We send a link here to confirm it is yours." : undefined}>
+          {(control) => (
+            <Input {...control} name="email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+          )}
+        </Field>
+        <Field label="Password" hint={signingUp ? "At least 8 characters." : undefined}>
+          {(control) => (
+            <PasswordInput
+              {...control}
+              name="password"
+              autoComplete={signingUp ? "new-password" : "current-password"}
+              minLength={signingUp ? 8 : undefined}
+              maxLength={128}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
+          )}
+        </Field>
+        {signingUp ? (
+          <p className="text-sm text-muted-foreground">
+            By creating an account you agree to the{" "}
+            <AppLink href="/terms" className="text-primary underline">
+              terms
+            </AppLink>{" "}
+            and the{" "}
+            <AppLink href="/privacy" className="text-primary underline">
+              privacy notice
+            </AppLink>
+            .
+          </p>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm">
+            <label className="flex min-h-11 items-center gap-2">
+              <input type="checkbox" className="size-4" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
+              Keep me logged in
+            </label>
+            <AppLink href="/forgot-password" className="inline-flex min-h-11 items-center font-medium text-primary">
+              Forgot password?
+            </AppLink>
           </div>
-          <ul className="space-y-3 text-sm text-navy-muted">
-            <li>Browse as a guest, then sign in when you are ready to act.</li>
-            <li>Your progress stays with your account on this device.</li>
-            <li>Use the demo student account to try every flow.</li>
-          </ul>
-        </aside>
-
-        <div className="flex items-center justify-center py-10 lg:py-0">
-          <form
-            className="w-full max-w-md rounded-3xl border border-border bg-card p-4 shadow-soft sm:p-8"
-            onSubmit={(event) => {
-              event.preventDefault();
-              submit(email, password);
-            }}
-          >
-            <div className="flex rounded-full bg-secondary p-1 text-sm font-semibold">
-              <AppLink
-                href={`/login${tabSearch}`}
-                className={`flex min-h-11 flex-1 items-center justify-center rounded-full px-3 py-2 text-center ${mode === "login" ? "bg-card text-navy shadow-soft" : "text-muted-foreground"}`}
-              >
-                Log in
-              </AppLink>
-              <AppLink
-                href={`/signup${tabSearch}`}
-                className={`flex min-h-11 flex-1 items-center justify-center rounded-full px-3 py-2 text-center ${mode === "signup" ? "bg-card text-navy shadow-soft" : "text-muted-foreground"}`}
-              >
-                Sign up
-              </AppLink>
-            </div>
-            {features.googleAuth ? (
-              <Button
-                type="button"
-                className="mt-6 h-12 w-full rounded-full bg-navy text-navy-foreground hover:bg-navy/90"
-                disabled={pending || Boolean(user)}
-                onClick={() => {
-                  setPending(true);
-                  setError(null);
-                  void loginWithGoogle(remember).then((message) => {
-                    setPending(false);
-                    if (message) setError(message);
-                  });
-                }}
-              >
-                Continue with Google
-              </Button>
-            ) : null}
-            <p className="mt-4 text-center text-xs text-muted-foreground">or continue with email</p>
-            <h1 className="mt-4 font-display text-2xl font-bold text-navy">
-              {mode === "signup" ? "Create your account" : "Log in to IQmath"}
-            </h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {mode === "signup"
-                ? "Use your email to start learning, practising and competing."
-                : "Enter your email and password to continue."}
-            </p>
-            {nextPath ? (
-              <p className="mt-3 rounded-2xl bg-primary-soft px-3 py-2 text-sm text-navy">
-                After you sign in, you will return to the page you were viewing.
-              </p>
-            ) : null}
-            {mode === "signup" ? (
-              <label className="mt-5 block text-sm font-medium">
-                Full name
-                <Input className="mt-1 h-11" value={name} onChange={(event) => setName(event.target.value)} required />
-              </label>
-            ) : null}
-            <label className="mt-4 block text-sm font-medium">
-              Email
-              <Input
-                className="mt-1 h-11"
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                required
-              />
-            </label>
-            <label className="mt-4 block text-sm font-medium">
-              Password
-              <span className="relative mt-1 block">
-                <Input
-                  className="h-11 pr-10"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete={mode === "signup" ? "new-password" : "current-password"}
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  required
-                />
-                <button
-                  type="button"
-                  className="absolute top-1/2 right-1 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  onClick={() => setShowPassword((value) => !value)}
-                >
-                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                </button>
-              </span>
-            </label>
-            {mode === "signup" ? (
-              <label className="mt-4 block text-sm font-medium">
-                Confirm password
-                <Input
-                  className="mt-1 h-11"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="new-password"
-                  value={confirm}
-                  onChange={(event) => setConfirm(event.target.value)}
-                  required
-                />
-              </label>
-            ) : null}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-              <label className="flex min-h-11 items-center gap-2">
-                <input
-                  type="checkbox"
-                  className="size-4"
-                  checked={remember}
-                  onChange={(event) => setRemember(event.target.checked)}
-                />
-                Keep me signed in
-              </label>
-              {mode === "login" ? (
-                <button
-                  type="button"
-                  className="inline-flex min-h-11 items-center font-medium text-primary"
-                  onClick={() => setError("Password reset email is not connected yet.")}
-                >
-                  Forgot password?
-                </button>
-              ) : null}
-            </div>
-            {error ? <p className="mt-3 text-sm text-destructive">{error}</p> : null}
-            <Button type="submit" className="mt-5 h-12 w-full rounded-full" disabled={pending || Boolean(user)}>
-              {pending ? "Please wait…" : mode === "signup" ? "Create account" : "Log in"}
-            </Button>
-            {mode === "login" ? (
-              <Button
-                type="button"
-                variant="outline"
-                className="mt-3 h-12 w-full rounded-full"
-                disabled={pending || Boolean(user)}
-                onClick={() => submit(DEMO_EMAIL, DEMO_PASSWORD)}
-              >
-                Continue as demo student
-              </Button>
-            ) : null}
-            <p className="mt-4 text-center text-xs text-muted-foreground">
-              Google sign-in is mocked in this demo and opens a sample learner account.
-            </p>
-          </form>
-        </div>
-      </div>
-    </div>
+        )}
+        <Problem message={error} />
+        <Button type="submit" size="lg" className="w-full" disabled={!ready || pending || Boolean(user)}>
+          {pending ? "Please wait…" : signingUp ? "Create account" : "Log in"}
+        </Button>
+      </form>
+      <p className="mt-5 text-center text-sm text-muted-foreground">
+        {signingUp ? "Already have an account?" : "New here?"}{" "}
+        <AppLink href={otherPage} className="font-medium text-primary underline">
+          {signingUp ? "Log in" : "Create an account"}
+        </AppLink>
+      </p>
+    </AuthCard>
   );
 }

@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { LiveContentPage } from "@/components/common/LiveContentPage";
+import { ContentPage } from "@/components/common/ContentPage";
+import { pageContent } from "@/lib/page-content";
+import { pageTitle } from "@/lib/site-config";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: [{ title: "Privacy | IQmath Technologies" }] }),
+  head: () => ({ meta: [{ title: pageTitle("Privacy") }] }),
   component: PrivacyPage,
 });
 
 function PrivacyPage() {
-  return <LiveContentPage id="privacy" />;
+  return <ContentPage page={pageContent.privacy} />;
 }

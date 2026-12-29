@@ -1,11 +1,6 @@
+import { siteConfig } from "@/lib/site-config";
+
 export function BrandLogo({ className }: { className?: string }) {
-  return (
-    <img
-      src="/iqmath-logo.png"
-      alt="IQmath Technologies"
-      width={1266}
-      height={458}
-      className={className}
-    />
-  );
+  const { src, width, height } = siteConfig.logo;
+  return <img src={src} alt={siteConfig.legalName} width={width} height={height} className={className} />;
 }

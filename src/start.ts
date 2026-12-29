@@ -17,6 +17,17 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
+/** The largest upload is 10 MB; the rest is room for the form around it. */
+const MAX_BODY_BYTES = 12 * 1024 * 1024;
+
+// Refuses an oversized request before anything reads it into memory.
+const bodySizeMiddleware = createMiddleware().server(({ next, request }) => {
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) {
+    return new Response("That is too large to send. Files can be up to 10 MB.", { status: 413 });
+  }
+  return next();
+});
+
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
@@ -27,5 +38,5 @@ const csrfMiddleware = createCsrfMiddleware({
 // requestMiddleware runs on every request; functionMiddleware only on server functions, where
 // client sendContext is unvalidated input. Append to these arrays, never replace them.
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, bodySizeMiddleware, csrfMiddleware],
 }));

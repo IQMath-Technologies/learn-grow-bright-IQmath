@@ -1,101 +1,49 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AppLink } from "@/components/common/AppLink";
 import { requireAdminRoute } from "@/lib/admin-guard";
-import { useAdminSession } from "@/lib/admin-session";
 import { canAccessAdminPath } from "@/lib/admin-types";
-import { kindLabels } from "@/lib/catalog";
-import { useCatalog } from "@/lib/catalog-context";
-import { listingKinds, managedCatalog } from "@/lib/catalog-store";
-import { readInbox } from "@/lib/inbox";
-import { useSession } from "@/lib/session";
-import { areas } from "@/lib/site-data";
+import { getReviewQueueFn, listContactMessagesFn, listFailedEmailsFn, searchUsersFn } from "@/lib/platform/moderation.functions";
+import { pageTitle } from "@/lib/site-config";
 
 export const Route = createFileRoute("/admin/")({
-  beforeLoad: () => requireAdminRoute("/admin"),
-  head: () => ({ meta: [{ title: "Admin | IQmath Technologies" }] }),
+  beforeLoad: async () => ({ admin: await requireAdminRoute("/admin") }),
+  loader: async ({ context: { admin } }) => {
+    const jobs: { href: string; label: string; count: number }[] = [];
+    if (canAccessAdminPath(admin.role, "/admin/review")) {
+      const queue = await getReviewQueueFn();
+      if (queue.ok) {
+        jobs.push({ href: "/admin/review", label: "Listings to review", count: queue.data.competitions.length });
+        jobs.push({ href: "/admin/review", label: "Organisations to verify", count: queue.data.organisations.length });
+      }
+    }
+    if (canAccessAdminPath(admin.role, "/admin/accounts")) {
+      const [messages, emails, users] = await Promise.all([listContactMessagesFn(), listFailedEmailsFn(), searchUsersFn({ data: { query: "" } })]);
+      if (messages.ok) jobs.push({ href: "/admin/contact-messages", label: "Messages to answer", count: messages.data.filter((row) => !row.handled).length });
+      if (users.ok) jobs.push({ href: "/admin/accounts", label: "Deletion requests", count: users.data.filter((row) => row.deletionRequestedAt).length });
+      if (emails.ok) jobs.push({ href: "/admin/emails", label: "Emails not delivered", count: emails.data.length });
+    }
+    return jobs;
+  },
+  head: () => ({ meta: [{ title: pageTitle("Admin") }] }),
   component: AdminHome,
 });
 
 function AdminHome() {
-  const { items, overrides } = useCatalog();
-  const { listUsers } = useSession();
-  const [inboxCount, setInboxCount] = useState(0);
-  const [userCount, setUserCount] = useState(0);
-  const managed = managedCatalog(overrides);
-
-  useEffect(() => {
-    setInboxCount(readInbox().filter((item) => item.kind === "registration" && item.status === "new").length);
-    setUserCount(listUsers().length);
-  }, [listUsers]);
-
+  const jobs = Route.useLoaderData();
   return (
-    <AdminShell title="Overview">
-      <dl className="grid gap-3 sm:grid-cols-4">
-        <Stat label="Live listings" value={items.length} />
-        <Stat label="Hidden" value={managed.length - items.length} />
-        <Stat label="New registrations" value={inboxCount} />
-        <Stat label="Users" value={userCount} />
-      </dl>
-      <div className="mt-4 grid gap-3 md:grid-cols-2">
-        {areas.map((area) => (
-          <section key={area.id} className="rounded-2xl border border-border bg-card p-4">
-            <h2 className="font-semibold text-navy">{area.title}</h2>
-            <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-              {listingKinds
-                .filter((kind) => managed.some((item) => item.kind === kind && item.area === area.id))
-                .map((kind) => (
-                  <li key={kind}>
-                    {kindLabels[kind]}: {items.filter((item) => item.kind === kind).length} live
-                  </li>
-                ))}
-            </ul>
-          </section>
+    <AdminShell title="Waiting for you">
+      <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+        {jobs.map((job) => (
+          <li key={job.label}>
+            <AppLink href={job.href} className="flex min-h-14 items-center justify-between gap-4 px-4 py-3 hover:bg-accent/50">
+              <span className={job.count > 0 ? "font-semibold text-navy" : "text-muted-foreground"}>{job.label}</span>
+              <span className={job.count > 0 ? "font-display text-xl font-bold text-primary" : "text-muted-foreground"}>{job.count}</span>
+            </AppLink>
+          </li>
         ))}
-      </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <OverviewLinks />
-      </div>
+      </ul>
     </AdminShell>
-  );
-}
-
-function OverviewLinks() {
-  const { admin } = useAdminSession();
-  if (!admin) return null;
-  return (
-    <>
-      {canAccessAdminPath(admin.role, "/admin/catalog") ? (
-        <AppLink href="/admin/catalog" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
-          Manage catalog
-        </AppLink>
-      ) : null}
-      {canAccessAdminPath(admin.role, "/admin/question-bank") ? (
-        <AppLink href="/admin/question-bank" className="rounded-full border border-border px-4 py-2 text-sm font-semibold">
-          Question bank
-        </AppLink>
-      ) : null}
-      {canAccessAdminPath(admin.role, "/admin/catalog/new") ? (
-        <AppLink href="/admin/catalog/new" className="rounded-full border border-border px-4 py-2 text-sm font-semibold">
-          Add listing
-        </AppLink>
-      ) : null}
-      {canAccessAdminPath(admin.role, "/admin/inbox") ? (
-        <AppLink href="/admin/inbox" className="rounded-full border border-border px-4 py-2 text-sm font-semibold">
-          Open registrations
-        </AppLink>
-      ) : null}
-    </>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className="mt-1 font-display text-2xl font-bold text-navy">{value}</dd>
-    </div>
   );
 }

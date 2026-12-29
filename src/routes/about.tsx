@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { LiveContentPage } from "@/components/common/LiveContentPage";
+import { ContentPage } from "@/components/common/ContentPage";
+import { pageContent } from "@/lib/page-content";
+import { pageTitle } from "@/lib/site-config";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "About | IQmath Technologies" }] }),
+  head: () => ({ meta: [{ title: pageTitle("About") }] }),
   component: AboutPage,
 });
 
 function AboutPage() {
-  return <LiveContentPage id="about" />;
+  return <ContentPage page={pageContent.about} />;
 }

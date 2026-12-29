@@ -4,6 +4,7 @@ import { EmptyState } from "@/components/app/EmptyState";
 import { PublicProfile } from "@/components/student/PublicProfile";
 import { readStoredActivity } from "@/lib/activity";
 import { useCatalog } from "@/lib/catalog-context";
+import { demoLearners } from "@/lib/demo-learners";
 import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/u/$handle")({
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/u/$handle")({
 
 function PublicProfilePage() {
   const { handle } = Route.useParams();
-  const { ready, findPublicUser, user } = useSession();
+  const { ready, user } = useSession();
   const { features } = useCatalog();
   if (!ready) {
     return <p className="container-page py-16 text-sm text-muted-foreground">Loading profile…</p>;
@@ -25,7 +26,7 @@ function PublicProfilePage() {
       </div>
     );
   }
-  const profile = findPublicUser(handle);
+  const profile = user?.handle === handle ? user : demoLearners.findPublicUser(handle);
   if (!profile) {
     return (
       <div className="container-page py-16">

@@ -1,0 +1,53 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      tidb:
+        # The same kind of database as the live site.
+        image: pingcap/tidb:v8.5.1
+        ports: ["4000:4000"]
+    env:
+      TIDB_HOST: 127.0.0.1
+      TIDB_PORT: "4000"
+      TIDB_USER: root
+      TIDB_DATABASE: test
+      TIDB_ENABLE_SSL: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Wait for the database
+        run: timeout 60 bash -c 'until (echo > /dev/tcp/127.0.0.1/4000) 2>/dev/null; do sleep 1; done'
+      - run: npm run db:migrate
+      - run: npm run test:db

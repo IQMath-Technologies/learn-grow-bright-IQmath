@@ -1,4 +1,4 @@
-import { QB_SCHEMA_STATEMENTS } from "@/server/qb-schema-sql";
+import { QB_SCHEMA_STATEMENTS } from "./qb-schema-sql.ts";
 
 export const SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS admin_users (

@@ -1,65 +1,51 @@
 import { useRouterState } from "@tanstack/react-router";
-import { BookOpen, Compass, Home, Target, Trophy, UserRound } from "lucide-react";
+import { ClipboardList, Home, Megaphone, Trophy, UserRound } from "lucide-react";
 
 import { AppLink } from "@/components/common/AppLink";
-import { useCatalog } from "@/lib/catalog-context";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
-const items = [
+const visitor = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/explore", label: "Explore", icon: Compass },
-  { href: "/practice", label: "Practice", icon: Target },
-  { href: "/compete", label: "Compete", icon: Trophy },
-  { href: "/profile", label: "Profile", icon: UserRound },
+  { href: "/competitions", label: "Compete", icon: Trophy },
+  { href: "/host", label: "Host", icon: Megaphone },
+  { href: "/login", label: "Log in", icon: UserRound },
+];
+
+const member = [
+  { href: "/competitions", label: "Compete", icon: Trophy },
+  { href: "/dashboard", label: "My entries", icon: ClipboardList },
+  { href: "/organise", label: "Organise", icon: Megaphone },
+  { href: "/dashboard/profile", label: "Profile", icon: UserRound },
 ];
 
 export function MobileBottomNav() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const { features } = useCatalog();
   const { user } = useSession();
-  const inWorkspace = Boolean(user) && pathname.startsWith("/dashboard");
-  const baseItems = inWorkspace
-    ? [
-        { href: "/dashboard", label: "Dashboard", icon: Home },
-        { href: "/dashboard/catalog/learn/courses", label: "Courses", icon: BookOpen },
-        { href: "/dashboard/catalog/practice/skills", label: "Skills", icon: Target },
-        { href: "/dashboard/catalog/compete/competitions", label: "Compete", icon: Trophy },
-        { href: "/dashboard/profile", label: "Profile", icon: UserRound },
-      ]
-    : user
-      ? items.map((item) => (item.href === "/profile" ? { href: "/dashboard", label: "Dashboard", icon: UserRound } : item))
-      : items;
-  const visibleItems =
-    inWorkspace || features.explore
-      ? baseItems
-      : baseItems.map((item) =>
-          item.href === "/explore" ? { href: "/learn", label: "Learn", icon: BookOpen } : item,
-        );
+  const items = user ? member : visitor;
+  // The longest match wins, so Profile does not also light up My entries.
+  const active = items
+    .filter((item) => (item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`)))
+    .toSorted((left, right) => right.href.length - left.href.length)[0]?.href;
 
   return (
-    <nav
-      aria-label="Mobile primary"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
-    >
-      <ul className="grid grid-cols-5">
-        {visibleItems.map((item) => {
-          const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-          return (
-            <li key={item.href}>
-              <AppLink
-                href={item.href}
-                className={cn(
-                  "flex min-h-12 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-medium",
-                  active ? "text-primary" : "text-muted-foreground",
-                )}
-              >
-                <item.icon className="size-5" />
-                {item.label}
-              </AppLink>
-            </li>
-          );
-        })}
+    <nav aria-label="Mobile primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <ul className="grid grid-cols-4">
+        {items.map((item) => (
+          <li key={item.href}>
+            <AppLink
+              href={item.href}
+              aria-current={active === item.href ? "page" : undefined}
+              className={cn(
+                "flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-xs font-medium",
+                active === item.href ? "text-primary" : "text-muted-foreground",
+              )}
+            >
+              <item.icon className="size-5" />
+              {item.label}
+            </AppLink>
+          </li>
+        ))}
       </ul>
     </nav>
   );
