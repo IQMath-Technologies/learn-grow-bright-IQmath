@@ -1,159 +1,84 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { AppLink } from "@/components/common/AppLink";
+import { Moment } from "@/components/platform/Moment";
+import { StatusBadge } from "@/components/platform/Notice";
+import { AccountPage } from "@/components/platform/PageShell";
+import { OutcomeBadge, PhaseBadge } from "@/components/platform/status";
+import { VerifyEmailNotice } from "@/components/platform/VerifyEmail";
 import { Button } from "@/components/ui/button";
-import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { EmptyState } from "@/components/app/EmptyState";
-import { OpportunityCard } from "@/components/app/OpportunityCard";
-import { BadgeList } from "@/components/student/BadgeList";
-import { StreakCalendar } from "@/components/student/StreakCalendar";
-import { useActivity } from "@/lib/activity";
-import { useCatalog } from "@/lib/catalog-context";
-import { useSession } from "@/lib/session";
-import { studentBadges } from "@/lib/student-badges";
+import { loaded, requireAccount } from "@/lib/platform/guards";
+import { listMyEntriesFn } from "@/lib/platform/platform.functions";
+import type { EntrySummary } from "@/lib/platform/types";
+import { pageTitle } from "@/lib/site-config";
 
 export const Route = createFileRoute("/dashboard/")({
-  head: () => ({ meta: [{ title: "Overview | IQmath Technologies" }] }),
+  beforeLoad: requireAccount,
+  loader: async () => loaded(await listMyEntriesFn()),
+  head: () => ({ meta: [{ title: pageTitle("My entries") }] }),
   component: DashboardPage,
 });
 
 function DashboardPage() {
-  const { user } = useSession();
-  const { items } = useCatalog();
-  const { state, remaining } = useActivity();
-  const enrolled = items.filter((item) => state.enrolled.includes(item.id));
-  const registered = items.filter((item) => state.registrations.includes(item.id));
-  const saved = items.filter((item) => state.saved.includes(item.id));
-  const bookings = state.bookings.filter((booking) => booking.status === "confirmed");
-  const badges = studentBadges(state);
-
+  const entries = Route.useLoaderData();
   return (
-    <DashboardShell title="Overview">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-sm text-muted-foreground sm:text-base">
-            Welcome back{user ? `, ${user.name}` : ""}. Continue courses, challenges and practice from here.
+    <AccountPage
+      title="My entries"
+      actions={
+        <Button asChild variant="outline">
+          <AppLink href="/competitions">Find a competition</AppLink>
+        </Button>
+      }
+    >
+      <VerifyEmailNotice />
+      {entries.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-border bg-card px-5 py-12 text-center">
+          <h2 className="text-lg font-bold text-navy">You haven't entered anything yet</h2>
+          <p className="mx-auto mt-2 max-w-md text-muted-foreground">
+            Competitions you register for show up here with your team, deadlines and results.
           </p>
-          {user?.college ? <p className="mt-1 text-sm text-navy">{user.college}</p> : null}
-        </div>
-        {user?.handle ? (
-          <Button asChild className="rounded-full">
-            <AppLink href={`/u/${user.handle}`}>View public profile</AppLink>
+          <Button asChild className="mt-5">
+            <AppLink href="/competitions">See what's open</AppLink>
           </Button>
-        ) : null}
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <Stat label="Streak" value={`${state.streak} day${state.streak === 1 ? "" : "s"}`} />
-        <Stat label="Badges" value={String(badges.length)} />
-        <Stat label="Saved" value={String(saved.length)} />
-        <Stat label="Practice left" value={String(remaining("skillPracticePerDay"))} />
-      </div>
-      <ActivityStrip
-        title="Continue learning"
-        empty="Enroll from Courses. Your enrolled courses appear on the Courses page."
-        href="/dashboard/catalog/learn/courses"
-        items={enrolled}
-      />
-      <ActivityStrip
-        title="Registrations"
-        empty="Register from Workshops, Competitions, Hackathons or Campus Challenges. Your IDs stay on My Events."
-        href="/dashboard/registrations"
-        items={registered}
-      />
-      <section className="mt-5">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-navy">Bookings</h2>
-          <AppLink
-            href="/dashboard/catalog/learn/mentorships"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary"
-          >
-            Open Mentorship
-          </AppLink>
-        </div>
-        {bookings.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">Book a mentor or mock interview from those sections.</p>
-        ) : (
-          <ul className="mt-2 space-y-2 text-sm">
-            {bookings.map((booking) => (
-              <li key={booking.id}>
-                {booking.title} · {booking.slot}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-      <section className="mt-5">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-navy">Results</h2>
-          <AppLink href="/dashboard/catalog/practice/tests" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">
-            Open Mock Tests
-          </AppLink>
-        </div>
-        {state.results.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">Submit a mock test to see analysis on the Mock Tests page.</p>
-        ) : (
-          <ul className="mt-2 space-y-2 text-sm">
-            {state.results.slice(0, 4).map((result) => (
-              <li key={result.id}>
-                {result.title}: {result.score}/{result.total}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-      <h2 className="mt-5 text-lg font-bold text-navy">Badges</h2>
-      <div className="mt-2">
-        <BadgeList badges={badges} />
-      </div>
-      <h2 className="mt-5 text-lg font-bold text-navy">Streaks</h2>
-      <div className="mt-2 min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-3">
-        <StreakCalendar activeDays={state.activeDays} dayCounts={state.dayCounts} />
-      </div>
-    </DashboardShell>
-  );
-}
-
-function ActivityStrip({
-  title,
-  empty,
-  href,
-  items,
-}: {
-  title: string;
-  empty: string;
-  href: string;
-  items: { id: string }[];
-}) {
-  const { items: catalog } = useCatalog();
-  const cards = catalog.filter((item) => items.some((entry) => entry.id === item.id)).slice(0, 4);
-  return (
-    <section className="mt-5">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-navy">{title}</h2>
-        <AppLink href={href} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">
-          View section
-        </AppLink>
-      </div>
-      {cards.length === 0 ? (
-        <div className="mt-2">
-          <EmptyState title={`No ${title.toLowerCase()} yet`} note={empty} />
         </div>
       ) : (
-        <div className="mt-2 grid gap-3 sm:grid-cols-2">
-          {cards.map((item) => (
-            <OpportunityCard key={item.id} item={item} variant="compact" />
+        <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+          {entries.map((entry) => (
+            <li key={entry.id}>
+              <EntryRow entry={entry} />
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-    </section>
+    </AccountPage>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function EntryRow({ entry }: { entry: EntrySummary }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-3">
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 font-display text-2xl font-bold text-navy">{value}</p>
+    <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 hover:bg-accent/50 sm:p-5">
+      <div className="min-w-0">
+        <h2 className="font-bold text-navy">
+          <AppLink href={`/dashboard/entries/${entry.id}`} className="after:absolute after:inset-0">
+            {entry.competitionTitle}
+          </AppLink>
+        </h2>
+        {entry.teamName ? <p className="text-sm text-muted-foreground">Team {entry.teamName}</p> : null}
+        {entry.nextDeadline ? (
+          <p className="mt-1 text-sm">
+            <strong className="font-semibold">{entry.nextDeadline.label}</strong> <Moment at={entry.nextDeadline.at} />
+          </p>
+        ) : null}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {entry.latestResult ? <OutcomeBadge outcome={entry.latestResult.outcome} /> : null}
+        {entry.confirmed ? null : entry.phase === "closed" || entry.phase === "ended" ? (
+          <StatusBadge tone="bad">Not entered</StatusBadge>
+        ) : (
+          <StatusBadge tone="warn">Needs {entry.membersNeeded} more</StatusBadge>
+        )}
+        <PhaseBadge phase={entry.phase} />
+      </div>
     </div>
   );
 }

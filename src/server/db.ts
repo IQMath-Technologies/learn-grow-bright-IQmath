@@ -1,52 +1,78 @@
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 
-import { getDatabaseConfig } from "@/server/env";
-import { SCHEMA_STATEMENTS } from "@/server/schema-sql";
-import * as schema from "@/server/schema";
+import { getDatabaseConfig, type DatabaseConfig } from "@/server/env";
+import { runMigrations } from "@/server/migrations";
+import * as platformSchema from "@/server/platform-schema";
+import * as adminSchema from "@/server/schema";
+
+const schema = { ...adminSchema, ...platformSchema };
+
+export function createPool(config: DatabaseConfig) {
+  return mysql.createPool({
+    host: config.host,
+    port: config.port,
+    user: config.user,
+    password: config.password,
+    database: config.database,
+    waitForConnections: true,
+    connectionLimit: 8,
+    connectTimeout: 10_000,
+    // Without this, mysql2 writes Date values in the server's local time zone.
+    timezone: "Z",
+    ...(config.ssl ? { ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true } } : {}),
+  });
+}
+
+export function createDb(pool: mysql.Pool) {
+  return drizzle(pool, { schema, mode: "default" });
+}
+
+export type Database = ReturnType<typeof createDb>;
+export type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
+/** Either the database or an open transaction, for helpers that work in both. */
+export type Db = Database | Transaction;
+
+/**
+ * Opens a transaction that sees other people's committed changes as soon as it holds a lock.
+ * TiDB's default level keeps reading the state from the start of the transaction, so a check made
+ * after waiting for a lock (is the team full? is it still open?) would use old numbers.
+ */
+export function inTransaction<T>(db: Database, work: (tx: Transaction) => Promise<T>) {
+  return db.transaction(work, { isolationLevel: "read committed" });
+}
 
 let pool: mysql.Pool | null = null;
 let schemaReady: Promise<void> | null = null;
 
 function getPool() {
-  if (pool) return pool;
-  const config = getDatabaseConfig();
-  pool = config.ssl
-    ? mysql.createPool({
-        host: config.host,
-        port: config.port,
-        user: config.user,
-        password: config.password,
-        database: config.database,
-        waitForConnections: true,
-        connectionLimit: 8,
-        ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true },
-      })
-    : mysql.createPool({
-        host: config.host,
-        port: config.port,
-        user: config.user,
-        password: config.password,
-        database: config.database,
-        waitForConnections: true,
-        connectionLimit: 8,
-      });
+  pool ??= createPool(getDatabaseConfig());
   return pool;
 }
 
-async function ensureSchema() {
-  if (!schemaReady) {
-    schemaReady = (async () => {
-      const client = getPool();
-      for (const statement of SCHEMA_STATEMENTS) {
-        await client.query(statement);
-      }
-    })();
+async function migrate() {
+  try {
+    await runMigrations(getPool());
+  } catch (error) {
+    // Forget the failure so the next request tries again once the database is back.
+    schemaReady = null;
+    console.error("Database is not ready:", error);
+    throw error;
   }
-  await schemaReady;
+}
+
+/** The database without waiting for migrations. Only for wiring that must be synchronous. */
+export function getRawDb() {
+  return createDb(getPool());
 }
 
 export async function getDb() {
-  await ensureSchema();
-  return drizzle(getPool(), { schema, mode: "default" });
+  schemaReady ??= migrate();
+  await schemaReady;
+  return getRawDb();
+}
+
+export async function pingDb() {
+  await getDb();
+  await getPool().query("SELECT 1");
 }

@@ -150,18 +150,25 @@ export const listPublishedQbTestsFn = createServerFn({ method: "GET" }).handler(
   return listPublishedTests();
 });
 
+/** Whose attempt this is comes from the login, not from the id the page sends. */
+async function signedInCandidate() {
+  const { requireViewer } = await import("@/server/platform/viewer");
+  const viewer = await requireViewer();
+  return { id: viewer.id, name: viewer.name, email: viewer.email };
+}
+
 export const startQbAttemptFn = createServerFn({ method: "POST" })
   .validator(z.object({ testId: z.string().min(1), candidate: candidateSchema }))
   .handler(async ({ data }) => {
     const { startAttempt } = await import("@/server/qb-candidate");
-    return startAttempt(data.testId, data.candidate);
+    return startAttempt(data.testId, await signedInCandidate());
   });
 
 export const getQbAttemptPlayerFn = createServerFn({ method: "POST" })
   .validator(z.object({ attemptId: z.string().min(1), candidate: candidateSchema }))
   .handler(async ({ data }) => {
     const { getAttemptPlayer } = await import("@/server/qb-candidate");
-    return getAttemptPlayer(data.attemptId, data.candidate);
+    return getAttemptPlayer(data.attemptId, await signedInCandidate());
   });
 
 export const saveQbAttemptAnswerFn = createServerFn({ method: "POST" })
@@ -175,26 +182,26 @@ export const saveQbAttemptAnswerFn = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const { saveAttemptAnswer } = await import("@/server/qb-candidate");
-    return saveAttemptAnswer(data.attemptId, data.attemptQuestionId, data.selectedOptionId, data.candidate);
+    return saveAttemptAnswer(data.attemptId, data.attemptQuestionId, data.selectedOptionId, await signedInCandidate());
   });
 
 export const submitQbAttemptFn = createServerFn({ method: "POST" })
   .validator(z.object({ attemptId: z.string().min(1), candidate: candidateSchema }))
   .handler(async ({ data }) => {
     const { submitAttempt } = await import("@/server/qb-candidate");
-    return submitAttempt(data.attemptId, data.candidate);
+    return submitAttempt(data.attemptId, await signedInCandidate());
   });
 
 export const getQbAttemptResultFn = createServerFn({ method: "POST" })
   .validator(z.object({ attemptId: z.string().min(1), candidate: candidateSchema }))
   .handler(async ({ data }) => {
     const { getAttemptResult } = await import("@/server/qb-candidate");
-    return getAttemptResult(data.attemptId, data.candidate);
+    return getAttemptResult(data.attemptId, await signedInCandidate());
   });
 
 export const listOwnQbAttemptsFn = createServerFn({ method: "POST" })
   .validator(candidateSchema)
-  .handler(async ({ data }) => {
+  .handler(async () => {
     const { listOwnAttempts } = await import("@/server/qb-candidate");
-    return listOwnAttempts(data);
+    return listOwnAttempts(await signedInCandidate());
   });

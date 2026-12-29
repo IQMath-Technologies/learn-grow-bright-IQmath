@@ -79,7 +79,7 @@ async function clearSampleQuestionBank() {
   for (const module of demoModules) {
     if (module.description.trim()) continue;
     const questions = await db.select().from(qbQuestions).where(eq(qbQuestions.moduleId, module.id));
-    if (questions.every((question) => question.prompt === SAMPLE_DEMO_QUESTION)) {
+    if (questions.every((question) => question.text === SAMPLE_DEMO_QUESTION)) {
       await deleteModuleWithQuestions(module.id);
     }
   }

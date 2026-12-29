@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { getAdminSessionFn, loginAdminFn } from "@/lib/admin.functions";
 import { useAdminSession } from "@/lib/admin-session";
 import { usePushPath } from "@/lib/nav";
-import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/admin/login")({
   beforeLoad: async () => {
@@ -20,7 +19,6 @@ export const Route = createFileRoute("/admin/login")({
 
 function AdminLoginPage() {
   const { admin, refresh } = useAdminSession();
-  const { ready: sessionReady, findUserByEmail } = useSession();
   const pushPath = usePushPath();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -34,16 +32,12 @@ function AdminLoginPage() {
   return (
     <div className="container-page flex min-h-[70vh] items-center justify-center py-12">
       <form
+        method="post"
         className="w-full max-w-md rounded-3xl border border-border bg-card p-6 shadow-soft"
         onSubmit={(event) => {
           event.preventDefault();
           setPending(true);
           setError(null);
-          if (sessionReady && findUserByEmail(email)) {
-            setPending(false);
-            setError("Access Denied. Use the Learner Portal for student login.");
-            return;
-          }
           void loginAdminFn({ data: { email, password } }).then(async (result) => {
             setPending(false);
             if ("error" in result && result.error) {
@@ -52,12 +46,15 @@ function AdminLoginPage() {
             }
             await refresh();
             pushPath("/admin");
+          }).catch(() => {
+            setPending(false);
+            setError("Could not reach the server. Check your connection and try again.");
           });
         }}
       >
         <h1 className="font-display text-2xl font-bold text-navy">Admin login</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          This page is not linked from the public site. Use a staff account from the admin database.
+          For platform staff only.
         </p>
         <label className="mt-5 block text-sm">
           Email

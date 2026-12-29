@@ -3,13 +3,13 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { AdminShell } from "@/components/admin/AdminShell";
+import { demoLearners } from "@/lib/demo-learners";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { requireAdminRoute } from "@/lib/admin-guard";
 import { notifyUsers } from "@/lib/activity";
 import { useAdminSession } from "@/lib/admin-session";
-import { useSession } from "@/lib/session";
 import { useCatalog } from "@/lib/catalog-context";
 import { buildCatalogItem, managedCatalog, saveListing, uniqueSlug } from "@/lib/catalog-store";
 import { generatedCourseGuide } from "@/lib/course-guide";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/admin/create-course")({
 
 function CreateCoursePage() {
   const { admin } = useAdminSession();
-  const { listUsers } = useSession();
+  const { listUsers } = demoLearners;
   const { overrides, saveOverrides, contentOverrides, saveContent } = useCatalog();
   const pushPath = usePushPath();
   const [title, setTitle] = useState("");

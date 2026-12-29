@@ -6,9 +6,9 @@ import { getDb } from "@/server/db";
 import { qbAttemptQuestions, qbAttempts, qbSections, qbTests } from "@/server/schema";
 
 export async function listAdminAttempts(filters: {
-  sectionId?: string;
-  testId?: string;
-  query?: string;
+  sectionId?: string | undefined;
+  testId?: string | undefined;
+  query?: string | undefined;
 }): Promise<QbAttemptSummary[]> {
   const db = await getDb();
   const attempts = await db.select().from(qbAttempts).orderBy(desc(qbAttempts.startedAt));

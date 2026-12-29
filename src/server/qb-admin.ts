@@ -72,7 +72,7 @@ export async function listModules(): Promise<QbModuleRecord[]> {
   });
 }
 
-export async function saveModule(input: { id?: string; name: string; description: string }) {
+export async function saveModule(input: { id?: string | undefined; name: string; description: string }) {
   const actor = await requireBankAdmin();
   const db = await getDb();
   const name = requireText(input.name, "Module name");
@@ -164,7 +164,7 @@ export async function listModuleQuestions(moduleId: string, query: string): Prom
 }
 
 export async function saveQuestion(input: {
-  id?: string;
+  id?: string | undefined;
   moduleId: string;
   text: string;
   explanation: string;
@@ -323,7 +323,7 @@ export async function listSections(): Promise<QbSectionRecord[]> {
   }));
 }
 
-export async function saveSection(input: { id?: string; name: string; displayOrder: number }) {
+export async function saveSection(input: { id?: string | undefined; name: string; displayOrder: number }) {
   await requireBankAdmin();
   const db = await getDb();
   const name = requireText(input.name, "Section name");
@@ -402,7 +402,7 @@ export async function getTest(id: string) {
 }
 
 export async function saveTest(input: {
-  id?: string;
+  id?: string | undefined;
   sectionId: string;
   name: string;
   durationMinutes: number;
@@ -469,7 +469,7 @@ export async function saveTest(input: {
   return { id: testId };
 }
 
-export async function exportAdminResults(filters: { sectionId?: string; testId?: string; query?: string }) {
+export async function exportAdminResults(filters: { sectionId?: string | undefined; testId?: string | undefined; query?: string | undefined }) {
   await requireBankAdmin();
   const rows = await listAdminAttempts(filters);
   return {
@@ -478,7 +478,7 @@ export async function exportAdminResults(filters: { sectionId?: string; testId?:
   };
 }
 
-export async function getAdminResults(filters: { sectionId?: string; testId?: string; query?: string }) {
+export async function getAdminResults(filters: { sectionId?: string | undefined; testId?: string | undefined; query?: string | undefined }) {
   await requireBankAdmin();
   return listAdminAttempts(filters);
 }

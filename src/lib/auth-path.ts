@@ -30,15 +30,3 @@ export function parseAuthSearch(search: Record<string, unknown>) {
   const next = typeof search["next"] === "string" ? safeNextPath(search["next"]) : null;
   return next ? { next } : {};
 }
-
-export function destinationAfterAuth(
-  onboarded: boolean,
-  next: string | null,
-  role?: "student" | "mentor" | "organizer" | "admin",
-) {
-  if (role === "admin") return "/admin";
-  if (!onboarded) {
-    return next ? `/onboarding?next=${encodeURIComponent(next)}` : "/onboarding";
-  }
-  return next ?? "/dashboard";
-}

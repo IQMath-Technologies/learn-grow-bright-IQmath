@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { demoLearners } from "@/lib/demo-learners";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,7 +12,6 @@ import { requireAdminRoute } from "@/lib/admin-guard";
 import { useAdminSession } from "@/lib/admin-session";
 import { notifyUsers } from "@/lib/activity";
 import { readLms, writeLms, type ArenaProblem, type ArenaTest } from "@/lib/lms-store";
-import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/admin/code-arena")({
   beforeLoad: () => requireAdminRoute("/admin/code-arena"),
@@ -31,7 +31,7 @@ function emptyProblem(): ArenaProblem {
 
 function CodeArenaAdminPage() {
   const { admin } = useAdminSession();
-  const { listUsers } = useSession();
+  const { listUsers } = demoLearners;
   const [lms, setLms] = useState(readLms);
   const [title, setTitle] = useState("");
   const [passKey, setPassKey] = useState("");

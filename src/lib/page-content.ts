@@ -1,3 +1,5 @@
+import { siteConfig } from "@/lib/site-config";
+
 export interface ContentSection {
   heading: string;
   body: string;
@@ -11,21 +13,20 @@ export interface ContentPageData {
 
 export const pageContent = {
   about: {
-    title: "About IQmath Technologies",
-    intro:
-      "IQmath Technologies is a learning and competition platform for school students, college students and working learners.",
+    title: `About ${siteConfig.name}`,
+    intro: "A place where colleges, companies and communities run hackathons and competitions, and where people find and enter them.",
     sections: [
       {
-        heading: "What you can do here",
-        body: "Learn with courses and mentors, practise with drills, coding and mocks, compete in challenges, and use articles and resume templates.",
+        heading: "For participants",
+        body: "One account for every competition: register, build a team, submit your work and see your results.",
       },
       {
-        heading: "How access works",
-        body: "Guests can browse every listing. Sign in to enroll, register, attempt, book or save progress.",
+        heading: "For organisers",
+        body: "A public page, registrations, teams, submissions and results without building your own forms and spreadsheets.",
       },
       {
-        heading: "Who it is for",
-        body: "School learners building foundations, college students preparing for campus hiring, and professionals who want structured practice.",
+        heading: "How listings are checked",
+        body: "Our team checks each organisation and listing before it goes public. Organisers stay responsible for running their competition and for its prizes.",
       },
     ],
   },
@@ -57,31 +58,56 @@ export const pageContent = {
       },
     ],
   },
+  // Written from what the site does. A lawyer still has to review these two before launch.
   terms: {
     title: "Terms",
-    intro: "These demo terms explain how the current site works until approved legal copy is published.",
+    intro: `These terms cover using ${siteConfig.name} to enter or host competitions.`,
     sections: [
       {
-        heading: "Accounts",
-        body: "You are responsible for the email and password you use. Demo accounts are for trying the product.",
+        heading: "Your account",
+        body: `You must be ${siteConfig.minimumAge} or older. Give correct details, keep your password to yourself and use one account per person. We may block accounts that break these terms or a competition's rules.`,
       },
       {
-        heading: "Paid items",
-        body: "Paid buttons currently simulate checkout. Live billing starts only after payment keys and approved terms are in place.",
+        heading: "Entering a competition",
+        body: "Each competition is run by its organiser, whose rules apply as well as these terms. The organiser decides who goes through and who wins. Only submit work you have the right to submit.",
+      },
+      {
+        heading: "Hosting a competition",
+        body: "You must be allowed to act for your organisation. Keep the listing accurate, run the competition as described, give the prizes you promise and use participants' details only to run that competition. We may refuse or take down a listing and will tell you why.",
+      },
+      {
+        heading: "Money",
+        body: "Entering and hosting are free. We do not collect fees or pay out prizes.",
+      },
+      {
+        heading: "Your work",
+        body: "What you submit stays yours. You let us store it and show it to the organiser so the competition can run. Any other rights an organiser wants must be in the competition's rules.",
       },
     ],
   },
   privacy: {
     title: "Privacy",
-    intro: "This demo stores account and progress data in your browser.",
+    intro: `What ${siteConfig.name} stores about you, why, and what you can do about it.`,
     sections: [
       {
-        heading: "What is stored",
-        body: "Name, email, password hash, profile fields, enrollments, registrations, bookings, results and saved listings stay in local browser storage.",
+        heading: "What we store",
+        body: "Your name, email and a scrambled form of your password. Your profile: student or professional, college or employer, course, graduation year and date of birth. Your registrations, teams, submissions and results. Messages you send us. For security, the IP address and browser of each login.",
       },
       {
-        heading: "What is not sent",
-        body: "This demo does not send your account data to a live database. A published privacy policy will replace this page before launch.",
+        heading: "Why",
+        body: "To run your account and the competitions you enter, to check age and eligibility, to send emails about them and to stop misuse. We do not sell your details or use them for advertising.",
+      },
+      {
+        heading: "Who sees it",
+        body: "When you register, the organiser gets your name, email, college or employer, course and graduation year, and later your submissions. You agree to this each time. Organisers never get your date of birth. If you win, your team name, or your own name if there is none, appears on the competition's public page. Teammates see your name. The companies that host our website, database, files and email process data for us.",
+      },
+      {
+        heading: "Cookies",
+        body: "We use a cookie to keep you logged in. There are no advertising or tracking cookies.",
+      },
+      {
+        heading: "Your choices",
+        body: "You can see and correct your details on your profile page, and ask there for your account to be deleted. We then remove your login, profile and personal details. Results of competitions you took part in stay without your name. For anything else, write to us from the contact page.",
       },
     ],
   },

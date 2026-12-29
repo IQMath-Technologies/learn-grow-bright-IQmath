@@ -1,45 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
 
-import { Input } from "@/components/ui/input";
-import { useCatalog } from "@/lib/catalog-context";
+import { AppLink } from "@/components/common/AppLink";
+import { pageTitle, siteConfig } from "@/lib/site-config";
 
 export const Route = createFileRoute("/faqs")({
-  head: () => ({ meta: [{ title: "FAQs | IQmath Technologies" }] }),
+  head: () => ({ meta: [{ title: pageTitle("FAQs") }] }),
   component: FaqsPage,
 });
 
-function FaqsPage() {
-  const { content } = useCatalog();
-  const [query, setQuery] = useState("");
-  const faqs = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return content.faqs;
-    return content.faqs.filter((faq) => `${faq.q} ${faq.a}`.toLowerCase().includes(q));
-  }, [content.faqs, query]);
+const faqs = [
+  ["Does it cost anything?", "No. Entering and hosting are both free."],
+  ["Who can enter?", `Anyone aged ${siteConfig.minimumAge} or older who meets the competition's own rules. Those rules are on its page.`],
+  ["How do I join a friend's team?", "Ask the team leader for the invitation link and open it. Don't register separately, because one person can only be in one entry per competition."],
+  ["Can I change my team after registering?", "Yes, until registration closes. After that teams are locked, and only the organiser can take someone out."],
+  ["I didn't get the confirmation email.", "Check your spam folder first. Then log in and use “Send the link again” on your dashboard."],
+  ["Can I change what I submitted?", "Yes, as often as you like until the round closes. Only the last version counts."],
+  ["What does the organiser see about me?", "Your name, email, college or employer, course and graduation year. You agree to this each time you register. They never see your date of birth."],
+  ["How long does a listing review take?", "It depends on how quickly we can confirm your organisation. A website and a college or company email address help. You get an email when it is decided."],
+  ["Who gives out the prizes?", "The organiser. We don't collect or pay out money. If a prize does not arrive, ask the organiser first, then tell us."],
+];
 
+function FaqsPage() {
   return (
     <div className="container-page max-w-3xl py-8 lg:py-12">
-      <h1 className="font-display text-3xl font-bold text-navy">FAQs</h1>
-      <Input
-        className="mt-4"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search FAQs"
-        aria-label="Search FAQs"
-      />
-      <dl className="mt-6 space-y-4">
-        {faqs.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No FAQs match that search.</p>
-        ) : (
-          faqs.map((faq) => (
-            <div key={faq.q} className="rounded-2xl border border-border bg-card p-4">
-              <dt className="font-medium text-navy">{faq.q}</dt>
-              <dd className="mt-1 text-sm text-muted-foreground">{faq.a}</dd>
-            </div>
-          ))
-        )}
+      <h1 className="text-3xl font-bold text-navy">Frequently asked questions</h1>
+      <dl className="mt-6 divide-y divide-border">
+        {faqs.map(([question, answer]) => (
+          <div key={question} className="py-5">
+            <dt className="font-bold text-navy">{question}</dt>
+            <dd className="mt-1 text-muted-foreground">{answer}</dd>
+          </div>
+        ))}
       </dl>
+      <p className="mt-4">
+        Still stuck?{" "}
+        <AppLink href="/contact" className="text-primary underline">
+          Write to us
+        </AppLink>
+        .
+      </p>
     </div>
   );
 }

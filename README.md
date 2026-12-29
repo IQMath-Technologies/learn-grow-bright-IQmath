@@ -1,34 +1,38 @@
 # IQmath Technologies
 
-IQmath is a learning platform for school students, college students, and working professionals. Learners can study courses, practise skills, join competitions, and use career resources in one place.
+IQmath hosts hackathons and competitions. Organisations create them, people register alone or in teams, submit work round by round and see their results. Platform staff review every listing before it goes public.
 
-The app runs on Render, stores admin and question-bank data in TiDB, sits behind Cloudflare, and sends transactional email through Brevo.
+The app runs on Render, stores its data in TiDB, keeps files in S3-compatible storage such as Cloudflare R2, and sends email through Brevo.
+
+Courses, practice and the other learning sections still run on sample data, so they are hidden. `showLearningSections` in `src/lib/site-config.ts` turns them back on. The name, logo and minimum age are set in the same file.
 
 ## Development
 
-You need Node.js and npm.
+You need Node.js 22.18 or newer. From the project folder:
 
 ```sh
-git clone https://github.com/JagathishwaranCP/learn-grow-bright-IQmath.git
-cd learn-grow-bright-IQmath
-npm i
-copy .env.example .env
-npm run db:local
-npm run db:migrate
-npm run dev
+npm install
+cp .env.example .env
 ```
 
-Keep `npm run db:local` running in a separate terminal until TiDB Cloud keys are in `.env`. The first Super Admin is created from `ADMIN_BOOTSTRAP_EMAIL` and `ADMIN_BOOTSTRAP_PASSWORD`.
+Set `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD` and `ADMIN_SESSION_SECRET` in `.env`. Then start a local database and the site together:
 
-The local app runs at [http://localhost:8080](http://localhost:8080). Admin login is at [http://localhost:8080/admin/login](http://localhost:8080/admin/login).
+```sh
+npm run local
+```
+
+The site is at [http://localhost:8080](http://localhost:8080) and the staff login at [http://localhost:8080/admin/login](http://localhost:8080/admin/login). Tables are created on the first visit. The local database is emptied when you stop it with Ctrl+C. Emails are not sent locally: their links appear in the terminal, and the messages are saved in `.local/outbox`.
 
 ## Scripts
 
-- `npm run dev` — start the local server
+- `npm run local` — start a local database and the site
+- `npm run dev` — start only the site, with the database set in `.env`
 - `npm run build` — production build for Render
 - `npm start` — start the production Node server
 - `npm run preview` — preview the production build
 - `npm run lint` — run Oxlint
-- `npm test` — run tests
+- `npm run typecheck` — check types
+- `npm test` — run unit tests
+- `npm run test:db` — run the platform tests against the database in the `TIDB_` settings; use one made for tests
 - `npm run db:local` — start a local MySQL fallback until TiDB keys are set
 - `npm run db:migrate` — apply the TiDB/MySQL schema

@@ -4,13 +4,13 @@ import { toast } from "sonner";
 
 import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { demoLearners } from "@/lib/demo-learners";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { requireAdminRoute } from "@/lib/admin-guard";
 import { enrollUserInCourses } from "@/lib/activity";
 import { useCatalog } from "@/lib/catalog-context";
 import { managedCatalog } from "@/lib/catalog-store";
-import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/admin/add-admits")({
   beforeLoad: () => requireAdminRoute("/admin/add-admits"),
@@ -37,7 +37,7 @@ function parseCsv(text: string) {
 
 function AddAdmitsPage() {
   const { overrides } = useCatalog();
-  const { listUsers, findUserByEmail, adminCreateUser } = useSession();
+  const { listUsers, findUserByEmail, adminCreateUser } = demoLearners;
   const courses = managedCatalog(overrides).filter((item) => item.kind === "course");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 import { AdminShell } from "@/components/admin/AdminShell";
+import { demoLearners } from "@/lib/demo-learners";
 import { AppLink } from "@/components/common/AppLink";
 import { Button } from "@/components/ui/button";
 import { requireAdminRoute } from "@/lib/admin-guard";
@@ -10,7 +11,6 @@ import { courseHasEnrollments } from "@/lib/activity";
 import { useCatalog } from "@/lib/catalog-context";
 import { managedCatalog, removeListing } from "@/lib/catalog-store";
 import { courseMeta } from "@/lib/lms-store";
-import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/admin/courses")({
   beforeLoad: () => requireAdminRoute("/admin/courses"),
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/admin/courses")({
 function AdminCoursesPage() {
   const { admin } = useAdminSession();
   const { overrides, saveOverrides } = useCatalog();
-  const { listUsers } = useSession();
+  const { listUsers } = demoLearners;
   const courses = managedCatalog(overrides).filter((item) => {
     if (item.kind !== "course") return false;
     const meta = courseMeta(item.id);
