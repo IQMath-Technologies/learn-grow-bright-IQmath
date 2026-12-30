@@ -15,6 +15,7 @@ import { useLocation } from "@tanstack/react-router";
 
 import { AppProviders } from "../components/app/AppProviders";
 import { MobileBottomNav } from "../components/layout/MobileBottomNav";
+import { SiteFrame } from "../components/layout/SideMenu";
 import { SiteHeader } from "../components/layout/SiteHeader";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { RecommendPopup } from "../components/student/RecommendPopup";
@@ -148,6 +149,8 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const signInPages = new Set(["/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/onboarding"]);
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation({ select: (location) => location.pathname });
@@ -160,6 +163,8 @@ function RootComponent() {
     /^\/practice\/bank\/attempt\/[^/]+$/.test(pathname) ||
     /^\/dashboard\/catalog\/practice\/bank\/attempt\/[^/]+$/.test(pathname);
   const focusedRoute = playerRoute || assessmentRoute;
+  const bare = adminRoute || focusedRoute;
+  const sideMenu = !bare && !signInPages.has(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -173,23 +178,27 @@ function RootComponent() {
             Skip to content
           </a>
           <div className="flex min-h-dvh flex-col">
-            {adminRoute || assessmentRoute ? null : <SiteHeader />}
-            <AnimatePresence initial={false}>
-              <motion.main
-                id="main"
-                key={pathname}
-                className={`flex-1 ${adminRoute || focusedRoute ? "" : "pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0"}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.12, ease: "easeOut" }}
-              >
-                {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-                <Outlet />
-              </motion.main>
-            </AnimatePresence>
-            {adminRoute || focusedRoute ? null : <SiteFooter />}
-            {adminRoute || focusedRoute ? null : <MobileBottomNav />}
-            {adminRoute || focusedRoute || !siteConfig.showLearningSections ? null : <RecommendPopup />}
+            <SiteFrame
+              sideMenu={sideMenu}
+              header={adminRoute || assessmentRoute ? null : <SiteHeader sideMenu={sideMenu} />}
+              footer={bare ? null : <SiteFooter />}
+            >
+              <AnimatePresence initial={false}>
+                <motion.main
+                  id="main"
+                  key={pathname}
+                  className={`min-w-0 flex-1 ${bare ? "" : "pb-6 lg:pb-10"}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.12, ease: "easeOut" }}
+                >
+                  {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+                  <Outlet />
+                </motion.main>
+              </AnimatePresence>
+            </SiteFrame>
+            {bare ? null : <MobileBottomNav />}
+            {!bare && siteConfig.showLearningSections && siteConfig.showRecommendations ? <RecommendPopup /> : null}
             <Toaster />
           </div>
         </MotionConfig>

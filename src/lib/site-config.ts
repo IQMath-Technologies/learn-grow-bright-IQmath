@@ -1,20 +1,38 @@
+interface SiteConfig {
+  name: string;
+  legalName: string;
+  tagline: string;
+  logo: { src: string; width: number; height: number };
+  showLearningSections: boolean;
+  sampleLabel: string;
+  showRecommendations: boolean;
+  minimumAge: number;
+}
+
 /**
  * The one place for the platform's name, logo and launch scope. Colours and fonts are tokens in
  * `src/styles.css`; the public web address is the `APP_URL` setting.
  */
-export const siteConfig = {
+export const siteConfig: SiteConfig = {
   name: "IQmath",
   legalName: "IQmath Technologies",
-  tagline: "Host and join hackathons and competitions",
+  tagline: "Learn, practice and compete in one place",
   logo: { src: "/iqmath-logo.png", width: 1266, height: 458 },
   /**
    * Courses, practice, mentorship, resources, plans and public profiles still run on sample data
    * stored in the browser. While this is false their pages redirect and nothing links to them.
    */
-  showLearningSections: false,
+  showLearningSections: true,
+  /**
+   * Shown beside every section that still runs on sample data, for example "Coming soon".
+   * Leave it empty to show no label.
+   */
+  sampleLabel: "Coming soon",
+  /** The "Recommended for you" popup. Off while the courses it suggests are sample data. */
+  showRecommendations: false,
   /** Youngest age allowed to enter a competition. Under 18 needs parental consent in India. */
   minimumAge: 18,
-} as const;
+};
 
 export function pageTitle(title: string) {
   return `${title} | ${siteConfig.legalName}`;
