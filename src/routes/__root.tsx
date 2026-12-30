@@ -198,9 +198,7 @@ function RootComponent() {
               </AnimatePresence>
             </SiteFrame>
             {bare ? null : <MobileBottomNav />}
-            {bare || !siteConfig.showLearningSections ? null : (
-              <RecommendPopup />
-            )}
+            {!bare && siteConfig.showLearningSections && siteConfig.showRecommendations ? <RecommendPopup /> : null}
             <Toaster />
           </div>
         </MotionConfig>

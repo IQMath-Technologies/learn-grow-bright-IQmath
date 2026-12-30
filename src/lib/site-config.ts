@@ -5,6 +5,7 @@ interface SiteConfig {
   logo: { src: string; width: number; height: number };
   showLearningSections: boolean;
   sampleLabel: string;
+  showRecommendations: boolean;
   minimumAge: number;
 }
 
@@ -27,6 +28,8 @@ export const siteConfig: SiteConfig = {
    * Leave it empty to show no label.
    */
   sampleLabel: "Coming soon",
+  /** The "Recommended for you" popup. Off while the courses it suggests are sample data. */
+  showRecommendations: false,
   /** Youngest age allowed to enter a competition. Under 18 needs parental consent in India. */
   minimumAge: 18,
 };
