@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { CategoryTiles } from "@/components/home/CategoryTiles";
 import { AppLink } from "@/components/common/AppLink";
 import { Moment } from "@/components/platform/Moment";
 import { StatusBadge } from "@/components/platform/Notice";
@@ -10,30 +11,40 @@ import { Button } from "@/components/ui/button";
 import { loaded, requireAccount } from "@/lib/platform/guards";
 import { listMyEntriesFn } from "@/lib/platform/platform.functions";
 import type { EntrySummary } from "@/lib/platform/types";
+import { useSession } from "@/lib/session";
 import { pageTitle } from "@/lib/site-config";
 
 export const Route = createFileRoute("/dashboard/")({
   beforeLoad: requireAccount,
   loader: async () => loaded(await listMyEntriesFn()),
-  head: () => ({ meta: [{ title: pageTitle("My entries") }] }),
+  head: () => ({ meta: [{ title: pageTitle("Overview") }] }),
   component: DashboardPage,
 });
 
 function DashboardPage() {
   const entries = Route.useLoaderData();
+  const { user } = useSession();
+  const firstName = user?.name.trim().split(/\s+/)[0];
   return (
     <AccountPage
-      title="My entries"
-      actions={
-        <Button asChild variant="outline">
-          <AppLink href="/competitions">Find a competition</AppLink>
-        </Button>
+      title={firstName ? `Hello, ${firstName}` : "Overview"}
+      intro={
+        entries.length === 0
+          ? "Pick a place to start."
+          : `You are in ${entries.length} ${entries.length === 1 ? "competition" : "competitions"}.`
       }
     >
       <VerifyEmailNotice />
+      <CategoryTiles />
+      <div className="mt-9 mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-bold text-navy">My entries</h2>
+        <Button asChild variant="outline">
+          <AppLink href="/competitions">Find a competition</AppLink>
+        </Button>
+      </div>
       {entries.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card px-5 py-12 text-center">
-          <h2 className="text-lg font-bold text-navy">You haven't entered anything yet</h2>
+        <div className="rounded-2xl border border-dashed border-border bg-card px-5 py-10 text-center">
+          <h3 className="text-xl font-bold text-navy">You haven't entered anything yet</h3>
           <p className="mx-auto mt-2 max-w-md text-muted-foreground">
             Competitions you register for show up here with your team, deadlines and results.
           </p>
@@ -58,11 +69,11 @@ function EntryRow({ entry }: { entry: EntrySummary }) {
   return (
     <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 hover:bg-accent/50 sm:p-5">
       <div className="min-w-0">
-        <h2 className="font-bold text-navy">
+        <h3 className="text-lg font-bold text-navy">
           <AppLink href={`/dashboard/entries/${entry.id}`} className="after:absolute after:inset-0">
             {entry.competitionTitle}
           </AppLink>
-        </h2>
+        </h3>
         {entry.teamName ? <p className="text-sm text-muted-foreground">Team {entry.teamName}</p> : null}
         {entry.nextDeadline ? (
           <p className="mt-1 text-sm">

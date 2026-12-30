@@ -288,6 +288,20 @@
   }
 }
 
+/* One row of cards that scrolls sideways. `CardRow` adds the arrow buttons. */
+@utility scroll-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  & > * {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
 @utility chip-row {
   display: flex;
   gap: 0.5rem;

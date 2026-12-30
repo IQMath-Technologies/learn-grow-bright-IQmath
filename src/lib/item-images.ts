@@ -99,3 +99,33 @@ export function imageForHref(href: string) {
     .find((entry) => href === entry.prefix || href.startsWith(`${entry.prefix}/`));
   return match?.image ?? fallbackImage;
 }
+
+const sectionArt: Record<string, string> = {
+  "/learn": "courses",
+  "/learn/courses": "courses",
+  "/learn/live": "live",
+  "/learn/workshops": "workshops",
+  "/learn/mentorships": "mentorship",
+  "/practice": "skills",
+  "/practice/skills": "skills",
+  "/practice/coding": "coding",
+  "/practice/tests": "tests",
+  "/practice/hiring": "hiring",
+  "/practice/interviews": "interviews",
+  "/compete": "competitions",
+  "/compete/competitions": "competitions",
+  "/compete/hackathons": "hackathons",
+  "/compete/campus": "campus",
+  "/competitions": "competitions",
+  "/competitions?kind=hackathon": "hackathons",
+  "/host": "workshops",
+  "/resources": "articles",
+  "/resources/articles": "articles",
+  "/resources/resume": "resume",
+};
+
+/** The drawing beside a section's title. */
+export function artForHref(href: string) {
+  const name = sectionArt[href];
+  return name ? `/icons/${name}.png` : undefined;
+}

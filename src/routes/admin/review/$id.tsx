@@ -69,7 +69,7 @@ function ReviewListingPage() {
           </div>
         ) : null}
       </div>
-      <div className="mt-4 rounded-2xl border border-border bg-background">
+      <div className="mt-4 overflow-clip rounded-2xl border border-border bg-card">
         <CompetitionDetails competition={competition} action={null} />
       </div>
     </AdminShell>

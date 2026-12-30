@@ -12,7 +12,7 @@ function PreviewTab() {
   return (
     <>
       <p className="mb-3 text-sm text-muted-foreground">This is the page visitors see, with your last saved details.</p>
-      <div className="rounded-2xl border border-border bg-background">
+      <div className="overflow-clip rounded-2xl border border-border bg-card">
         <CompetitionDetails
           competition={competition}
           action={
