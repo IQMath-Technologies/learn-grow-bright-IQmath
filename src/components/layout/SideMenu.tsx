@@ -4,9 +4,10 @@ import { useState, type ReactNode } from "react";
 
 import { AppLink } from "@/components/common/AppLink";
 import { BrandLogo } from "@/components/common/BrandLogo";
+import { SampleLabel } from "@/components/common/SampleLabel";
 import { AccountLinks, MenuLinks } from "@/components/layout/MenuLinks";
 import { useSession } from "@/lib/session";
-import { siteConfig } from "@/lib/site-config";
+import { isSamplePath, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 /** A competition's own page needs the width, so the menu starts folded there. */
@@ -38,9 +39,24 @@ export function SiteFrame({
       <SideMenu />
       <div className="flex min-w-0 flex-1 flex-col bg-card lg:overflow-clip lg:rounded-2xl">
         {header}
+        <SampleNotice />
         {children}
         {footer}
       </div>
+    </div>
+  );
+}
+
+/** Says on the page itself, not only in the menu, that the page is not finished. */
+function SampleNotice() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  if (!siteConfig.sampleLabel || !isSamplePath(pathname)) return null;
+  return (
+    <div className="container-page py-3">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+        <SampleLabel />
+        We are still building this section. What you see here is sample content.
+      </p>
     </div>
   );
 }

@@ -81,6 +81,15 @@ function isUnder(pathname: string, base: string) {
   return pathname === base || pathname.startsWith(`${base}/`);
 }
 
+/** Pages from the list above that hold no sample data of their own. */
+const finishedPaths = ["/onboarding", "/refunds"];
+
+/** True for a page that still shows sample data, so the page can say so. */
+export function isSamplePath(pathname: string) {
+  const under = (base: string) => isUnder(pathname, base);
+  return learningPaths.some(under) && !finishedPaths.some(under);
+}
+
 /** Where to send a visitor who opens a page that is switched off, or null when the page is on. */
 export function redirectForHiddenPath(pathname: string) {
   // The sample competition pages are replaced by /competitions whatever the setting.

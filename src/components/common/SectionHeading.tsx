@@ -1,43 +1,14 @@
-import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
-interface SectionHeadingProps {
-  eyebrow: string;
-  title: string;
-  description?: string;
-  onNavy?: boolean;
-  className?: string;
-}
-
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  onNavy,
-  className,
-}: SectionHeadingProps) {
+/** A heading with the coloured bar on its left that opens every section of the site. */
+export function SectionHeading({ title, subtitle, action }: { title: ReactNode; subtitle?: string | undefined; action?: ReactNode }) {
   return (
-    <div className={cn("mx-auto max-w-2xl text-center", className)}>
-      <p
-        className={cn(
-          "text-sm font-semibold uppercase tracking-wider",
-          onNavy ? "text-brand-green" : "text-primary",
-        )}
-      >
-        {eyebrow}
-      </p>
-      <h2
-        className={cn(
-          "mt-3 text-3xl font-bold sm:text-4xl",
-          onNavy ? "text-navy-foreground" : "text-navy",
-        )}
-      >
-        {title}
-      </h2>
-      {description ? (
-        <p className={cn("mt-4 text-lg", onNavy ? "text-navy-muted" : "text-muted-foreground")}>
-          {description}
-        </p>
-      ) : null}
+    <div className="flex items-start justify-between gap-4">
+      <div className="min-w-0 border-l-4 border-primary pl-3">
+        <h2 className="flex flex-wrap items-center gap-2 text-xl leading-tight font-bold text-navy lg:text-2xl">{title}</h2>
+        {subtitle ? <p className="mt-1 text-sm text-muted-foreground lg:text-base">{subtitle}</p> : null}
+      </div>
+      {action}
     </div>
   );
 }
