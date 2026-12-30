@@ -36,3 +36,4 @@ The site is at [http://localhost:8080](http://localhost:8080) and the staff logi
 - `npm run test:db` — run the platform tests against the database in the `TIDB_` settings; use one made for tests
 - `npm run db:local` — start a local MySQL fallback until TiDB keys are set
 - `npm run db:migrate` — apply the TiDB/MySQL schema
+- Extra work goes into after-launch until 10 January.
