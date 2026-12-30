@@ -1,6 +1,9 @@
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
 
 // Starts the local database and then the site, in one terminal. Ctrl+C stops both.
+
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 const database = spawn(process.execPath, ["scripts/local-db.mjs"], { stdio: ["ignore", "pipe", "inherit"] });
 let site = null;

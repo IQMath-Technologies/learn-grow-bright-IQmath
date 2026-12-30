@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { getRequest } from "@tanstack/react-start/server";
@@ -16,8 +16,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+let envFileLoaded = false;
+
+function loadLocalEnvFile() {
+  if (envFileLoaded) return;
+  envFileLoaded = true;
+  if (typeof process === "undefined" || !process.versions?.node) return;
+  const envPath = resolve(process.cwd(), ".env");
+  if (!existsSync(envPath)) return;
+  process.loadEnvFile(envPath);
+}
+
 function processEnvValue(key: string) {
   if (typeof process === "undefined") return null;
+  loadLocalEnvFile();
   const value = process.env[key];
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
