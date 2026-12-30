@@ -1,9 +1,10 @@
 import { AppLink } from "@/components/common/AppLink";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { siteConfig } from "@/lib/site-config";
+import { publicMenu } from "@/lib/site-data";
 
 const links = [
-  { href: "/competitions", label: "Competitions" },
+  ...publicMenu.map(({ href, title }) => ({ href, label: title })),
   { href: "/host", label: "Host a competition" },
   { href: "/about", label: "About" },
   { href: "/faqs", label: "FAQs" },

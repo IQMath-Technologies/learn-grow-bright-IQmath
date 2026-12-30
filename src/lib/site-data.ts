@@ -1,11 +1,20 @@
 import {
   BookOpen,
+  BriefcaseBusiness,
+  ClipboardCheck,
   Code2,
+  CreditCard,
+  FileText,
   GraduationCap,
   LibraryBig,
+  Megaphone,
   Mic,
+  Newspaper,
+  Radio,
+  Rocket,
   Target,
   Trophy,
+  UserRound,
   Users,
   Wrench,
   type LucideIcon,
@@ -20,8 +29,10 @@ export const accessLabels: Record<Access, string> = {
   "coming-soon": "Coming soon",
 };
 
+export type AreaId = "learn" | "practice" | "compete" | "resources";
+
 export interface Area {
-  id: "learn" | "practice" | "compete" | "resources";
+  id: AreaId;
   number: string;
   title: string;
   tagline: string;
@@ -103,58 +114,86 @@ export const navMenus = areas.map((area) => ({
   items: area.items,
 }));
 
-export const workspaceNav = [
-  {
-    title: "Account Center",
-    items: [{ name: "Overview", href: "/dashboard", icon: "/icons/overview.png" }],
-  },
-  {
-    title: "Learning Hub",
-    items: [
-      { name: "Courses", href: "/dashboard/catalog/learn/courses", icon: "/icons/courses.png" },
-      { name: "Live Sessions", href: "/dashboard/catalog/learn/live", icon: "/icons/live.png" },
-      { name: "Workshops", href: "/dashboard/catalog/learn/workshops", icon: "/icons/workshops.png" },
-      { name: "Mentorship", href: "/dashboard/catalog/learn/mentorships", icon: "/icons/mentorship.png" },
-    ],
-  },
-  {
-    title: "Career Preparation",
-    items: [
-      { name: "Skill Assessments", href: "/dashboard/catalog/practice/skills", icon: "/icons/skills.png" },
-      { name: "Coding Lab", href: "/dashboard/catalog/practice/coding", icon: "/icons/coding.png" },
-      { name: "Mock Tests", href: "/dashboard/catalog/practice/tests", icon: "/icons/tests.png" },
-      { name: "Placement Prep", href: "/dashboard/catalog/practice/hiring", icon: "/icons/hiring.png" },
-      { name: "Mock Interviews", href: "/dashboard/catalog/practice/interviews", icon: "/icons/interviews.png" },
-    ],
-  },
-  {
-    title: "Competition Arena",
-    items: [
-      { name: "Competitions", href: "/dashboard/catalog/compete/competitions", icon: "/icons/competitions.png" },
-      { name: "Hackathons", href: "/dashboard/catalog/compete/hackathons", icon: "/icons/hackathons.png" },
-      { name: "Campus Challenges", href: "/dashboard/catalog/compete/campus", icon: "/icons/campus.png" },
-    ],
-  },
-  {
-    title: "Resource Center",
-    items: [
-      { name: "Insights & Articles", href: "/dashboard/catalog/resources/articles", icon: "/icons/articles.png" },
-      { name: "Resume Builder", href: "/dashboard/catalog/resources/resume", icon: "/icons/resume.png" },
-    ],
-  },
-] as const;
+export interface SiteMenuLink {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  /** True while the section still runs on sample data. */
+  sample?: boolean;
+}
 
-export const workspaceAccountLinks = [
-  { name: "My Events", href: "/dashboard/registrations", icon: "/icons/competitions.png" },
-  { name: "Plans & Billing", href: "/dashboard/billing", icon: "/icons/billing.png" },
-  { name: "My Profile", href: "/dashboard/profile", icon: "/icons/profile.png" },
-] as const;
+export interface SiteMenuGroup {
+  area: AreaId;
+  title: string;
+  href: string;
+  links: SiteMenuLink[];
+}
+
+/** The one menu of the site for people who are signed in: every section, under the four areas. */
+export const siteMenu: SiteMenuGroup[] = [
+  {
+    area: "learn",
+    title: "Learn",
+    href: "/dashboard/catalog/learn",
+    links: [
+      { name: "Courses", href: "/dashboard/catalog/learn/courses", icon: BookOpen, sample: true },
+      { name: "Live Sessions", href: "/dashboard/catalog/learn/live", icon: Radio, sample: true },
+      { name: "Workshops", href: "/dashboard/catalog/learn/workshops", icon: Wrench, sample: true },
+      { name: "Mentorship", href: "/dashboard/catalog/learn/mentorships", icon: Users, sample: true },
+    ],
+  },
+  {
+    area: "practice",
+    title: "Practice",
+    href: "/dashboard/catalog/practice",
+    links: [
+      { name: "Skill Assessments", href: "/dashboard/catalog/practice/skills", icon: Target, sample: true },
+      { name: "Coding Lab", href: "/dashboard/catalog/practice/coding", icon: Code2, sample: true },
+      { name: "Mock Tests", href: "/dashboard/catalog/practice/tests", icon: ClipboardCheck, sample: true },
+      { name: "Placement Prep", href: "/dashboard/catalog/practice/hiring", icon: BriefcaseBusiness, sample: true },
+      { name: "Mock Interviews", href: "/dashboard/catalog/practice/interviews", icon: Mic, sample: true },
+    ],
+  },
+  {
+    area: "compete",
+    title: "Compete",
+    href: "/competitions",
+    links: [
+      { name: "Competitions", href: "/competitions", icon: Trophy },
+      { name: "Hackathons", href: "/competitions?kind=hackathon", icon: Rocket },
+      { name: "Campus Challenges", href: "/dashboard/catalog/compete/campus", icon: GraduationCap, sample: true },
+      { name: "Host and organise", href: "/organise", icon: Megaphone },
+    ],
+  },
+  {
+    area: "resources",
+    title: "Resources",
+    href: "/dashboard/catalog/resources",
+    links: [
+      { name: "Insights & Articles", href: "/dashboard/catalog/resources/articles", icon: Newspaper, sample: true },
+      { name: "Resume Builder", href: "/dashboard/catalog/resources/resume", icon: FileText, sample: true },
+    ],
+  },
+];
+
+/** The same four areas for visitors, in the header and the phone bar. */
+export const publicMenu: { area: AreaId; title: string; href: string; icon: LucideIcon }[] = [
+  { area: "learn", title: "Learn", href: "/learn", icon: BookOpen },
+  { area: "practice", title: "Practice", href: "/practice", icon: Target },
+  { area: "compete", title: "Compete", href: "/competitions", icon: Trophy },
+  { area: "resources", title: "Resources", href: "/resources", icon: LibraryBig },
+];
+
+export const accountMenu: SiteMenuLink[] = [
+  { name: "Profile", href: "/dashboard/profile", icon: UserRound },
+  { name: "Plans & Billing", href: "/dashboard/billing", icon: CreditCard, sample: true },
+];
 
 const workspaceTitles: Record<string, string> = {
-  learn: "Learning Hub",
-  practice: "Career Preparation",
-  compete: "Competition Arena",
-  resources: "Resource Center",
+  learn: "Learn",
+  practice: "Practice",
+  compete: "Compete",
+  resources: "Resources",
   "learn/courses": "Courses",
   "learn/live": "Live Sessions",
   "learn/workshops": "Workshops",
@@ -452,3 +491,9 @@ export const homeFaqs = [
     a: "In this demo, account and progress stay in your browser. Keep me signed in stores the session on this device until you log out.",
   },
 ];
+
+/** Visitors read the public pages; people who are signed in stay beside their menu. */
+export function menuHref(href: string, signedIn: boolean) {
+  if (signedIn) return href;
+  return href === "/organise" ? "/host" : href.replace("/dashboard/catalog", "");
+}
