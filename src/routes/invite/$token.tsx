@@ -2,11 +2,13 @@ import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { AppLink } from "@/components/common/AppLink";
+import { FormGroup } from "@/components/common/FormGroup";
+import { FormPage } from "@/components/common/FormPage";
 import { AuthCard } from "@/components/app/AuthForm";
 import { Notice, Problem } from "@/components/platform/Notice";
 import { missingOccupation, ProfileFields, readProfileDraft, toProfileDraft } from "@/components/platform/ProfileFields";
 import { ShareConsent } from "@/components/platform/ShareConsent";
-import { useAction } from "@/components/platform/use-action";
+import { focusFirstProblem, useAction } from "@/components/platform/use-action";
 import { VerifyEmailNotice } from "@/components/platform/VerifyEmail";
 import { Button } from "@/components/ui/button";
 import { loginPath } from "@/lib/auth-path";
@@ -80,16 +82,12 @@ function InvitePage() {
   }
 
   return (
-    <div className="container-page max-w-3xl py-6 lg:py-10">
-      <h1 className="text-2xl font-bold text-navy sm:text-3xl">Join {team}</h1>
-      <p className="mt-1 mb-6 text-muted-foreground">
-        {intro} {invite.memberCount} of {invite.maxTeamSize} places taken.
-      </p>
+    <FormPage title={`Join ${team}`} intro={<p>{`${intro} ${invite.memberCount} of ${invite.maxTeamSize} places taken.`}</p>}>
       <VerifyEmailNotice next={`/invite/${token}`} />
       <JoinForm token={token} invite={invite} profile={profile} />
-      <div className="mt-3">{decline}</div>
+      <div className="mt-2 flex justify-center">{decline}</div>
       <Problem message={problem} className="mt-3" />
-    </div>
+    </FormPage>
   );
 }
 
@@ -97,6 +95,7 @@ function JoinForm({ token, invite, profile }: { token: string; invite: InviteVie
   const router = useRouter();
   const { run, pending, problem, fields } = useAction();
   const [draft, setDraft] = useState(() => toProfileDraft(profile));
+  const [leaving, setLeaving] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [blocked, setBlocked] = useState<Record<string, string>>({});
   const errors = { ...fields, ...blocked };
@@ -107,25 +106,34 @@ function JoinForm({ token, invite, profile }: { token: string; invite: InviteVie
       ...(input ? {} : missingOccupation),
       ...(agreed ? {} : { agreed: "Agree to share these details to continue." }),
     });
-    if (!input || !agreed) return;
+    if (!input || !agreed) {
+      focusFirstProblem();
+      return;
+    }
     const result = await run(acceptInviteFn({ data: { token, agreed, profile: input } }));
-    if (result.ok) await router.navigate({ to: "/dashboard/entries/$id", params: { id: result.data.entryId } });
+    if (!result.ok) return;
+    setLeaving(true);
+    await router.navigate({ to: "/dashboard/entries/$id", params: { id: result.data.entryId }, state: { justRegistered: true } });
   };
 
   return (
     <form
       noValidate
-      className="space-y-6 rounded-2xl border border-border bg-card p-4 sm:p-6"
+      className="space-y-8 rounded-2xl border border-border bg-card p-5 lg:p-6"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
       }}
     >
-      <ProfileFields draft={draft} errors={errors} onChange={setDraft} />
-      <ShareConsent organisation={invite.organisationName} agreed={agreed} error={errors["agreed"]} onChange={setAgreed} />
+      <FormGroup title="Your details">
+        <ProfileFields draft={draft} errors={errors} onChange={setDraft} />
+      </FormGroup>
+      <FormGroup title="What the organiser sees">
+        <ShareConsent organisation={invite.organisationName} agreed={agreed} error={errors["agreed"]} onChange={setAgreed} />
+      </FormGroup>
       <Problem message={problem} />
-      <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={pending}>
-        {pending ? "Joining…" : "Join the team"}
+      <Button type="submit" size="xl" className="w-full" pending={pending || leaving}>
+        Join the team
       </Button>
     </form>
   );

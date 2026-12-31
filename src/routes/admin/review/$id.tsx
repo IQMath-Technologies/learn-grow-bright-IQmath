@@ -29,7 +29,7 @@ function ReviewListingPage() {
 
   return (
     <AdminShell title={waiting ? "Review a listing" : "Listing"}>
-      <div className="rounded-2xl border border-border bg-card p-4">
+      <div className="rounded-2xl border border-border bg-card p-5 lg:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <ListingBadge status={competition.status} />
           <span className="text-sm">{organisation.name}</span>
@@ -53,6 +53,7 @@ function ReviewListingPage() {
               title="Publish this listing?"
               description="It becomes public right away and the organiser gets an email."
               confirmLabel="Publish"
+              doneText={`${competition.title} is live. The organiser gets an email.`}
               action={() => decideCompetitionFn({ data: { competitionId: competition.id, approved: true, reason: "" } })}
               onDone={backToQueue}
             />
@@ -61,6 +62,7 @@ function ReviewListingPage() {
               title="Send it back to the organiser?"
               description="It becomes a draft again and the organiser gets an email with your reason."
               confirmLabel="Send back"
+              doneText={`${competition.title} went back to the organiser.`}
               reasonLabel="What must change"
               destructive={false}
               action={(reason) => decideCompetitionFn({ data: { competitionId: competition.id, approved: false, reason } })}

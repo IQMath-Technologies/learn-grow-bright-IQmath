@@ -12,6 +12,7 @@ export function OrganisationDecision({ organisation, onDone }: { organisation: P
         title={`Verify ${organisation.name}?`}
         description="Do this only after checking that the organisation is real and that this person may act for it."
         confirmLabel="Verify"
+        doneText={`${organisation.name} is verified.`}
         action={() => decideOrganisationFn({ data: { organisationId: organisation.id, verified: true, reason: "" } })}
         onDone={onDone}
       />
@@ -20,6 +21,7 @@ export function OrganisationDecision({ organisation, onDone }: { organisation: P
         title={`Turn down ${organisation.name}?`}
         description="The owner gets an email with your reason and can fix the details and ask again."
         confirmLabel="Turn down"
+        doneText={`${organisation.name} was turned down. The owner gets an email.`}
         reasonLabel="Reason, shown to the owner"
         action={(reason) => decideOrganisationFn({ data: { organisationId: organisation.id, verified: false, reason } })}
         onDone={onDone}

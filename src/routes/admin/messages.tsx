@@ -30,7 +30,7 @@ function MessagesPage() {
   return (
     <AdminShell title="Messages">
       <form
-        className="space-y-3 rounded-2xl border border-border bg-card p-4"
+        className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           if (!message.trim()) {
@@ -53,7 +53,7 @@ function MessagesPage() {
       >
         <AdminField label="Send to">
           <select
-            className="h-11 w-full rounded-md border border-input px-2 text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={target}
             onChange={(event) => {
               const value = event.target.value;
@@ -68,7 +68,7 @@ function MessagesPage() {
         {target === "course" ? (
           <AdminField label="Course">
             <select
-              className="h-11 w-full rounded-md border border-input px-2 text-sm"
+              className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={targetId}
               onChange={(event) => setTargetId(event.target.value)}
             >
@@ -84,14 +84,14 @@ function MessagesPage() {
         {target === "student" ? (
           <AdminField label="Student">
             <select
-              className="h-11 w-full rounded-md border border-input px-2 text-sm"
+              className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={targetId}
               onChange={(event) => setTargetId(event.target.value)}
             >
               <option value="">Select a student</option>
               {students.map((student) => (
                 <option key={student.id} value={student.id}>
-                  {student.name} · {student.email}
+                  {student.name}, {student.email}
                 </option>
               ))}
             </select>

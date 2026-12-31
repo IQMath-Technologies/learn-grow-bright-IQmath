@@ -23,22 +23,22 @@ function ReviewPage() {
   const router = useRouter();
   return (
     <AdminShell title="Review">
-      <h2 className="text-lg font-bold text-navy">Listings</h2>
+      <h2 className="text-xl font-semibold text-navy">Listings</h2>
       {competitions.length === 0 ? (
         <p className="mt-2 text-muted-foreground">Nothing is waiting.</p>
       ) : (
         <ul className="mt-2 divide-y divide-border rounded-2xl border border-border bg-card">
           {competitions.map((row) => (
-            <li key={row.id} className="relative flex flex-wrap items-center justify-between gap-3 p-4 hover:bg-accent/50">
+            <li key={row.id} className="relative flex flex-wrap items-center justify-between gap-3 p-5 hover:bg-accent/50">
               <div className="min-w-0">
-                <AppLink href={`/admin/review/${row.id}`} className="font-bold text-navy after:absolute after:inset-0">
+                <AppLink href={`/admin/review/${row.id}`} className="font-semibold text-navy after:absolute after:inset-0">
                   {row.title}
                 </AppLink>
                 <p className="text-sm break-words text-muted-foreground">
-                  {row.organisationName} · {row.ownerName}, {row.ownerEmail}
+                  {row.organisationName}, {row.ownerName}, {row.ownerEmail}
                   {row.submittedAt ? (
                     <>
-                      {" · sent "}
+                      {", sent "}
                       <Moment at={row.submittedAt} />
                     </>
                   ) : null}
@@ -49,19 +49,19 @@ function ReviewPage() {
           ))}
         </ul>
       )}
-      <h2 className="mt-8 text-lg font-bold text-navy">Organisations</h2>
+      <h2 className="mt-8 text-xl font-semibold text-navy">Organisations</h2>
       {organisations.length === 0 ? (
         <p className="mt-2 text-muted-foreground">Nothing is waiting.</p>
       ) : (
         <ul className="mt-2 space-y-3">
           {organisations.map((row) => (
-            <li key={row.id} className="rounded-2xl border border-border bg-card p-4">
-              <h3 className="font-bold text-navy">{row.name}</h3>
+            <li key={row.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+              <h3 className="text-lg font-semibold text-navy">{row.name}</h3>
               <p className="text-sm break-words text-muted-foreground">
-                {organisationTypeLabels[row.type]} · {row.ownerName}, {row.ownerEmail}
+                {organisationTypeLabels[row.type]}, {row.ownerName}, {row.ownerEmail}
               </p>
               {row.website ? (
-                <a href={row.website} target="_blank" rel="noopener noreferrer nofollow" className="text-sm break-all text-primary underline">
+                <a href={row.website} target="_blank" rel="noopener noreferrer nofollow" className="text-sm break-all text-navy underline underline-offset-4">
                   {row.website}
                 </a>
               ) : null}

@@ -3,13 +3,16 @@ import { toast } from "sonner";
 
 import { EmptyState } from "@/components/app/EmptyState";
 import { AppLink } from "@/components/common/AppLink";
+import { EventArea, EventField } from "@/components/events/EventFields";
+import { FormPage } from "@/components/common/FormPage";
+import { ItemPlaceholder } from "@/components/common/Placeholders";
+import { Field, selectClass } from "@/components/platform/Field";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { useActivity } from "@/lib/activity";
 import type { Surface } from "@/lib/app-path";
 import { loginPath } from "@/lib/auth-path";
 import type { CatalogItem } from "@/lib/catalog";
+import { listingDate } from "@/lib/catalog-index";
 import { useCatalog } from "@/lib/catalog-context";
 import { eventGuideFor, type FieldRule } from "@/lib/event-guide";
 import { eventDetailHref, eventTeamHref, isEventKind } from "@/lib/event-kinds";
@@ -63,7 +66,7 @@ export function EventRegisterPage({
   }, [kind]);
 
   if (!ready) {
-    return <p className="container-page py-8 text-sm text-muted-foreground">Loading registration…</p>;
+    return <ItemPlaceholder />;
   }
 
   if (!item || !kind) {
@@ -78,18 +81,24 @@ export function EventRegisterPage({
   const rules = guide.fieldRules;
   const existing = user ? registrationFor(item.id, user.email) : null;
 
-  const setValue = (key: string, value: string) => setAnswers((current) => ({ ...current, [key]: value }));
+  const setValue = (key: string, value: string) =>
+    setAnswers((current) => ({ ...current, [key]: value }));
   const valueOf = (key: string, fallback = "") => answers[key] ?? fallback;
 
   if (!user) {
     return (
       <div className="container-page py-16">
-        <EmptyState title="Sign in to register" note="Registration is saved to your learner account." />
-        <div className="mt-4 text-center">
-          <Button asChild className="rounded-full">
-            <AppLink href={loginPath(eventDetailHref(item, "app") + "/register")}>Login</AppLink>
-          </Button>
-        </div>
+        <EmptyState
+          title="Log in to register"
+          note="Registration is saved to your learner account."
+          action={
+            <Button asChild size="xl">
+              <AppLink href={loginPath(eventDetailHref(item, "app") + "/register")}>
+                Log in
+              </AppLink>
+            </Button>
+          }
+        />
       </div>
     );
   }
@@ -97,12 +106,15 @@ export function EventRegisterPage({
   if (existing && !doneId) {
     return (
       <div className="container-page py-16">
-        <EmptyState title="Already registered" note={`Registration ID ${existing.id}. Status: ${existing.status}.`} />
-        <div className="mt-4 text-center">
-          <Button asChild className="rounded-full">
-            <AppLink href="/dashboard/registrations">Open my events</AppLink>
-          </Button>
-        </div>
+        <EmptyState
+          title="Already registered"
+          note={`Registration ID ${existing.id}. Status: ${existing.status}.`}
+          action={
+            <Button asChild size="xl">
+              <AppLink href="/dashboard/registrations">Open my events</AppLink>
+            </Button>
+          }
+        />
       </div>
     );
   }
@@ -110,7 +122,10 @@ export function EventRegisterPage({
   if (item.status === "ended" || (clockReady && deadlinePassed(guide.deadline, now))) {
     return (
       <div className="container-page py-16">
-        <EmptyState title="Registration closed" note="This event is no longer accepting registrations." />
+        <EmptyState
+          title="Registration closed"
+          note="This event is no longer accepting registrations."
+        />
       </div>
     );
   }
@@ -171,28 +186,32 @@ export function EventRegisterPage({
 
   if (doneId) {
     return (
-      <div className="container-page max-w-2xl py-8">
-        <h1 className="font-display text-2xl font-bold text-navy">Registration confirmed</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Your registration ID is {doneId}. A confirmation is saved in My Events. Email delivery starts when mail is
-          connected.
+      <div className="container-page py-8 lg:py-12">
+        <h1 className="text-3xl font-semibold text-balance text-navy lg:text-4xl">
+          Registration confirmed
+        </h1>
+        <p className="mt-3 max-w-[40rem] text-pretty text-muted-foreground">
+          Your registration ID is {doneId}. A confirmation is saved in My Events. Email delivery
+          starts when mail is connected.
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button asChild className="rounded-full">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild size="xl">
             <AppLink href="/dashboard/registrations">Open my events</AppLink>
           </Button>
           {kind === "hackathon" ? (
-            <Button asChild variant="outline" className="rounded-full">
+            <Button asChild variant="outline" size="xl">
               <AppLink href={eventTeamHref(item, "app")}>Set up team</AppLink>
             </Button>
           ) : null}
           <Button
             type="button"
             variant="outline"
-            className="rounded-full"
+            size="xl"
             onClick={() => {
               const blob = new Blob(
-                [`IQmath registration\nID: ${doneId}\nEvent: ${item.title}\nName: ${user.name}\nEmail: ${user.email}\n`],
+                [
+                  `IQmath registration\nID: ${doneId}\nEvent: ${item.title}\nName: ${user.name}\nEmail: ${user.email}\n`,
+                ],
                 { type: "text/plain" },
               );
               const url = URL.createObjectURL(blob);
@@ -213,106 +232,228 @@ export function EventRegisterPage({
   const last = step === steps.length;
 
   return (
-    <div className="container-page max-w-2xl py-6">
-      <p className="text-sm font-semibold text-primary">
-        Step {step} of {steps.length}
-      </p>
-      <h1 className="mt-1 font-display text-2xl font-bold text-navy">
-        Register for {item.title}
-      </h1>
-      <p className="mt-1 text-sm text-muted-foreground">{steps[step - 1]}</p>
+    <FormPage
+      title={`Register for ${item.title}`}
+      intro={<p>Registration closes on {listingDate(guide.deadline)}.</p>}
+      back={{ href: eventDetailHref(item, surface), label: item.title }}
+    >
       <form
-        className="mt-4 space-y-3 rounded-2xl border border-border bg-card p-4"
+        className="space-y-5"
         onSubmit={(event) => {
           event.preventDefault();
           if (last) submit();
           else setStep(step + 1);
         }}
       >
+        <div>
+          <p className="text-sm text-muted-foreground">
+            Step {step} of {steps.length}
+          </p>
+          <h2 className="mt-1 text-2xl font-semibold text-navy">{steps[step - 1]}</h2>
+        </div>
         {kind === "workshop" && step === 1 ? (
           <>
-            <Field label="Full name" required={fieldRequired(rules["fullName"])} value={valueOf("fullName", user.name)} onChange={(value) => setValue("fullName", value)} />
-            <Field label="Email" value={user.email} readOnly />
+            <EventField
+              label="Full name"
+              required={fieldRequired(rules["fullName"])}
+              value={valueOf("fullName", user.name)}
+              onChange={(value) => setValue("fullName", value)}
+            />
+            <EventField label="Email" value={user.email} readOnly />
             {fieldVisible(rules["mobile"]) ? (
-              <Field label="Mobile number" required={fieldRequired(rules["mobile"])} value={valueOf("mobile")} onChange={(value) => setValue("mobile", value)} />
+              <EventField
+                label="Mobile number"
+                required={fieldRequired(rules["mobile"])}
+                value={valueOf("mobile")}
+                onChange={(value) => setValue("mobile", value)}
+              />
             ) : null}
             {fieldVisible(rules["gender"]) ? (
-              <Field label="Gender" required={fieldRequired(rules["gender"])} value={valueOf("gender")} onChange={(value) => setValue("gender", value)} />
+              <EventField
+                label="Gender"
+                required={fieldRequired(rules["gender"])}
+                value={valueOf("gender")}
+                onChange={(value) => setValue("gender", value)}
+              />
             ) : null}
           </>
         ) : null}
         {kind === "workshop" && step === 2 ? (
           <>
-            <Field label="College or organisation" required value={valueOf("college", user.college)} onChange={(value) => setValue("college", value)} />
-            <Field label="Department" value={valueOf("department")} onChange={(value) => setValue("department", value)} />
-            <Field label="Year or role" required value={valueOf("yearOrRole")} onChange={(value) => setValue("yearOrRole", value)} />
-            <Field label="Location" value={valueOf("location")} onChange={(value) => setValue("location", value)} />
+            <EventField
+              label="College or organisation"
+              required
+              value={valueOf("college", user.college)}
+              onChange={(value) => setValue("college", value)}
+            />
+            <EventField
+              label="Department"
+              value={valueOf("department")}
+              onChange={(value) => setValue("department", value)}
+            />
+            <EventField
+              label="Year or role"
+              required
+              value={valueOf("yearOrRole")}
+              onChange={(value) => setValue("yearOrRole", value)}
+            />
+            <EventField
+              label="Location"
+              value={valueOf("location")}
+              onChange={(value) => setValue("location", value)}
+            />
           </>
         ) : null}
         {kind === "workshop" && step === 3 ? (
           <>
-            <Area label="Why do you want to attend?" required value={valueOf("whyAttend")} onChange={(value) => setValue("whyAttend", value)} />
-            <Field label="Current skill level" required value={valueOf("skillLevel")} onChange={(value) => setValue("skillLevel", value)} />
-            <Area label="Expectations" value={valueOf("expectations")} onChange={(value) => setValue("expectations", value)} />
+            <EventArea
+              label="Why do you want to attend?"
+              required
+              value={valueOf("whyAttend")}
+              onChange={(value) => setValue("whyAttend", value)}
+            />
+            <EventField
+              label="Current skill level"
+              required
+              value={valueOf("skillLevel")}
+              onChange={(value) => setValue("skillLevel", value)}
+            />
+            <EventArea
+              label="Expectations"
+              value={valueOf("expectations")}
+              onChange={(value) => setValue("expectations", value)}
+            />
           </>
         ) : null}
         {kind === "workshop" && step === 4 ? (
           <>
             {item.mode !== "online" ? (
-              <Field label="Dietary requirements" value={valueOf("diet")} onChange={(value) => setValue("diet", value)} />
+              <EventField
+                label="Dietary requirements"
+                value={valueOf("diet")}
+                onChange={(value) => setValue("diet", value)}
+              />
             ) : (
-              <p className="text-sm text-muted-foreground">On-site questions stay hidden for this online workshop.</p>
+              <p className="text-sm text-muted-foreground">
+                On-site questions stay hidden for this online workshop.
+              </p>
             )}
-            <Field label="How did you hear about this workshop?" value={valueOf("heardFrom")} onChange={(value) => setValue("heardFrom", value)} />
+            <EventField
+              label="How did you hear about this workshop?"
+              value={valueOf("heardFrom")}
+              onChange={(value) => setValue("heardFrom", value)}
+            />
           </>
         ) : null}
 
         {kind === "competition" && step === 1 ? (
           <>
-            <Field label="Full name" required value={valueOf("fullName", user.name)} onChange={(value) => setValue("fullName", value)} />
-            <Field label="Email" value={user.email} readOnly />
-            <Field label="Mobile number" required value={valueOf("mobile")} onChange={(value) => setValue("mobile", value)} />
+            <EventField
+              label="Full name"
+              required
+              value={valueOf("fullName", user.name)}
+              onChange={(value) => setValue("fullName", value)}
+            />
+            <EventField label="Email" value={user.email} readOnly />
+            <EventField
+              label="Mobile number"
+              required
+              value={valueOf("mobile")}
+              onChange={(value) => setValue("mobile", value)}
+            />
           </>
         ) : null}
         {kind === "competition" && step === 2 ? (
           <>
-            <Field label="College" required value={valueOf("college", user.college)} onChange={(value) => setValue("college", value)} />
-            <Field label="Year or role" required value={valueOf("yearOrRole")} onChange={(value) => setValue("yearOrRole", value)} />
-            <Field label="Location" value={valueOf("location")} onChange={(value) => setValue("location", value)} />
+            <EventField
+              label="College"
+              required
+              value={valueOf("college", user.college)}
+              onChange={(value) => setValue("college", value)}
+            />
+            <EventField
+              label="Year or role"
+              required
+              value={valueOf("yearOrRole")}
+              onChange={(value) => setValue("yearOrRole", value)}
+            />
+            <EventField
+              label="Location"
+              value={valueOf("location")}
+              onChange={(value) => setValue("location", value)}
+            />
           </>
         ) : null}
         {kind === "competition" && step === 3 ? (
-          <Area label="Confirm you can sit both timed rounds on a laptop or phone" required value={valueOf("whyAttend")} onChange={(value) => setValue("whyAttend", value)} />
+          <EventArea
+            label="Confirm you can sit both timed rounds on a laptop or phone"
+            required
+            value={valueOf("whyAttend")}
+            onChange={(value) => setValue("whyAttend", value)}
+          />
         ) : null}
 
         {kind === "hackathon" && step === 1 ? (
           <>
-            <Field label="Full name" required value={valueOf("fullName", user.name)} onChange={(value) => setValue("fullName", value)} />
-            <Field label="Email" value={user.email} readOnly />
-            <Field label="Mobile number" required value={valueOf("mobile")} onChange={(value) => setValue("mobile", value)} />
-            <Field label="College or organisation" required value={valueOf("college", user.college)} onChange={(value) => setValue("college", value)} />
-            <Field label="Year or role" required value={valueOf("yearOrRole")} onChange={(value) => setValue("yearOrRole", value)} />
+            <EventField
+              label="Full name"
+              required
+              value={valueOf("fullName", user.name)}
+              onChange={(value) => setValue("fullName", value)}
+            />
+            <EventField label="Email" value={user.email} readOnly />
+            <EventField
+              label="Mobile number"
+              required
+              value={valueOf("mobile")}
+              onChange={(value) => setValue("mobile", value)}
+            />
+            <EventField
+              label="College or organisation"
+              required
+              value={valueOf("college", user.college)}
+              onChange={(value) => setValue("college", value)}
+            />
+            <EventField
+              label="Year or role"
+              required
+              value={valueOf("yearOrRole")}
+              onChange={(value) => setValue("yearOrRole", value)}
+            />
           </>
         ) : null}
         {kind === "hackathon" && step === 2 ? (
-          <label className="block text-sm">
-            Participation type
-            <select
-              className="mt-1 h-11 w-full rounded-md border border-input px-2"
-              value={valueOf("participation", guide.participation === "individual" ? "individual" : "team")}
-              onChange={(event) => setValue("participation", event.target.value)}
-            >
-              {guide.participation !== "team" ? <option value="individual">Individual</option> : null}
-              {guide.participation !== "individual" ? <option value="team">Team</option> : null}
-            </select>
-          </label>
+          <Field label="Participation type">
+            {(control) => (
+              <select
+                {...control}
+                className={selectClass}
+                value={valueOf(
+                  "participation",
+                  guide.participation === "individual" ? "individual" : "team",
+                )}
+                onChange={(event) => setValue("participation", event.target.value)}
+              >
+                {guide.participation !== "team" ? (
+                  <option value="individual">Individual</option>
+                ) : null}
+                {guide.participation !== "individual" ? <option value="team">Team</option> : null}
+              </select>
+            )}
+          </Field>
         ) : null}
         {kind === "hackathon" && step === 3 ? (
           valueOf("participation", "team") === "team" ? (
             <>
-              <Field label="Team name" required value={valueOf("teamName")} onChange={(value) => setValue("teamName", value)} />
-              <p className="text-sm text-muted-foreground">
-                Team size must stay between {guide.minTeam} and {guide.maxTeam}. Invite members after registration.
+              <EventField
+                label="Team name"
+                required
+                value={valueOf("teamName")}
+                onChange={(value) => setValue("teamName", value)}
+              />
+              <p className="text-muted-foreground">
+                Team size must stay between {guide.minTeam} and {guide.maxTeam}. Invite members
+                after registration.
               </p>
             </>
           ) : (
@@ -321,97 +462,114 @@ export function EventRegisterPage({
         ) : null}
         {kind === "hackathon" && step === 4 ? (
           <>
-            <Field label="Technical skills" value={valueOf("skills")} onChange={(value) => setValue("skills", value)} />
-            <Field label="GitHub" value={valueOf("github")} onChange={(value) => setValue("github", value)} />
+            <EventField
+              label="Technical skills"
+              value={valueOf("skills")}
+              onChange={(value) => setValue("skills", value)}
+            />
+            <EventField
+              label="GitHub"
+              value={valueOf("github")}
+              onChange={(value) => setValue("github", value)}
+            />
           </>
         ) : null}
 
         {kind === "campus" && step === 1 ? (
           <>
-            <Field label="Full name" required value={valueOf("fullName", user.name)} onChange={(value) => setValue("fullName", value)} />
-            <Field label="Mobile number" required value={valueOf("mobile")} onChange={(value) => setValue("mobile", value)} />
+            <EventField
+              label="Full name"
+              required
+              value={valueOf("fullName", user.name)}
+              onChange={(value) => setValue("fullName", value)}
+            />
+            <EventField
+              label="Mobile number"
+              required
+              value={valueOf("mobile")}
+              onChange={(value) => setValue("mobile", value)}
+            />
           </>
         ) : null}
         {kind === "campus" && step === 2 ? (
           <>
-            <Field label="College" required value={valueOf("college", user.college)} onChange={(value) => setValue("college", value)} />
-            <Field label="College ID" required value={valueOf("collegeId")} onChange={(value) => setValue("collegeId", value)} />
-            <Field label="College email" required value={valueOf("collegeEmail", user.email)} onChange={(value) => setValue("collegeEmail", value)} />
+            <EventField
+              label="College"
+              required
+              value={valueOf("college", user.college)}
+              onChange={(value) => setValue("college", value)}
+            />
+            <EventField
+              label="College ID"
+              required
+              value={valueOf("collegeId")}
+              onChange={(value) => setValue("collegeId", value)}
+            />
+            <EventField
+              label="College email"
+              required
+              value={valueOf("collegeEmail", user.email)}
+              onChange={(value) => setValue("collegeEmail", value)}
+            />
           </>
         ) : null}
         {kind === "campus" && step === 3 ? (
-          <Area label="Confirm you are a currently enrolled college student" required value={valueOf("whyAttend")} onChange={(value) => setValue("whyAttend", value)} />
+          <EventArea
+            label="Confirm you are a currently enrolled college student"
+            required
+            value={valueOf("whyAttend")}
+            onChange={(value) => setValue("whyAttend", value)}
+          />
         ) : null}
 
         {last ? (
           <>
-            <div className="rounded-xl border border-border p-3 text-sm">
-              <p>Name: {valueOf("fullName", user.name)}</p>
-              <p>Email: {user.email}</p>
-              <p>College: {valueOf("college", user.college)}</p>
-              <p>Deadline: {guide.deadline}</p>
-            </div>
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={answers["terms"] === "yes"} onChange={(event) => setValue("terms", event.target.checked ? "yes" : "")} />
+            <dl className="space-y-2">
+              {[
+                ["Name", valueOf("fullName", user.name)],
+                ["Email", user.email],
+                ["College", valueOf("college", user.college)],
+                ["Deadline", listingDate(guide.deadline)],
+              ].map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd className="min-w-0 text-right font-medium wrap-anywhere text-navy">
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <label className="flex min-h-11 cursor-pointer items-center gap-3">
+              <input
+                type="checkbox"
+                className="size-5 shrink-0 accent-primary"
+                checked={answers["terms"] === "yes"}
+                onChange={(event) => setValue("terms", event.target.checked ? "yes" : "")}
+              />
               I accept the event terms, privacy note and participation rules.
             </label>
           </>
         ) : null}
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-3 pt-2">
           {step > 1 ? (
-            <Button type="button" variant="outline" className="rounded-full" onClick={() => setStep(step - 1)}>
+            <Button type="button" variant="outline" size="xl" onClick={() => setStep(step - 1)}>
               Back
             </Button>
           ) : null}
-          <Button type="submit" className="rounded-full">
+          <Button type="submit" size="xl">
             {last ? "Submit registration" : "Continue"}
           </Button>
-          <Button type="button" variant="ghost" className="rounded-full" onClick={() => pushPath(eventDetailHref(item, surface))}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="xl"
+            onClick={() => pushPath(eventDetailHref(item, surface))}
+          >
             Cancel
           </Button>
         </div>
       </form>
-    </div>
-  );
-}
-
-function Field({
-  label,
-  value,
-  onChange,
-  required,
-  readOnly,
-}: {
-  label: string;
-  value: string;
-  onChange?: (value: string) => void;
-  required?: boolean;
-  readOnly?: boolean;
-}) {
-  return (
-    <label className="block text-sm">
-      {label}
-      <Input className="mt-1" value={value} required={required} readOnly={readOnly} onChange={(event) => onChange?.(event.target.value)} />
-    </label>
-  );
-}
-
-function Area({
-  label,
-  value,
-  onChange,
-  required,
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  required?: boolean;
-}) {
-  return (
-    <label className="block text-sm">
-      {label}
-      <Textarea className="mt-1" value={value} required={required} onChange={(event) => onChange(event.target.value)} />
-    </label>
+    </FormPage>
   );
 }

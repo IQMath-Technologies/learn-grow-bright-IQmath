@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { EmptyState } from "@/components/app/EmptyState";
 import { AppLink } from "@/components/common/AppLink";
 import { Moment } from "@/components/platform/Moment";
-import { AccountPage, Panel } from "@/components/platform/PageShell";
+import { AccountPage } from "@/components/platform/PageShell";
 import { ListingBadge, OrganisationBadge, PhaseBadge } from "@/components/platform/status";
 import { VerifyEmailNotice } from "@/components/platform/VerifyEmail";
 import { Button } from "@/components/ui/button";
@@ -28,16 +29,15 @@ function OrganisePage() {
     return (
       <AccountPage title="Host a competition">
         <VerifyEmailNotice next="/organise" />
-        <Panel className="max-w-2xl">
-          <h2 className="text-lg font-bold text-navy">Start with your organisation</h2>
-          <p className="mt-2 text-muted-foreground">
-            Tell us which college, company or club is hosting. Our team checks it once, together with your first competition. You can prepare the
-            competition while you wait.
-          </p>
-          <Button asChild className="mt-5">
-            <AppLink href="/organise/organisations/new">Add your organisation</AppLink>
-          </Button>
-        </Panel>
+        <EmptyState
+          title="Start with your organisation"
+          note="Tell us which college, company or club is hosting. Our team checks it once, together with your first competition. You can prepare the competition while you wait."
+          action={
+            <Button asChild size="xl">
+              <AppLink href="/organise/organisations/new">Add your organisation</AppLink>
+            </Button>
+          }
+        />
       </AccountPage>
     );
   }
@@ -46,32 +46,30 @@ function OrganisePage() {
     <AccountPage
       title="Your competitions"
       actions={
-        <Button asChild>
+        <Button asChild size="xl">
           <AppLink href="/organise/competitions/new">New competition</AppLink>
         </Button>
       }
     >
       <VerifyEmailNotice next="/organise" />
       {competitions.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border bg-card px-5 py-12 text-center text-muted-foreground">
-          No competitions yet. Create one, save it as a draft and send it for review when it is ready.
-        </p>
+        <EmptyState title="No competitions yet" note="Create one, save it as a draft and send it for review when it is ready." />
       ) : (
         <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
           {competitions.map((competition) => (
-            <li key={competition.id} className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 hover:bg-accent/50 sm:p-5">
+            <li key={competition.id} className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-5 hover:bg-accent/50 lg:p-6">
               <div className="min-w-0">
-                <h2 className="font-bold text-navy">
+                <h2 className="text-lg font-semibold text-navy">
                   <AppLink href={`/organise/competitions/${competition.id}`} className="after:absolute after:inset-0">
                     {competition.title}
                   </AppLink>
                 </h2>
-                <p className="text-sm text-muted-foreground">
-                  {competition.organisationName}
+                <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted-foreground">
+                  <span>{competition.organisationName}</span>
                   {competition.registrationClosesAt ? (
-                    <>
-                      {" · "}Registration closes <Moment at={competition.registrationClosesAt} dayOnly />
-                    </>
+                    <span>
+                      Registration closes <Moment at={competition.registrationClosesAt} dayOnly />
+                    </span>
                   ) : null}
                 </p>
                 {competition.status === "draft" && competition.statusReason ? (
@@ -95,15 +93,15 @@ function OrganisePage() {
         </ul>
       )}
 
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-bold text-navy">Your organisations</h2>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 lg:mt-12">
+        <h2 className="text-2xl font-semibold text-navy">Your organisations</h2>
         <Button asChild variant="outline">
           <AppLink href="/organise/organisations/new">Add another</AppLink>
         </Button>
       </div>
-      <ul className="mt-3 divide-y divide-border rounded-2xl border border-border bg-card">
+      <ul className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
         {organisations.map((organisation) => (
-          <li key={organisation.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <li key={organisation.id} className="flex flex-wrap items-center justify-between gap-3 p-5 lg:px-6">
             <div className="min-w-0">
               <h3 className="font-semibold text-navy">{organisation.name}</h3>
               <p className="text-sm text-muted-foreground">{organisationTypeLabels[organisation.type]}</p>

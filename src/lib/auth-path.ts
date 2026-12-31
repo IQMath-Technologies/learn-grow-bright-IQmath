@@ -30,3 +30,22 @@ export function parseAuthSearch(search: Record<string, unknown>) {
   const next = typeof search["next"] === "string" ? safeNextPath(search["next"]) : null;
   return next ? { next } : {};
 }
+
+const reasons = [
+  { path: /^\/competitions\/[^/]+\/register/, purpose: "to register for the competition" },
+  { path: /^\/invite\//, purpose: "to join the team" },
+  { path: /^\/mentor\/apply/, purpose: "to send your application" },
+  { path: /\/resources\/resume/, purpose: "to save your resume" },
+  { path: /^\/organise/, purpose: "to host a competition" },
+  { path: /\/register(\?|$)/, purpose: "to register" },
+];
+
+/** Why this page is in the way, for someone who was on their way somewhere else. */
+export function authReason(next: string | null, signingUp: boolean) {
+  const purpose = reasons.find((reason) => next && reason.path.test(next))?.purpose;
+  if (signingUp) {
+    return purpose ? `You need a free account ${purpose}. We bring you straight back.` : "One account to enter competitions and to host your own.";
+  }
+  if (purpose) return `Log in ${purpose}. We bring you straight back.`;
+  return next ? "Log in to continue. We bring you straight back." : "Use the email and password you signed up with.";
+}

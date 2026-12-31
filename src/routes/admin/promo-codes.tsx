@@ -42,7 +42,7 @@ function PromoCodesPage() {
   return (
     <AdminShell title="Promo codes">
       <form
-        className="space-y-3 rounded-2xl border border-border bg-card p-4"
+        className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           const value = Number(discountValue);
@@ -82,7 +82,7 @@ function PromoCodesPage() {
         </AdminField>
         <AdminField label="Discount type">
           <select
-            className="h-11 w-full rounded-md border border-input px-2 text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={discountType}
             onChange={(event) => {
               if (event.target.value === "percent" || event.target.value === "fixed") setDiscountType(event.target.value);
@@ -97,7 +97,7 @@ function PromoCodesPage() {
         </AdminField>
         <AdminField label="Course">
           <select
-            className="h-11 w-full rounded-md border border-input px-2 text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={courseId}
             onChange={(event) => setCourseId(event.target.value)}
           >
@@ -122,9 +122,9 @@ function PromoCodesPage() {
       </form>
       <ul className="mt-4 space-y-2">
         {promos.map((promo) => (
-          <li key={promo.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-3">
+          <li key={promo.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-4">
             <p className="text-sm">
-              {promo.code} · {promo.discountType} {promo.discountValue} · {promo.isActive ? "Active" : "Off"} · used{" "}
+              {promo.code}, {promo.discountType} {promo.discountValue}, {promo.isActive ? "Active" : "Off"}, used{" "}
               {promo.uses}
             </p>
             <div className="flex gap-2">

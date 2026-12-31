@@ -120,11 +120,11 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
         <p className="text-sm text-muted-foreground">No event registrations yet.</p>
       ) : (
         groups.map((group) => (
-          <section key={group.key} className="rounded-2xl border border-border bg-card p-4">
+          <section key={group.key} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase text-primary">{group.kindLabel}</p>
-                <h2 className="font-display text-xl font-bold text-navy">{group.title}</h2>
+                <p className="text-sm font-medium text-muted-foreground">{group.kindLabel}</p>
+                <h2 className="text-xl font-semibold text-navy">{group.title}</h2>
                 <p className="text-sm text-muted-foreground">
                   {group.rows.length} registration{group.rows.length === 1 ? "" : "s"}
                 </p>
@@ -146,6 +146,7 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
                 Download Excel
               </Button>
             </div>
+            {group.rows.length > 0 ? (
             <div className="mt-4 max-w-full overflow-x-auto">
               <Table>
                 <TableHeader>
@@ -160,14 +161,7 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {group.rows.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={7} className="text-muted-foreground">
-                        No registrations for this event yet.
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    group.rows.map((row) => {
+                  {group.rows.map((row) => {
                       const eventRow = eventRowFor(row, eventRows);
                       return (
                       <TableRow key={row.id}>
@@ -178,7 +172,7 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
                         <TableCell>
                           {eventRow ? (
                             <select
-                              className="h-9 rounded-md border border-input px-2 text-sm"
+                              className="h-9 rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
                               value={eventRow.status}
                               aria-label={`Status for ${row.name}`}
                               onChange={(event) => {
@@ -217,25 +211,25 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
                         </TableCell>
                       </TableRow>
                       );
-                    })
-                  )}
+                    })}
                 </TableBody>
               </Table>
             </div>
+            ) : null}
           </section>
         ))
       )}
 
       {otherItems.length > 0 ? (
         <section>
-          <h2 className="font-display text-xl font-bold text-navy">Other submissions</h2>
+          <h2 className="text-xl font-semibold text-navy">Other submissions</h2>
           <ul className="mt-3 space-y-3">
             {otherItems.map((item) => (
-              <li key={item.id} className="rounded-2xl border border-border bg-card p-4">
-                <p className="text-xs font-semibold uppercase text-primary">{item.kind}</p>
+              <li key={item.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+                <p className="text-sm font-medium text-muted-foreground">{item.kind}</p>
                 <p className="mt-1 font-semibold text-navy">{item.title}</p>
                 <p className="text-sm text-muted-foreground">
-                  {item.name} · {item.email} · {item.status}
+                  {item.name}, {item.email}, {item.status}
                 </p>
                 <p className="mt-2 text-sm">{item.body}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -277,7 +271,7 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
       ) : null}
 
       <Dialog open={openRow !== null} onOpenChange={(open) => !open && setOpenRow(null)}>
-        <DialogContent className="max-h-[90dvh] w-[calc(100vw-1.5rem)] overflow-y-auto sm:w-full">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{openRow?.name ?? "Registration"}</DialogTitle>
             <DialogDescription>Full registration details for {openRow?.title ?? "this event"}.</DialogDescription>

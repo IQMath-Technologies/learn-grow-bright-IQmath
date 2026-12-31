@@ -3,12 +3,16 @@ import { toast } from "sonner";
 
 import { EmptyState } from "@/components/app/EmptyState";
 import { AppLink } from "@/components/common/AppLink";
+import { FactGrid } from "@/components/common/DetailParts";
+import { FormPage } from "@/components/common/FormPage";
+import { ItemPlaceholder } from "@/components/common/Placeholders";
+import { Field } from "@/components/platform/Field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { CatalogItem } from "@/lib/catalog";
 import { useCatalog } from "@/lib/catalog-context";
 import { eventGuideFor } from "@/lib/event-guide";
-import { eventSubmitHref } from "@/lib/event-kinds";
+import { eventDetailHref, eventSubmitHref } from "@/lib/event-kinds";
 import { registrationFor, saveRegistration, saveTeam, teamForUser } from "@/lib/event-registration";
 import { useSession } from "@/lib/session";
 import { useEventClient } from "@/lib/use-event-client";
@@ -23,7 +27,7 @@ export function EventTeamPage({ item }: { item: CatalogItem | undefined }) {
   const [revision, setRevision] = useState(0);
 
   if (!ready) {
-    return <p className="container-page py-8 text-sm text-muted-foreground">Loading team…</p>;
+    return <ItemPlaceholder />;
   }
   if (!item || item.kind !== "hackathon") {
     return (
@@ -35,7 +39,10 @@ export function EventTeamPage({ item }: { item: CatalogItem | undefined }) {
   if (!user) {
     return (
       <div className="container-page py-16">
-        <EmptyState title="Sign in to manage a team" note="Team setup is saved to your learner account." />
+        <EmptyState
+          title="Log in to manage a team"
+          note="Team setup is saved to your learner account."
+        />
       </div>
     );
   }
@@ -47,32 +54,53 @@ export function EventTeamPage({ item }: { item: CatalogItem | undefined }) {
   if (!registration) {
     return (
       <div className="container-page py-16">
-        <EmptyState title="Register first" note="Create a team after your hackathon registration is saved." />
+        <EmptyState
+          title="Register first"
+          note="Create a team after your hackathon registration is saved."
+        />
       </div>
     );
   }
 
   return (
-    <div className="container-page max-w-2xl py-6">
-      <h1 className="font-display text-2xl font-bold text-navy">Team for {item.title}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Team size must stay between {guide.minTeam} and {guide.maxTeam}. Registration ID {registration.id}.
-      </p>
+    <FormPage
+      title={team ? team.name : "Create your team"}
+      intro={
+        <p>
+          For {item.title}. A team has {guide.minTeam} to {guide.maxTeam} members.
+        </p>
+      }
+      back={{ href: eventDetailHref(item, "app"), label: item.title }}
+      aside={
+        <FactGrid
+          facts={[
+            ["Registration ID", registration.id],
+            ...(team ? [["Team ID", team.id] as const] : []),
+          ]}
+        />
+      }
+    >
       {team ? (
-        <div className="mt-4 space-y-3 rounded-2xl border border-border bg-card p-4">
-          <p className="font-semibold text-navy">
-            {team.name} · {team.id}
-          </p>
-          <ul className="space-y-2 text-sm">
-            {team.members.map((member) => (
-              <li key={member.email}>
-                {member.name} · {member.email} · {member.status}
-              </li>
-            ))}
-          </ul>
+        <div className="space-y-8">
+          <section>
+            <h2 className="text-2xl font-semibold text-navy">Members</h2>
+            <ul className="mt-3 divide-y divide-border border-y border-border">
+              {team.members.map((member) => (
+                <li key={member.email} className="flex items-center justify-between gap-4 py-3">
+                  <div className="min-w-0">
+                    <p className="font-medium text-navy">{member.name}</p>
+                    <p className="text-sm wrap-anywhere text-muted-foreground">{member.email}</p>
+                  </div>
+                  <p className="shrink-0 text-sm text-muted-foreground capitalize">
+                    {member.status}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
           {team.leaderEmail === user.email ? (
             <form
-              className="space-y-2"
+              className="space-y-5"
               onSubmit={(event) => {
                 event.preventDefault();
                 if (team.members.length >= guide.maxTeam) {
@@ -81,30 +109,61 @@ export function EventTeamPage({ item }: { item: CatalogItem | undefined }) {
                 }
                 saveTeam({
                   ...team,
-                  members: [...team.members, { email: inviteEmail.trim().toLowerCase(), name: inviteName.trim() || inviteEmail, status: "invited" }],
+                  members: [
+                    ...team.members,
+                    {
+                      email: inviteEmail.trim().toLowerCase(),
+                      name: inviteName.trim() || inviteEmail,
+                      status: "invited",
+                    },
+                  ],
                 });
                 setInviteEmail("");
                 setInviteName("");
                 setRevision((value) => value + 1);
-                toast.success("Invitation saved. The member can accept after signing in with that email.");
+                toast.success(
+                  "Invitation saved. The member can accept after logging in with that email.",
+                );
               }}
             >
-              <Input value={inviteName} onChange={(event) => setInviteName(event.target.value)} placeholder="Member name" />
-              <Input value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} placeholder="Member email" required />
-              <Button type="submit" className="rounded-full">
+              <h2 className="text-2xl font-semibold text-navy">Invite a member</h2>
+              <Field label="Name" optional>
+                {(control) => (
+                  <Input
+                    {...control}
+                    value={inviteName}
+                    onChange={(event) => setInviteName(event.target.value)}
+                  />
+                )}
+              </Field>
+              <Field label="Email">
+                {(control) => (
+                  <Input
+                    {...control}
+                    value={inviteEmail}
+                    onChange={(event) => setInviteEmail(event.target.value)}
+                    required
+                  />
+                )}
+              </Field>
+              <Button type="submit" size="xl" variant="outline">
                 Invite member
               </Button>
             </form>
           ) : null}
-          {team.members.some((member) => member.email === user.email && member.status === "invited") ? (
+          {team.members.some(
+            (member) => member.email === user.email && member.status === "invited",
+          ) ? (
             <Button
               type="button"
-              className="rounded-full"
+              size="xl"
               onClick={() => {
                 saveTeam({
                   ...team,
                   members: team.members.map((member) =>
-                    member.email === user.email ? { ...member, status: "accepted", name: user.name } : member,
+                    member.email === user.email
+                      ? { ...member, status: "accepted", name: user.name }
+                      : member,
                   ),
                 });
                 setRevision((value) => value + 1);
@@ -114,13 +173,13 @@ export function EventTeamPage({ item }: { item: CatalogItem | undefined }) {
               Accept invitation
             </Button>
           ) : null}
-          <Button asChild className="rounded-full">
+          <Button asChild size="xl">
             <AppLink href={eventSubmitHref(item, "app")}>Open submission portal</AppLink>
           </Button>
         </div>
       ) : (
         <form
-          className="mt-4 space-y-3 rounded-2xl border border-border bg-card p-4"
+          className="space-y-5"
           onSubmit={(event) => {
             event.preventDefault();
             const created = saveTeam({
@@ -135,15 +194,21 @@ export function EventTeamPage({ item }: { item: CatalogItem | undefined }) {
             toast.success(`Team ${created.id} created.`);
           }}
         >
-          <label className="block text-sm">
-            Team name
-            <Input className="mt-1" value={teamName} onChange={(event) => setTeamName(event.target.value)} required />
-          </label>
-          <Button type="submit" className="rounded-full">
+          <Field label="Team name">
+            {(control) => (
+              <Input
+                {...control}
+                value={teamName}
+                onChange={(event) => setTeamName(event.target.value)}
+                required
+              />
+            )}
+          </Field>
+          <Button type="submit" size="xl">
             Create team
           </Button>
         </form>
       )}
-    </div>
+    </FormPage>
   );
 }

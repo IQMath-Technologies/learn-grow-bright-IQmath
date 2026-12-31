@@ -38,16 +38,17 @@ function RoundDesk() {
   const setOutcome = async (outcome: Outcome) => {
     const result = await run(setOutcomesFn({ data: { competitionId, roundId, entryIds: ticked, outcome } }));
     if (!result.ok) return;
+    toast.success(`${ticked.length} ${ticked.length === 1 ? "entry" : "entries"} marked: ${outcomeLabels[outcome]}. Nobody sees it until you publish.`);
     setTicked([]);
     await router.invalidate();
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-navy">{desk.round.title}</h2>
-          <p className="text-sm text-muted-foreground">
+          <h2 className="text-2xl font-semibold text-navy">{desk.round.title}</h2>
+          <p className="mt-1 text-muted-foreground">
             {desk.round.endsAt ? (
               <>
                 Ends <Moment at={desk.round.endsAt} />
@@ -79,7 +80,7 @@ function RoundDesk() {
       {desk.publishProblem && (desk.publishedVersion === 0 || unpublished) ? <Notice>{desk.publishProblem}</Notice> : null}
 
       {desk.entries.length === 0 ? null : (
-        <div className="sticky top-16 z-10 rounded-2xl border border-border bg-card p-3 shadow-soft">
+        <div className="sticky top-16 z-10 rounded-2xl border border-border bg-card p-3 shadow-lift">
           <div className="flex flex-wrap items-center gap-2">
             <label className="mr-2 flex min-h-11 items-center gap-2 text-sm">
               <input
@@ -104,7 +105,7 @@ function RoundDesk() {
           <Problem message={problem} className="mt-2" />
         </div>
       )}
-      <ul className="space-y-3">
+      <ul className="space-y-4">
         {desk.entries.map((entry) => (
           <EntryCard
             key={entry.entryId}
@@ -117,7 +118,7 @@ function RoundDesk() {
       </ul>
       {history.length > 1 ? (
         <section>
-          <h3 className="font-bold text-navy">Earlier versions</h3>
+          <h3 className="text-lg font-semibold text-navy">Earlier versions</h3>
           <ul className="mt-2 space-y-1 text-sm">
             {history.map((version) => (
               <li key={version.version}>
@@ -144,12 +145,12 @@ function EntryCard({
   onTick: (on: boolean) => void;
 }) {
   return (
-    <li className="rounded-2xl border border-border bg-card p-4">
+    <li className="rounded-2xl border border-border bg-card p-5 lg:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="flex min-h-11 min-w-0 items-center gap-3">
           <input type="checkbox" className="size-5 shrink-0" checked={ticked} onChange={(event) => onTick(event.target.checked)} />
           <span className="min-w-0">
-            <span className="block font-bold text-navy">{entry.name}</span>
+            <span className="block font-semibold text-navy">{entry.name}</span>
             {entry.members.length > 1 ? <span className="block text-sm text-muted-foreground">{entry.members.join(", ")}</span> : null}
           </span>
         </label>
@@ -157,7 +158,7 @@ function EntryCard({
       </div>
       {entry.submission ? (
         <details className="mt-3 border-t border-border pt-3">
-          <summary className="min-h-8 cursor-pointer text-sm font-semibold text-primary">Submission</summary>
+          <summary className="min-h-11 cursor-pointer content-center text-sm font-medium text-navy">Submission</summary>
           <div className="mt-2">
             <SubmissionContent submission={entry.submission} />
           </div>

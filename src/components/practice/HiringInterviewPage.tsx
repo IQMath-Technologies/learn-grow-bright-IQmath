@@ -22,17 +22,14 @@ export function HiringInterviewPage({ slug, roundId }: { slug: string; roundId: 
     : "Clear the previous rounds before scheduling this mock interview.";
 
   return (
-    <div className="container-page py-6">
-      <div className="mb-4 flex items-center gap-2">
-        <AppLink
-          href={`/dashboard/catalog/practice/hiring/${slug}`}
-          className="rounded-full p-2 hover:bg-accent"
-          aria-label="Back to hiring track"
-        >
-          <ArrowLeft className="size-5" />
-        </AppLink>
-        <p className="text-sm text-muted-foreground">{track.title}</p>
-      </div>
+    <div className="container-page pt-2 pb-12 lg:pt-4">
+      <AppLink
+        href={`/dashboard/catalog/practice/hiring/${slug}`}
+        className="mb-2 -ml-1 inline-flex min-h-11 items-center gap-1.5 px-1 text-sm text-muted-foreground hover:text-navy"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        {track.title}
+      </AppLink>
       <InterviewDesk
         title={round.title}
         bookingId={interviewBookingId(slug, roundId)}

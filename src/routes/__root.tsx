@@ -4,21 +4,23 @@ import {
   Link,
   createRootRouteWithContext,
   redirect,
-  useRouter,
   HeadContent,
   Scripts,
-  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useLocation } from "@tanstack/react-router";
+import { useRouterState } from "@tanstack/react-router";
 
 import { AppProviders } from "../components/app/AppProviders";
+import { NavigationProgress } from "../components/common/NavigationProgress";
+import { PageChange } from "../components/common/PageChange";
+import { PageError } from "../components/common/PageError";
 import { MobileBottomNav } from "../components/layout/MobileBottomNav";
 import { SiteFrame } from "../components/layout/SideMenu";
 import { SiteHeader } from "../components/layout/SiteHeader";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { RecommendPopup } from "../components/student/RecommendPopup";
+import { Button } from "../components/ui/button";
 import { Toaster } from "../components/ui/sonner";
 
 import { redirectForHiddenPath, siteConfig } from "../lib/site-config";
@@ -27,55 +29,17 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
+    <div className="flex min-h-[70dvh] items-center justify-center px-5">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
-  const router = useRouter();
-
-  return (
-    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
+        <h1 className="text-3xl font-semibold text-balance text-navy lg:text-4xl">Page not found</h1>
+        <p className="mt-3 text-pretty text-muted-foreground">The page you're looking for doesn't exist or has been moved.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Button asChild size="xl">
+            <Link to="/">Go home</Link>
+          </Button>
+          <Button asChild size="xl" variant="outline">
+            <Link to="/competitions">See competitions</Link>
+          </Button>
         </div>
       </div>
     </div>
@@ -93,7 +57,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#1176BF" },
+      { name: "theme-color", content: "#FFFFFF" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "apple-mobile-web-app-title", content: siteConfig.name },
@@ -125,14 +89,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
       },
     ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
+  errorComponent: PageError,
 });
 
 function RootShell({ children }: { children: ReactNode }) {
@@ -151,9 +115,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 const signInPages = new Set(["/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/onboarding"]);
 
+/** The tabs of one hosted competition are one page, so changing tab moves only what is under the tabs. */
+const hostedListing = /^(\/organise\/competitions\/[^/]+)\/.*$/;
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const pathname = useLocation({ select: (location) => location.pathname });
+  // The page on screen, not the one being fetched, so the old page stays still until the new one is ready.
+  const pathname = useRouterState({
+    select: ({ matches, location }) => (matches.length > 1 && matches.at(-1)?.pathname.replace(/(.)\/$/, "$1")) || location.pathname,
+  });
   const adminRoute = pathname.startsWith("/admin");
   const playerRoute = pathname.startsWith("/learn/courses/") && pathname.endsWith("/learn");
   const assessmentRoute =
@@ -173,10 +143,12 @@ function RootComponent() {
         <MotionConfig reducedMotion="user">
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground"
           >
             Skip to content
           </a>
+          <NavigationProgress />
+          <PageChange page={pathname} />
           <div className="flex min-h-dvh flex-col">
             <SiteFrame
               sideMenu={sideMenu}
@@ -186,8 +158,9 @@ function RootComponent() {
               <AnimatePresence initial={false}>
                 <motion.main
                   id="main"
-                  key={pathname}
-                  className={`min-w-0 flex-1 ${bare ? "" : "pb-6 lg:pb-10"}`}
+                  tabIndex={-1}
+                  key={pathname.replace(hostedListing, "$1")}
+                  className={`min-w-0 flex-1 outline-none ${bare ? "" : "pb-6 lg:pb-10"}`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.12, ease: "easeOut" }}

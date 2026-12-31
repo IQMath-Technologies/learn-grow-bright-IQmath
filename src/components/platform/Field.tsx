@@ -50,4 +50,4 @@ export function Field({
 }
 
 export const selectClass =
-  "h-11 w-full rounded-md border border-input bg-card px-2 text-base shadow-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50 lg:h-9 lg:text-sm";
+  "h-11 w-full rounded-md border border-input bg-card px-3 text-base focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 lg:h-9 lg:text-sm";

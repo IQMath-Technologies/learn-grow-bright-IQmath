@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { z } from "zod";
 
+import { FormPage } from "@/components/common/FormPage";
+import { Field } from "@/components/platform/Field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,6 +12,9 @@ import { loginPath } from "@/lib/auth-path";
 import { addInboxItem } from "@/lib/inbox";
 import { usePushPath } from "@/lib/nav";
 import { useSession } from "@/lib/session";
+import { handOver, takeOver } from "@/lib/use-kept-draft";
+
+const answersShape = z.object({ domain: z.string(), experience: z.string() });
 
 export const Route = createFileRoute("/mentor/apply")({
   head: () => ({ meta: [{ title: "Become a mentor | IQmath Technologies" }] }),
@@ -20,13 +26,33 @@ function MentorApply() {
   const pushPath = usePushPath();
   const [domain, setDomain] = useState("");
   const [experience, setExperience] = useState("");
+
+  useEffect(() => {
+    const typed = takeOver("mentor", answersShape);
+    if (!typed) return;
+    setDomain(typed.domain);
+    setExperience(typed.experience);
+  }, []);
+
   return (
-    <div className="container-page grid gap-8 py-8 lg:grid-cols-[1fr_20rem] lg:py-12">
+    <FormPage
+      title="Become a mentor"
+      intro="Tell us your domain and the sessions you can run. Log in to submit an application."
+      aside={
+        <>
+          <h2 className="text-lg font-semibold text-navy">What happens next</h2>
+          <p className="mt-1 text-pretty text-muted-foreground">
+            Our team reviews every application, then publishes mentor profiles in Learn.
+          </p>
+        </>
+      }
+    >
       <form
-        className="rounded-3xl border border-border bg-card p-4 shadow-soft sm:p-6"
+        className="space-y-5 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           if (!user) {
+            handOver("mentor", { domain, experience });
             pushPath(loginPath("/mentor/apply"));
             return;
           }
@@ -42,33 +68,18 @@ function MentorApply() {
           toast.success("Mentor application sent to the admin inbox.");
         }}
       >
-        <h1 className="font-display text-2xl font-bold text-navy sm:text-3xl">Become a mentor</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Tell us your domain and the sessions you can run. Sign in to submit an application.
-        </p>
-        <label className="mt-4 block text-sm">
-          Domain
-          <Input className="mt-1" value={domain} onChange={(event) => setDomain(event.target.value)} required />
-        </label>
-        <label className="mt-3 block text-sm">
-          Experience and services
-          <Textarea
-            className="mt-1"
-            value={experience}
-            onChange={(event) => setExperience(event.target.value)}
-            required
-          />
-        </label>
-        <Button type="submit" className="mt-4 rounded-full">
-          Submit application
+        <Field label="Domain" hint="For example: aptitude, web development, product design.">
+          {(control) => <Input {...control} value={domain} onChange={(event) => setDomain(event.target.value)} required />}
+        </Field>
+        <Field label="Experience and services" hint="What you have done, and what you can help students with.">
+          {(control) => (
+            <Textarea {...control} rows={6} value={experience} onChange={(event) => setExperience(event.target.value)} required />
+          )}
+        </Field>
+        <Button type="submit" size="xl">
+          {user ? "Submit application" : "Log in to submit"}
         </Button>
       </form>
-      <aside className="h-fit rounded-3xl border border-border bg-card p-4 sm:p-6">
-        <h2 className="font-bold text-navy">Mentor listings</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Admins review applications in the hidden console, then publish mentor profiles in Learn.
-        </p>
-      </aside>
-    </div>
+    </FormPage>
   );
 }

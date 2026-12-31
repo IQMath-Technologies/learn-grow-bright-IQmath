@@ -22,18 +22,15 @@ export function LimitDialog({
         <DialogHeader>
           <DialogTitle>Free limit reached</DialogTitle>
           <DialogDescription>
-            You have used this month&apos;s free allowance. Upgrade to Pro for more, or come back later.
+            You have used this month&apos;s free allowance. Switch to Pro for more. It is free for now.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2">
           <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
             Maybe later
           </Button>
-          <Button asChild variant="outline">
-            <AppLink href="/pricing">View plans</AppLink>
-          </Button>
           <Button asChild>
-            <AppLink href="/pricing">Upgrade</AppLink>
+            <AppLink href="/pricing">See plans</AppLink>
           </Button>
         </DialogFooter>
       </DialogContent>

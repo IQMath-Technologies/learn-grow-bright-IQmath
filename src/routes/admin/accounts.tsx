@@ -47,11 +47,11 @@ function AccountsPage() {
       </p>
       <ul className="mt-3 space-y-3">
         {users.map((user) => (
-          <li key={user.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
+          <li key={user.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div className="min-w-0">
-              <p className="font-bold text-navy">{user.name}</p>
-              <p className="text-sm break-all text-muted-foreground">
-                {user.email} · joined <Moment at={user.createdAt} dayOnly />
+              <p className="font-semibold text-navy">{user.name}</p>
+              <p className="text-sm wrap-anywhere text-muted-foreground">
+                {user.email}, joined <Moment at={user.createdAt} dayOnly />
               </p>
               {user.blockedReason ? <p className="mt-1 text-sm">Blocked: {user.blockedReason}</p> : null}
               {user.deletionRequestedAt ? (
@@ -68,6 +68,7 @@ function AccountsPage() {
                   title={`Delete ${user.name}'s account?`}
                   description="Their login, profile and personal details are removed for good. Results they took part in stay without their name."
                   confirmLabel="Delete for good"
+                  doneText="The account is deleted."
                   action={() => deleteUserDataFn({ data: { userId: user.id } })}
                   onDone={() => router.invalidate()}
                 />
@@ -78,6 +79,7 @@ function AccountsPage() {
                 title={`${user.blockedReason ? "Unblock" : "Block"} ${user.name}?`}
                 description={user.blockedReason ? "They can log in again." : "They are logged out everywhere and cannot log in. Their competitions and entries stay as they are."}
                 confirmLabel={user.blockedReason ? "Unblock" : "Block"}
+                doneText={user.blockedReason ? `${user.name} can log in again.` : `${user.name} is blocked.`}
                 reasonLabel="Reason, kept on record"
                 action={(reason) => setUserBlockFn({ data: { userId: user.id, blocked: !user.blockedReason, reason } })}
                 onDone={() => router.invalidate()}

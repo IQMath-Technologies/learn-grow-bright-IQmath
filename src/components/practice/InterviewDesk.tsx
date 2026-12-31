@@ -37,13 +37,13 @@ export function InterviewDesk({
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
   if (!user) {
-    return <p className="text-sm text-muted-foreground">Sign in to schedule this sample mock interview.</p>;
+    return <p className="text-sm text-muted-foreground">Log in to schedule this sample mock interview.</p>;
   }
 
   if (lockedReason) {
     return (
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
-        {hideTitle ? null : <h1 className="font-display text-2xl font-extrabold text-navy">{title}</h1>}
+      <div className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+        {hideTitle ? null : <h1 className="text-2xl font-semibold text-navy">{title}</h1>}
         <p className={`${hideTitle ? "" : "mt-3 "}text-sm text-navy`}>{lockedReason}</p>
       </div>
     );
@@ -51,15 +51,15 @@ export function InterviewDesk({
 
   if (!booking) {
     return (
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
-        <Heading className="font-display text-2xl font-extrabold text-navy">Schedule {title}</Heading>
+      <div className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+        <Heading className="text-2xl font-semibold text-navy">Schedule {title}</Heading>
         <p className="mt-2 text-sm text-muted-foreground">
           Schedule this sample mock interview before you start. Duration {minutes} minutes.
         </p>
         <label className="mt-4 block text-sm text-navy">
           Slot
           <select
-            className="mt-1 h-10 w-full rounded-md border border-input bg-card px-3"
+            className="mt-1.5 block h-11 w-full max-w-sm rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={slot}
             onChange={(event) => setSlot(event.target.value)}
           >
@@ -70,7 +70,7 @@ export function InterviewDesk({
         </label>
         <Button
           type="button"
-          className="mt-4 rounded-full"
+          className="mt-6"
           onClick={() => {
             book(bookingId, title, slot);
             toast.success("Sample mock interview scheduled. You can start after the slot is saved.");
@@ -83,15 +83,15 @@ export function InterviewDesk({
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
-      {hideTitle ? null : <h1 className="font-display text-2xl font-extrabold text-navy">{title}</h1>}
+    <div className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+      {hideTitle ? null : <h1 className="text-2xl font-semibold text-navy">{title}</h1>}
       {started ? (
-        <p className={`${hideTitle ? "" : "mt-2 "}text-sm text-muted-foreground`}>
+        <p className={`${hideTitle ? "" : "mt-2 "}max-w-[40rem] text-sm text-muted-foreground`}>
           Answer each sample question in your own words. A complete answer is at least 40 characters. Clear this
           round with {HIRING_PASS_PERCENT}% or more. Keep the camera on while you answer.
         </p>
       ) : (
-        <p className={`${hideTitle ? "" : "mt-2 "}text-sm text-muted-foreground`}>
+        <p className={`${hideTitle ? "" : "mt-2 "}max-w-[40rem] text-sm text-muted-foreground`}>
           Scheduled for {booking.slot}. Start is available after this sample slot is saved. The camera turns on for
           this mock interview.
         </p>
@@ -101,7 +101,7 @@ export function InterviewDesk({
       </div>
       {started ? (
         <>
-          <div className="mt-4 space-y-4">
+          <div className="mt-6 space-y-6">
             {prompts.map((prompt, index) => (
               <label key={prompt.id} className="block text-sm text-navy">
                 Question {index + 1}. {prompt.prompt}
@@ -117,7 +117,7 @@ export function InterviewDesk({
           </div>
           <Button
             type="button"
-            className="mt-4 rounded-full"
+            className="mt-6"
             onClick={() => {
               const score = prompts.filter((prompt) => (answers[prompt.id] ?? "").trim().length >= 40).length;
               addResult({
@@ -135,7 +135,7 @@ export function InterviewDesk({
           </Button>
         </>
       ) : (
-        <Button type="button" className="mt-4 rounded-full" onClick={() => setStarted(true)}>
+        <Button type="button" className="mt-6" onClick={() => setStarted(true)}>
           Start interview
         </Button>
       )}

@@ -15,10 +15,10 @@ function SettingsPage() {
   const { admin } = useAdminSession();
   return (
     <AdminShell title="Settings">
-      <section className="rounded-2xl border border-border bg-card p-4">
+      <section className="rounded-2xl border border-border bg-card p-5 lg:p-6">
         <p className="font-semibold text-navy">{admin?.name}</p>
         <p className="text-sm text-muted-foreground">{admin?.email}</p>
-        <AppLink href="/admin/reset" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary">
+        <AppLink href="/admin/reset" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-navy underline underline-offset-4">
           Change instructor password
         </AppLink>
       </section>

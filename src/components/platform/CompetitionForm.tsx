@@ -6,6 +6,7 @@ import { DateTimeField, NumberField, PrizesEditor, RoundsEditor, TextField, type
 import { Field, selectClass } from "@/components/platform/Field";
 import { Notice, Problem } from "@/components/platform/Notice";
 import { Panel } from "@/components/platform/PageShell";
+import { UnsavedGuard } from "@/components/platform/UnsavedGuard";
 import { useAction } from "@/components/platform/use-action";
 import { Button } from "@/components/ui/button";
 import { changeListingFn, saveCompetitionFn } from "@/lib/platform/platform.functions";
@@ -42,6 +43,10 @@ export function CompetitionForm({ competition }: { competition: CompetitionView 
   const { run, pending, problem, fields } = useAction();
   const [draft, setDraft] = useState(() => toDraft(competition));
   const [rounds, setRounds] = useState(() => toRounds(competition));
+  const now = JSON.stringify([draft, rounds]);
+  const [saved, setSaved] = useState(now);
+  const [sending, setSending] = useState(false);
+  const unsaved = now !== saved;
   const live = competition.status === "published";
   const set = (patch: Partial<CompetitionDraft>) => setDraft((current) => ({ ...current, ...patch }));
 
@@ -50,27 +55,38 @@ export function CompetitionForm({ competition }: { competition: CompetitionView 
       saveCompetitionFn({ data: { competitionId: competition.id, draft, rounds: rounds.map(({ key: _, ...round }) => round) } }),
     );
     if (!result.ok) return false;
-    const { notified } = result.data;
-    toast.success(notified > 0 ? `Saved. ${notified} participants will get an email about the change.` : "Saved.");
-    return true;
+    setSaved(now);
+    return result.data;
   };
 
   const saveOnly = async () => {
-    if (await save()) await router.invalidate();
+    const done = await save();
+    if (!done) return;
+    const { notified } = done;
+    toast.success(notified > 0 ? `Saved. ${notified} participants will get an email about the change.` : "Saved.");
+    await router.invalidate();
   };
 
   const sendForReview = async () => {
+    setSending(true);
+    await saveAndSend();
+    setSending(false);
+  };
+
+  const saveAndSend = async () => {
     if (!(await save())) return;
     const sent = await run(changeListingFn({ data: { competitionId: competition.id, action: "send_for_review" } }));
-    if (sent.ok) toast.success("Sent for review. We email you when it is decided.");
     // Also after a refusal: new rounds have ids now, and saving again must not add them twice.
-    if (sent.ok) await router.invalidate();
+    if (sent.ok) {
+      await router.navigate({ to: "/organise/competitions/$id", params: { id: competition.id }, state: { justSentForReview: true } });
+      await router.invalidate();
+    }
   };
 
   return (
     <form
       noValidate
-      className="space-y-6"
+      className="space-y-8"
       onSubmit={(event) => {
         event.preventDefault();
         void saveOnly();
@@ -203,17 +219,21 @@ export function CompetitionForm({ competition }: { competition: CompetitionView 
         <p className="mt-3 text-sm text-muted-foreground">These are shown on the public page.</p>
       </Panel>
 
-      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 rounded-2xl border border-border bg-card p-4 shadow-lift lg:bottom-4">
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 rounded-2xl border border-border bg-card p-3 shadow-lift sm:p-4 lg:bottom-4">
+        <UnsavedGuard unsaved={unsaved} />
         <Problem message={problem} className="mb-3" />
-        <div className="flex flex-wrap gap-2">
-          <Button type="submit" variant={live ? "default" : "outline"} disabled={pending}>
-            {pending ? "Saving…" : live ? "Save changes" : "Save draft"}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Button type="submit" size="xl" variant={live ? "default" : "outline"} pending={pending && !sending} disabled={sending}>
+            {live ? "Save changes" : "Save draft"}
           </Button>
           {live ? null : (
-            <Button type="button" disabled={pending} onClick={() => void sendForReview()}>
+            <Button type="button" size="xl" pending={sending} disabled={pending && !sending} onClick={() => void sendForReview()}>
               Save and send for review
             </Button>
           )}
+          <p role="status" className="text-sm text-muted-foreground">
+            {unsaved ? "Not saved yet" : ""}
+          </p>
         </div>
       </div>
     </form>

@@ -60,14 +60,15 @@ export function ListingActionButton({ item }: { item: CatalogItem }) {
 
   const run = () => {
     if (!user) {
-      toast.error("Sign in to continue.");
+      toast.error("Log in to continue.");
       pushPath(loginPath(appItemHref(item)));
       return;
     }
     if (isEnrollKind(item.kind)) {
       if (!enrolled) {
         activity.enroll(item.id, item.title);
-        toast.success(item.priceInr > 0 ? "Sample checkout complete. You are enrolled." : "Enrolled.");
+        const course = item.kind === "course" || item.kind === "live-course";
+        toast.success(course ? "Enrolled." : "Added to your profile.");
       }
       continueAfterEnroll();
       return;
@@ -110,7 +111,7 @@ export function ListingActionButton({ item }: { item: CatalogItem }) {
   };
 
   return (
-    <Button type="button" className="h-11 rounded-full px-3 text-sm" onClick={run}>
+    <Button type="button" className="h-11 px-4 text-sm" onClick={run}>
       {label}
     </Button>
   );

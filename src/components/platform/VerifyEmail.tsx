@@ -25,8 +25,8 @@ export function ResendVerification({ next = null }: { next?: string | null }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Button type="button" variant="outline" disabled={pending} onClick={() => void send()}>
-        {pending ? "Sending…" : "Send the link again"}
+      <Button type="button" variant="outline" pending={pending} onClick={() => void send()}>
+        Send the link again
       </Button>
       {answer ? <span role="status">{answer}</span> : null}
     </div>

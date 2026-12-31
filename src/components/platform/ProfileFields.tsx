@@ -1,16 +1,20 @@
+import { z } from "zod";
+
 import { Field, selectClass } from "@/components/platform/Field";
 import { Input } from "@/components/ui/input";
-import type { FieldErrors, Occupation, ProfileInput, ProfileView } from "@/lib/platform/types";
+import type { FieldErrors, ProfileInput, ProfileView } from "@/lib/platform/types";
 
 /** What the form holds while someone is typing, when answers may still be missing. */
-export interface ProfileDraft {
-  name: string;
-  occupation: Occupation | "";
-  institution: string;
-  course: string;
-  graduationYear: string;
-  dateOfBirth: string;
-}
+export const profileDraftShape = z.object({
+  name: z.string(),
+  occupation: z.enum(["", "student", "professional"]),
+  institution: z.string(),
+  course: z.string(),
+  graduationYear: z.string(),
+  dateOfBirth: z.string(),
+});
+
+export type ProfileDraft = z.infer<typeof profileDraftShape>;
 
 export function toProfileDraft(profile: ProfileView): ProfileDraft {
   return {
@@ -77,7 +81,7 @@ export function ProfileFields({
           <Input {...control} maxLength={255} value={draft.institution} onChange={(event) => set({ institution: event.target.value })} />
         )}
       </Field>
-      <Field label="Course" optional={!student} hint="For example, B.Tech Computer Science." error={errors["course"]}>
+      <Field label="Course" optional={!student} hint="Such as B.Tech Computing." error={errors["course"]}>
         {(control) => <Input {...control} maxLength={255} value={draft.course} onChange={(event) => set({ course: event.target.value })} />}
       </Field>
       <Field label="Graduation year" optional={!student} hint="The year you finish or finished." error={errors["graduationYear"]}>

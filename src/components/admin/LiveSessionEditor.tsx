@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { LinesPlaceholder } from "@/components/common/Placeholders";
 import { AdminField } from "@/components/admin/AdminField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,7 +25,7 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
   const [consultant, setConsultant] = useState<LiveConsultant | null>(null);
 
   if (!ready) {
-    return <p className="text-sm text-muted-foreground">Loading live session structure…</p>;
+    return <LinesPlaceholder />;
   }
 
   const currentGuide = guide ?? liveGuideFor(item.slug, item, content.liveGuides);
@@ -50,9 +51,9 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border bg-card p-4">
+    <div className="space-y-4 rounded-2xl border border-border bg-card p-5 lg:p-6">
       <div>
-        <h2 className="font-semibold text-navy">Live session structure</h2>
+        <h2 className="text-xl font-semibold text-navy">Live session structure</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Author name, image, duration and pricing come from the listing fields above. Save this section to update the
           agenda, structure, notes and demo consultant on the public page and learner workspace.
@@ -60,8 +61,8 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
       </div>
 
       <section className="space-y-3">
-        <h3 className="font-semibold text-navy">Demo consultant</h3>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <h3 className="text-lg font-semibold text-navy">Demo consultant</h3>
+        <div className="grid gap-4 sm:grid-cols-2">
           <AdminField label="Consultant name">
             <Input
               value={currentConsultant.name}
@@ -103,7 +104,7 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-semibold text-navy">Agenda</h3>
+          <h3 className="text-lg font-semibold text-navy">Agenda</h3>
           <Button
             type="button"
             variant="outline"
@@ -118,7 +119,7 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
           </Button>
         </div>
         {currentGuide.agenda.map((entry, index) => (
-          <div key={entry.id} className="space-y-2 rounded-xl border border-border p-3">
+          <div key={entry.id} className="space-y-2 rounded-xl border border-border p-4">
             <AdminField label="Agenda title">
               <Input
                 value={entry.title}
@@ -176,7 +177,7 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-semibold text-navy">Structure</h3>
+          <h3 className="text-lg font-semibold text-navy">Structure</h3>
           <Button
             type="button"
             variant="outline"
@@ -194,7 +195,7 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
           </Button>
         </div>
         {currentGuide.modules.map((module, moduleIndex) => (
-          <div key={module.id} className="space-y-2 rounded-xl border border-border p-3">
+          <div key={module.id} className="space-y-2 rounded-xl border border-border p-4">
             <AdminField label="Module title">
               <Input
                 value={module.title}
@@ -222,7 +223,7 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
               />
             </AdminField>
             {module.topics.map((topic, topicIndex) => (
-              <div key={topic.id} className="space-y-2 rounded-lg border border-border p-3">
+              <div key={topic.id} className="space-y-2 rounded-lg border border-border p-4">
                 <AdminField label="Topic title">
                   <Input
                     value={topic.title}
@@ -317,7 +318,7 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-semibold text-navy">Reference notes</h3>
+          <h3 className="text-lg font-semibold text-navy">Reference notes</h3>
           <Button
             type="button"
             variant="outline"
@@ -332,7 +333,7 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
           </Button>
         </div>
         {currentGuide.notes.map((note, index) => (
-          <div key={note.id} className="space-y-2 rounded-xl border border-border p-3">
+          <div key={note.id} className="space-y-2 rounded-xl border border-border p-4">
             <AdminField label="Note title">
               <Input
                 value={note.title}

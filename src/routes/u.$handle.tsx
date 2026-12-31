@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { TextPlaceholder } from "@/components/common/Placeholders";
 import { EmptyState } from "@/components/app/EmptyState";
 import { PublicProfile } from "@/components/student/PublicProfile";
 import { readStoredActivity } from "@/lib/activity";
@@ -17,7 +18,7 @@ function PublicProfilePage() {
   const { ready, user } = useSession();
   const { features } = useCatalog();
   if (!ready) {
-    return <p className="container-page py-16 text-sm text-muted-foreground">Loading profile…</p>;
+    return <TextPlaceholder />;
   }
   if (!features.publicProfiles) {
     return (

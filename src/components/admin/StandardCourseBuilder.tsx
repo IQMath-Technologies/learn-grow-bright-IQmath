@@ -57,7 +57,7 @@ export function StandardCourseBuilder({ slug }: { slug: string }) {
       <label className="block text-sm">
         Module for new lessons
         <select
-          className="mt-1 h-11 w-full rounded-md border border-input px-2 text-sm"
+          className="mt-1 h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
           value={selectedModule}
           onChange={(event) => setSelectedModule(event.target.value)}
         >
@@ -108,7 +108,7 @@ export function StandardCourseBuilder({ slug }: { slug: string }) {
       </div>
       <ul className="space-y-3">
         {lessons.map((lesson, index) => (
-          <li key={lesson.id} className="space-y-2 rounded-xl border border-border p-3">
+          <li key={lesson.id} className="space-y-2 rounded-xl border border-border p-4">
             <AdminField label="Module">
               <Input
                 value={lesson.module}
@@ -127,7 +127,7 @@ export function StandardCourseBuilder({ slug }: { slug: string }) {
             </AdminField>
             <AdminField label="Lesson type">
               <select
-                className="h-11 w-full rounded-md border border-input px-2 text-sm"
+                className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
                 value={lesson.type}
                 onChange={(event) => {
                   const nextType = event.target.value;

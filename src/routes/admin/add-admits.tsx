@@ -74,9 +74,9 @@ function AddAdmitsPage() {
   };
 
   return (
-    <AdminShell title="Add Admits">
+    <AdminShell title="Add admits">
       <form
-        className="space-y-3 rounded-2xl border border-border bg-card p-4"
+        className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           if (selected.length === 0) {
@@ -95,7 +95,7 @@ function AddAdmitsPage() {
           });
         }}
       >
-        <h2 className="font-semibold text-navy">Single admit</h2>
+        <h2 className="text-xl font-semibold text-navy">Single admit</h2>
         <AdminField label="Full name">
           <Input value={name} onChange={(event) => setName(event.target.value)} required />
         </AdminField>
@@ -130,7 +130,7 @@ function AddAdmitsPage() {
       </form>
 
       <form
-        className="mt-4 space-y-3 rounded-2xl border border-border bg-card p-4"
+        className="mt-4 space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           const input = event.currentTarget.elements.namedItem("csv");
@@ -160,11 +160,11 @@ function AddAdmitsPage() {
           });
         }}
       >
-        <h2 className="font-semibold text-navy">Bulk admit</h2>
+        <h2 className="text-xl font-semibold text-navy">Bulk admit</h2>
         <p className="text-sm text-muted-foreground">CSV columns: Name,Email</p>
         <AdminField label="Course">
           <select
-            className="h-11 w-full rounded-md border border-input px-2 text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={bulkCourse}
             onChange={(event) => setBulkCourse(event.target.value)}
           >
@@ -183,8 +183,8 @@ function AddAdmitsPage() {
       </form>
 
       {issued.length > 0 ? (
-        <section className="mt-4 rounded-2xl border border-border bg-card p-4">
-          <h2 className="font-semibold text-navy">Generated passwords</h2>
+        <section className="mt-4 rounded-2xl border border-border bg-card p-5 lg:p-6">
+          <h2 className="text-xl font-semibold text-navy">Generated passwords</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Email delivery is not connected. Copy these credentials for the students.
           </p>

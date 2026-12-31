@@ -86,8 +86,8 @@ export function CodeCompiler({
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-primary uppercase">{problem.difficulty}</p>
-          <h3 className="mt-1 font-display text-xl font-bold text-navy">{problem.title}</h3>
+          <p className="text-sm font-medium text-muted-foreground">{problem.difficulty}</p>
+          <h3 className="mt-1 text-xl font-semibold text-navy">{problem.title}</h3>
           <p className="mt-2 text-sm text-muted-foreground">{problem.description}</p>
           <ul className="mt-3 space-y-2 text-sm">
             {visible.map((entry, caseIndex) => (
@@ -103,7 +103,7 @@ export function CodeCompiler({
             <p className="text-sm text-muted-foreground">Language: {lockedLanguage}</p>
           ) : (
             <select
-              className="h-11 rounded-md border border-input px-2 text-sm"
+              className="h-11 rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={language}
               onChange={(event) => {
                 if (!isCodingLanguage(event.target.value)) return;

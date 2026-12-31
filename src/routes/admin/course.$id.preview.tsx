@@ -45,17 +45,17 @@ function CoursePreviewPage() {
         Recorded sessions and quizzes come from the course structure. Edit them on the course listing.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <AppLink href={`/admin/catalog/${item.id}`} className="text-sm font-semibold text-primary">
+        <AppLink href={`/admin/catalog/${item.id}`} className="text-sm font-medium text-navy underline underline-offset-4">
           Edit course structure
         </AppLink>
-        <AppLink href={`/learn/courses/${item.slug}?tab=Modules`} className="text-sm font-semibold text-primary">
+        <AppLink href={`/learn/courses/${item.slug}?tab=Modules`} className="text-sm font-medium text-navy underline underline-offset-4">
           Open modules
         </AppLink>
       </div>
       <ul className="mt-4 space-y-3">
         {lessons.map((lesson) => (
-          <li key={lesson.id} className="rounded-xl border border-border p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">{lesson.module}</p>
+          <li key={lesson.id} className="rounded-xl border border-border p-4">
+            <p className="text-sm font-medium text-muted-foreground">{lesson.module}</p>
             <p className="font-semibold text-navy">{lesson.title}</p>
             <p className="text-sm capitalize text-muted-foreground">{lesson.type.replace("_", " ")}</p>
             {lesson.notes ? <p className="mt-1 text-sm text-muted-foreground">{lesson.notes}</p> : null}

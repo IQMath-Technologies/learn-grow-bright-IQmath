@@ -38,18 +38,18 @@ function EmailsPage() {
         <p className="mt-4">Everything was sent.</p>
       ) : (
         <>
-          <Button type="button" className="mt-4" disabled={pending} onClick={() => void retry()}>
+          <Button type="button" className="mt-4" pending={pending} onClick={() => void retry()}>
             Try all again
           </Button>
           <ul className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
             {emails.map((email) => (
-              <li key={email.id} className="p-4 text-sm">
+              <li key={email.id} className="p-5 text-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold text-navy">{email.subject}</p>
                   <StatusBadge tone={email.status === "failed" ? "bad" : "warn"}>{email.status === "failed" ? "Failed" : "Waiting"}</StatusBadge>
                 </div>
                 <p className="break-words text-muted-foreground">
-                  To {email.recipient} · <Moment at={email.createdAt} /> · {email.attempts} tries
+                  To {email.recipient}, <Moment at={email.createdAt} />, {email.attempts} tries
                 </p>
                 <p className="mt-1 break-words">{email.lastError}</p>
               </li>

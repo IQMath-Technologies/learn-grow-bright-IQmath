@@ -1,5 +1,6 @@
 import { Plus, Trash2 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { toast } from "sonner";
 
 import { Field, selectClass } from "@/components/platform/Field";
 import { Button } from "@/components/ui/button";
@@ -58,8 +59,15 @@ export function DateTimeField({ value, onChange, ...field }: CommonProps & { val
 /** `key` keeps a round's fields together while it has no id yet. */
 export type RoundDraft = RoundInput & { key: string };
 
-export function RoundsEditor({ rounds, errors, onChange }: { rounds: RoundDraft[]; errors: FieldErrors; onChange: (rounds: RoundDraft[]) => void }) {
+export function RoundsEditor({ rounds, errors, onChange }: { rounds: RoundDraft[]; errors: FieldErrors; onChange: Dispatch<SetStateAction<RoundDraft[]>> }) {
   const change = (index: number, patch: Partial<RoundDraft>) => onChange(rounds.map((round, at) => (at === index ? { ...round, ...patch } : round)));
+  const remove = (round: RoundDraft, index: number) => {
+    onChange(rounds.filter((entry) => entry.key !== round.key));
+    toast(`Round ${index + 1} removed.`, {
+      // Puts it back among the rounds as they are by then, so nothing typed since is lost.
+      action: { label: "Undo", onClick: () => onChange((current) => current.toSpliced(index, 0, round)) },
+    });
+  };
   return (
     <div className="space-y-5">
       {errors["rounds"] ? (
@@ -71,7 +79,7 @@ export function RoundsEditor({ rounds, errors, onChange }: { rounds: RoundDraft[
         const error = (name: string) => errors[`rounds.${index}.${name}`];
         return (
           <fieldset key={round.key} className="rounded-xl border border-border p-4">
-            <legend className="px-1 text-sm font-bold text-navy">Round {index + 1}</legend>
+            <legend className="px-1 font-semibold text-navy">Round {index + 1}</legend>
             <div className="grid gap-4 sm:grid-cols-2">
               <TextField label="Name" max={191} value={round.title} error={error("title")} onChange={(title) => change(index, { title })} />
               <Field label="How it runs" error={error("kind")}>
@@ -115,7 +123,7 @@ export function RoundsEditor({ rounds, errors, onChange }: { rounds: RoundDraft[
                 className="sm:col-span-2"
               />
             </div>
-            <Button type="button" variant="ghost" className="mt-2 text-destructive" onClick={() => onChange(rounds.filter((_, at) => at !== index))}>
+            <Button type="button" variant="ghost" className="mt-2 text-destructive" onClick={() => remove(round, index)}>
               <Trash2 /> Remove round {index + 1}
             </Button>
           </fieldset>

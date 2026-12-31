@@ -32,7 +32,7 @@ export const pageContent = {
   },
   help: {
     title: "Help Center",
-    intro: "Find answers for browsing, accounts, practice limits and sample payments.",
+    intro: "Find answers for browsing, accounts, practice limits and plans.",
     sections: [
       {
         heading: "Browsing",
@@ -40,21 +40,21 @@ export const pageContent = {
       },
       {
         heading: "Accounts",
-        body: "Create an account with email and password. After sign-in you can enroll, register, attempt tests, book mentors and keep a dashboard.",
+        body: "Create an account with email and password. After you log in you can enroll, register, attempt tests, book mentors and keep a dashboard.",
       },
       {
-        heading: "Limits and payments",
-        body: "Free practice and mock tests have daily or monthly limits. Paid checkout is simulated until Razorpay keys are connected.",
+        heading: "Limits and plans",
+        body: "Free practice and mock tests have daily or monthly limits. Every plan is free for now.",
       },
     ],
   },
   careers: {
     title: "Careers",
-    intro: "Open roles will be published here. Until hiring starts, you can still register interest after signing in.",
+    intro: "Open roles will be published here. Until hiring starts, you can still register interest after logging in.",
     sections: [
       {
         heading: "How hiring will work",
-        body: "Each role will list the team, location and how to apply. Applications stay in your account once a live hiring flow is connected.",
+        body: "Each role will list the team, location and how to apply. Your application then stays in your account.",
       },
     ],
   },

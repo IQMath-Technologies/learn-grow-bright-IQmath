@@ -37,9 +37,9 @@ function AdminHome() {
       <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
         {jobs.map((job) => (
           <li key={job.label}>
-            <AppLink href={job.href} className="flex min-h-14 items-center justify-between gap-4 px-4 py-3 hover:bg-accent/50">
+            <AppLink href={job.href} className="flex min-h-14 items-center justify-between gap-4 px-5 py-3 hover:bg-accent/50">
               <span className={job.count > 0 ? "font-semibold text-navy" : "text-muted-foreground"}>{job.label}</span>
-              <span className={job.count > 0 ? "font-display text-xl font-bold text-primary" : "text-muted-foreground"}>{job.count}</span>
+              <span className={job.count > 0 ? "text-xl font-medium text-navy underline underline-offset-4" : "text-muted-foreground"}>{job.count}</span>
             </AppLink>
           </li>
         ))}

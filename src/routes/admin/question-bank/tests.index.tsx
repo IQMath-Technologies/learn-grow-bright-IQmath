@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import { QuestionBankShell } from "@/components/admin/QuestionBankShell";
 import { AppLink } from "@/components/common/AppLink";
+import { Button } from "@/components/ui/button";
 import { requireAdminRoute } from "@/lib/admin-guard";
 import { listQbTestsFn } from "@/lib/qb.functions";
 import type { QbTestRecord } from "@/lib/qb-types";
@@ -27,26 +28,23 @@ function TestsPage() {
     <QuestionBankShell title="Tests">
       <AppLink
         href="/admin/question-bank/tests/new"
-        className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+        className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground"
       >
         New test
       </AppLink>
       <ul className="mt-4 space-y-3">
         {tests.map((test) => (
-          <li key={test.id} className="rounded-2xl border border-border bg-card p-4">
+          <li key={test.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="font-semibold text-navy">{test.name}</p>
                 <p className="text-sm text-muted-foreground">
-                  {test.sectionName} · {test.status} · {test.durationMinutes} min · pass {test.passPercent}%
+                  {test.sectionName}, {test.status}, {test.durationMinutes} min, pass {test.passPercent}%
                 </p>
               </div>
-              <AppLink
-                href={`/admin/question-bank/tests/${test.id}`}
-                className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm"
-              >
-                Edit
-              </AppLink>
+              <Button asChild variant="outline">
+                <AppLink href={`/admin/question-bank/tests/${test.id}`}>Edit</AppLink>
+              </Button>
             </div>
           </li>
         ))}

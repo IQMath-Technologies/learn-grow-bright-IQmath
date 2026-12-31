@@ -92,6 +92,7 @@ import { Route as CompeteHackathonsSlugRouteImport } from './routes/compete/hack
 import { Route as CompetitionsSlugIndexRouteImport } from './routes/competitions/$slug.index'
 import { Route as CompetitionsSlugRegisterRouteImport } from './routes/competitions/$slug.register'
 import { Route as DashboardCatalogSplatRouteImport } from './routes/dashboard/catalog.$'
+import { Route as DashboardEntriesIndexRouteImport } from './routes/dashboard/entries/index'
 import { Route as DashboardEntriesIdRouteImport } from './routes/dashboard/entries/$id'
 import { Route as LearnCoursesIndexRouteImport } from './routes/learn/courses/index'
 import { Route as LearnCoursesSlugRouteImport } from './routes/learn/courses/$slug'
@@ -582,6 +583,11 @@ const DashboardCatalogSplatRoute = DashboardCatalogSplatRouteImport.update({
   path: '/dashboard/catalog/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardEntriesIndexRoute = DashboardEntriesIndexRouteImport.update({
+  id: '/dashboard/entries/',
+  path: '/dashboard/entries/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardEntriesIdRoute = DashboardEntriesIdRouteImport.update({
   id: '/dashboard/entries/$id',
   path: '/dashboard/entries/$id',
@@ -1063,6 +1069,7 @@ export interface FileRoutesByFullPath {
   '/compete/competitions/': typeof CompeteCompetitionsIndexRoute
   '/compete/hackathons/': typeof CompeteHackathonsIndexRoute
   '/competitions/$slug/': typeof CompetitionsSlugIndexRoute
+  '/dashboard/entries/': typeof DashboardEntriesIndexRoute
   '/learn/courses/': typeof LearnCoursesIndexRoute
   '/learn/live/': typeof LearnLiveIndexRoute
   '/learn/mentorships/': typeof LearnMentorshipsIndexRoute
@@ -1205,6 +1212,7 @@ export interface FileRoutesByTo {
   '/compete/competitions': typeof CompeteCompetitionsIndexRoute
   '/compete/hackathons': typeof CompeteHackathonsIndexRoute
   '/competitions/$slug': typeof CompetitionsSlugIndexRoute
+  '/dashboard/entries': typeof DashboardEntriesIndexRoute
   '/learn/courses': typeof LearnCoursesIndexRoute
   '/learn/live': typeof LearnLiveIndexRoute
   '/learn/mentorships': typeof LearnMentorshipsIndexRoute
@@ -1361,6 +1369,7 @@ export interface FileRoutesById {
   '/compete/competitions/': typeof CompeteCompetitionsIndexRoute
   '/compete/hackathons/': typeof CompeteHackathonsIndexRoute
   '/competitions/$slug/': typeof CompetitionsSlugIndexRoute
+  '/dashboard/entries/': typeof DashboardEntriesIndexRoute
   '/learn/courses/': typeof LearnCoursesIndexRoute
   '/learn/live/': typeof LearnLiveIndexRoute
   '/learn/mentorships/': typeof LearnMentorshipsIndexRoute
@@ -1518,6 +1527,7 @@ export interface FileRouteTypes {
     | '/compete/competitions/'
     | '/compete/hackathons/'
     | '/competitions/$slug/'
+    | '/dashboard/entries/'
     | '/learn/courses/'
     | '/learn/live/'
     | '/learn/mentorships/'
@@ -1660,6 +1670,7 @@ export interface FileRouteTypes {
     | '/compete/competitions'
     | '/compete/hackathons'
     | '/competitions/$slug'
+    | '/dashboard/entries'
     | '/learn/courses'
     | '/learn/live'
     | '/learn/mentorships'
@@ -1815,6 +1826,7 @@ export interface FileRouteTypes {
     | '/compete/competitions/'
     | '/compete/hackathons/'
     | '/competitions/$slug/'
+    | '/dashboard/entries/'
     | '/learn/courses/'
     | '/learn/live/'
     | '/learn/mentorships/'
@@ -1969,6 +1981,7 @@ export interface RootRouteChildren {
   CompeteCompetitionsIndexRoute: typeof CompeteCompetitionsIndexRoute
   CompeteHackathonsIndexRoute: typeof CompeteHackathonsIndexRoute
   CompetitionsSlugIndexRoute: typeof CompetitionsSlugIndexRoute
+  DashboardEntriesIndexRoute: typeof DashboardEntriesIndexRoute
   LearnCoursesIndexRoute: typeof LearnCoursesIndexRoute
   LearnLiveIndexRoute: typeof LearnLiveIndexRoute
   LearnMentorshipsIndexRoute: typeof LearnMentorshipsIndexRoute
@@ -2573,6 +2586,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard/catalog/$'
       fullPath: '/dashboard/catalog/$'
       preLoaderRoute: typeof DashboardCatalogSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/entries/': {
+      id: '/dashboard/entries/'
+      path: '/dashboard/entries'
+      fullPath: '/dashboard/entries/'
+      preLoaderRoute: typeof DashboardEntriesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/entries/$id': {
@@ -3364,6 +3384,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompeteCompetitionsIndexRoute: CompeteCompetitionsIndexRoute,
   CompeteHackathonsIndexRoute: CompeteHackathonsIndexRoute,
   CompetitionsSlugIndexRoute: CompetitionsSlugIndexRoute,
+  DashboardEntriesIndexRoute: DashboardEntriesIndexRoute,
   LearnCoursesIndexRoute: LearnCoursesIndexRoute,
   LearnLiveIndexRoute: LearnLiveIndexRoute,
   LearnMentorshipsIndexRoute: LearnMentorshipsIndexRoute,

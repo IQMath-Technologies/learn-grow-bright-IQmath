@@ -17,10 +17,11 @@ export function CourseEnrollExtras({ item }: { item: CatalogItem }) {
   if (item.kind !== "course" || enrolled) return null;
 
   return (
-    <div className="mt-3 space-y-2">
+    <>
       {item.priceInr > 0 ? (
         <Button
           type="button"
+          size="xl"
           variant="outline"
           className="w-full"
           onClick={() => {
@@ -33,7 +34,7 @@ export function CourseEnrollExtras({ item }: { item: CatalogItem }) {
         </Button>
       ) : null}
       <form
-        className="flex gap-2"
+        className="mt-2 flex gap-2"
         onSubmit={(event) => {
           event.preventDefault();
           const result = validatePromo(code, item.id, item.priceInr, Date.now());
@@ -47,11 +48,17 @@ export function CourseEnrollExtras({ item }: { item: CatalogItem }) {
           pushPath(`/dashboard/catalog/learn/courses/${item.slug}?tab=Modules`);
         }}
       >
-        <Input value={code} onChange={(event) => setCode(event.target.value)} placeholder="Promo code" />
-        <Button type="submit" variant="outline">
+        <Input
+          className="h-11 min-w-0 lg:h-11"
+          value={code}
+          onChange={(event) => setCode(event.target.value)}
+          aria-label="Promo code"
+          placeholder="Promo code"
+        />
+        <Button type="submit" variant="outline" className="h-11 lg:h-11">
           Apply
         </Button>
       </form>
-    </div>
+    </>
   );
 }

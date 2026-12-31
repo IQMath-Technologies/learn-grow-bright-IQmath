@@ -33,13 +33,26 @@
  */
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --color-finish-sun: var(--finish-sun);
+  --color-finish-sun-soft: var(--finish-sun-soft);
+  --color-finish-tangerine: var(--finish-tangerine);
+  --color-finish-tangerine-soft: var(--finish-tangerine-soft);
+  --color-finish-pink: var(--finish-pink);
+  --color-finish-pink-soft: var(--finish-pink-soft);
+  --color-finish-lilac: var(--finish-lilac);
+  --color-finish-lilac-soft: var(--finish-lilac-soft);
+  --color-finish-sky: var(--finish-sky);
+  --color-finish-sky-soft: var(--finish-sky-soft);
+  --color-finish-mint: var(--finish-mint);
+  --color-finish-mint-soft: var(--finish-mint-soft);
+  /* Corners: small items 8px, fields and menus 12px, cards 20px, large panels and dialogs 28px. */
+  --radius-sm: calc(var(--radius) - 12px);
+  --radius-md: calc(var(--radius) - 8px);
+  --radius-lg: calc(var(--radius) - 6px);
+  --radius-xl: calc(var(--radius) - 4px);
+  --radius-2xl: var(--radius);
+  --radius-3xl: calc(var(--radius) + 8px);
+  --radius-4xl: calc(var(--radius) + 12px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -79,68 +92,126 @@
   --color-overlay: var(--overlay);
   --color-popup: var(--popup);
   --color-primary-soft: var(--primary-soft);
+  --color-link: var(--link);
   --color-brand-green: var(--brand-green);
   --color-brand-green-soft: var(--brand-green-soft);
   --color-brand-green-ink: var(--brand-green-ink);
   --color-warn-soft: var(--warn-soft);
   --color-warn-ink: var(--warn-ink);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  /* Two main weights: 400 to read, 600 for headings. */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  /* Text sizes: labels 13px, supporting text 15px, body 17px, then the headings. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.3125rem;
+  --text-sm--letter-spacing: -0.005em;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.625rem;
+  --text-base--letter-spacing: -0.01em;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.5625rem;
+  --text-lg--letter-spacing: -0.012em;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.75rem;
+  --text-xl--letter-spacing: -0.015em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.875rem;
+  --text-2xl--letter-spacing: -0.018em;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 2.125rem;
+  --text-3xl--letter-spacing: -0.018em;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 2.875rem;
+  --text-4xl--letter-spacing: -0.02em;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.25rem;
+  --text-5xl--letter-spacing: -0.022em;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 4.25rem;
+  --text-6xl--letter-spacing: -0.022em;
+  --ease-standard: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --default-transition-duration: var(--motion-press);
+  --default-transition-timing-function: var(--ease-standard);
   --shadow-soft: var(--shadow-soft-value);
   --shadow-lift: var(--shadow-lift-value);
 }
 
 :root {
-  --radius: 0.875rem;
-  /* Brand: logo blue #1176BF, logo green #8CC63F, navy #0F2A4A, bg #F8FAFC, text #1E293B */
-  --background: oklch(0.984 0.003 247.9);
-  --foreground: oklch(0.279 0.037 260);
+  --radius: 1.25rem;
+  /* The frame is black, white and quiet grey. Black means "you can act on this".
+     Strong colour belongs to the content: see the finishes below. */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.225 0.006 285);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.279 0.037 260);
+  --card-foreground: oklch(0.225 0.006 285);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.551 0.141 247.6);
+  --primary: oklch(0.225 0.006 285);
   --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.95 0.03 245);
-  --secondary: oklch(0.955 0.012 250);
-  --secondary-foreground: oklch(0.283 0.068 254.4);
-  --muted: oklch(0.962 0.008 250);
-  --muted-foreground: oklch(0.446 0.043 257.3);
-  --accent: oklch(0.95 0.03 245);
-  --accent-foreground: oklch(0.283 0.068 254.4);
-  --destructive: oklch(0.577 0.245 27.325);
+  --primary-soft: oklch(0.972 0.002 286);
+  --link: oklch(0.12 0.004 285);
+  --secondary: oklch(0.94 0.003 286);
+  --secondary-foreground: oklch(0.225 0.006 285);
+  --muted: oklch(0.972 0.002 286);
+  --muted-foreground: oklch(0.50 0.008 286);
+  --accent: oklch(0.972 0.002 286);
+  --accent-foreground: oklch(0.225 0.006 285);
+  --destructive: oklch(0.500 0.182 29.5);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.92 0.012 252);
-  --input: oklch(0.9 0.014 252);
-  --ring: oklch(0.551 0.141 247.6);
-  --navy: oklch(0.283 0.068 254.4);
+  --border: oklch(0.922 0.003 286);
+  --input: oklch(0.86 0.005 286);
+  --ring: oklch(0.225 0.006 285);
+  --navy: oklch(0.225 0.006 285);
   --navy-foreground: oklch(0.984 0.003 247.9);
-  --navy-muted: oklch(0.82 0.03 250);
-  --overlay: oklch(0.283 0.068 254.4 / 0.38);
-  --popup: oklch(1 0 0 / 0.72);
-  --brand-green: oklch(0.76 0.174 129.8);
-  --brand-green-soft: oklch(0.955 0.06 129);
-  --brand-green-ink: oklch(0.42 0.11 133);
+  --navy-muted: oklch(0.80 0.006 286);
+  --overlay: oklch(0.225 0.006 285 / 0.4);
+  --popup: oklch(1 0 0);
+  --brand-green: oklch(0.80 0.16 155);
+  --brand-green-soft: oklch(0.95 0.05 160);
+  --brand-green-ink: oklch(0.42 0.10 158);
   --warn-soft: oklch(0.955 0.05 75);
   --warn-ink: oklch(0.45 0.11 55);
-  --shadow-soft-value:
-    0 1px 2px oklch(0.283 0.068 254.4 / 0.05), 0 8px 24px -12px oklch(0.283 0.068 254.4 / 0.14);
-  --shadow-lift-value:
-    0 2px 4px oklch(0.283 0.068 254.4 / 0.06), 0 20px 40px -16px oklch(0.283 0.068 254.4 / 0.24);
-  --chart-1: oklch(0.551 0.141 247.6);
-  --chart-2: oklch(0.76 0.174 129.8);
-  --chart-3: oklch(0.283 0.068 254.4);
+  /* Finishes: each kind of competition and section owns one, on its tiles, posters and drawings. */
+  --finish-sun: oklch(0.88 0.165 92);
+  --finish-sun-soft: oklch(0.955 0.045 92);
+  --finish-tangerine: oklch(0.775 0.155 55);
+  --finish-tangerine-soft: oklch(0.955 0.042 55);
+  --finish-pink: oklch(0.8 0.125 356);
+  --finish-pink-soft: oklch(0.955 0.034 356);
+  --finish-lilac: oklch(0.79 0.11 296);
+  --finish-lilac-soft: oklch(0.955 0.03 296);
+  --finish-sky: oklch(0.8 0.115 235);
+  --finish-sky-soft: oklch(0.955 0.031 235);
+  --finish-mint: oklch(0.85 0.13 162);
+  --finish-mint-soft: oklch(0.955 0.035 162);
+  /* Cards sit flat. Only what floats, such as a menu or a dialog, gets a shadow. */
+  --shadow-soft-value: 0 0 transparent;
+  --shadow-lift-value: 0 12px 40px oklch(0.225 0.006 285 / 0.14);
+  --chart-1: oklch(0.56 0.19 252);
+  --chart-2: oklch(0.80 0.16 155);
+  --chart-3: oklch(0.225 0.006 285);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.279 0.037 260);
-  --sidebar-primary: oklch(0.551 0.141 247.6);
+  --sidebar: oklch(0.985 0.001 286);
+  --sidebar-foreground: oklch(0.225 0.006 285);
+  --sidebar-primary: oklch(0.225 0.006 285);
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.95 0.03 245);
-  --sidebar-accent-foreground: oklch(0.283 0.068 254.4);
-  --sidebar-border: oklch(0.92 0.012 252);
-  --sidebar-ring: oklch(0.551 0.141 247.6);
+  --sidebar-accent: oklch(0.972 0.002 286);
+  --sidebar-accent-foreground: oklch(0.225 0.006 285);
+  --sidebar-border: oklch(0.922 0.003 286);
+  --sidebar-ring: oklch(0.225 0.006 285);
   --plyr-color-main: var(--primary);
+  /* Motion: the only times and curves the site uses. */
+  --motion-press: 100ms;
+  --motion-quick: 180ms;
+  --motion-base: 240ms;
+  --motion-large: 320ms;
 }
 
 .dark {
@@ -178,7 +249,8 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
   --overlay: oklch(0.129 0.042 264.695 / 0.48);
-  --popup: oklch(0.208 0.042 265.755 / 0.72);
+  --popup: oklch(0.208 0.042 265.755);
+  --link: oklch(0.8 0.09 245);
 }
 
 @layer base {
@@ -200,11 +272,15 @@
   }
 
   body {
+    accent-color: var(--color-primary);
     min-height: 100dvh;
     overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    letter-spacing: var(--text-base--letter-spacing);
     -webkit-font-smoothing: antialiased;
     text-size-adjust: 100%;
     overflow-wrap: break-word;
@@ -228,7 +304,7 @@
   textarea,
   select {
     min-height: 2.75rem;
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
 
   @media (min-width: 1024px) and (pointer: fine) {
@@ -236,7 +312,7 @@
     textarea,
     select {
       min-height: 2.25rem;
-      font-size: 0.875rem;
+      font-size: var(--text-sm);
     }
   }
 
@@ -244,7 +320,7 @@
     input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
     textarea,
     select {
-      font-size: 1rem;
+      font-size: var(--text-base);
     }
   }
 
@@ -253,24 +329,18 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.018em;
   }
 }
 
-/* Card that lifts gently on hover; stays still for reduced motion. */
+/* Card whose picture grows a little inside its frame on hover. The card itself stays still. */
 @utility card-hover {
-  transition:
-    transform 200ms ease,
-    box-shadow 200ms ease,
-    border-color 200ms ease;
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lift-value);
+  & img {
+    transition: scale 300ms var(--ease-standard);
   }
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-    &:hover {
-      transform: none;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover img {
+      scale: 1.02;
     }
   }
 }
@@ -279,10 +349,7 @@
   width: 100%;
   max-width: 76rem;
   margin-inline: auto;
-  padding-inline: max(0.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
-  @media (min-width: 640px) {
-    padding-inline: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
-  }
+  padding-inline: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
   @media (min-width: 1024px) {
     padding-inline: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
@@ -300,24 +367,73 @@
     flex-shrink: 0;
     scroll-snap-align: start;
   }
+  --fade-start: 0rem;
+  --fade-end: 0rem;
+  &.fade-before {
+    --fade-start: 2.5rem;
+  }
+  &.fade-after {
+    --fade-end: 2.5rem;
+  }
+  &.fade-before,
+  &.fade-after {
+    mask-image: linear-gradient(to right, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+  }
 }
 
+/* One line of small buttons. `ChipRow` adds the fades and the arrows. */
 @utility chip-row {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 0.25rem;
   scrollbar-width: none;
-  -ms-overflow-style: none;
+  /* Room for the focus ring, which the scrolling box would cut off. */
+  margin: -0.25rem;
+  padding: 0.25rem;
+  scroll-padding-inline: 4rem;
+  --fade-start: 0rem;
+  --fade-end: 0rem;
   & > * {
     flex-shrink: 0;
   }
-  @media (min-width: 640px) {
-    flex-wrap: wrap;
-    overflow-x: visible;
+  &.fade-before {
+    --fade-start: 5rem;
   }
+  &.fade-after {
+    --fade-end: 5rem;
+  }
+  &.fade-before,
+  &.fade-after {
+    mask-image: linear-gradient(to right, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+  }
+}
+
+/* The browser's own arrow sits hard against the edge, so lists draw theirs. Outside a layer, to win over padding classes. */
+select:not([multiple], [size]) {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  background-repeat: no-repeat;
+}
+
+@layer base {
+  /* Ticks and round choices are one size and one colour everywhere. */
+  input:is([type="checkbox"], [type="radio"]) {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+  }
+}
+
+/* A box with a mistake in it says so by its edge too, not only by the words below. */
+:is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--destructive);
 }
 
 .chip-row::-webkit-scrollbar {
@@ -367,6 +483,40 @@
   animation-play-state: paused;
 }
 
+@keyframes navigation-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 0.9 1;
+  }
+}
+
+/* Waits 200ms, so a quick page change shows nothing. */
+.navigation-progress {
+  scale: 0 1;
+  animation: navigation-progress 6s cubic-bezier(0.1, 0.7, 0.2, 1) 200ms forwards;
+}
+
+@keyframes draw-once {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.draw-once {
+  stroke-dasharray: 1;
+  animation: draw-once var(--motion-large) var(--ease-enter) both;
+}
+
+.draw-second {
+  animation-duration: var(--motion-quick);
+  animation-delay: var(--motion-large);
+}
+
 @keyframes home-swap {
   from {
     opacity: 0;
@@ -411,7 +561,19 @@
     animation: none;
   }
 
-  .home-swap {
+  .home-swap,
+  .draw-once {
     animation: none;
+  }
+
+  /* Pop-ups fade in place instead of sliding. */
+  [role="dialog"],
+  [role="alertdialog"] {
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-opacity: 0 !important;
+    --tw-exit-opacity: 0 !important;
   }
 }

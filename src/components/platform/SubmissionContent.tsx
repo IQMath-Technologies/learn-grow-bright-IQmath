@@ -18,7 +18,7 @@ export function SubmissionContent({ submission }: { submission: SubmissionView }
         <ul className="space-y-1">
           {submission.links.map((link) => (
             <li key={link}>
-              <a href={link} target="_blank" rel="noopener noreferrer nofollow" className="break-all text-primary underline">
+              <a href={link} target="_blank" rel="noopener noreferrer nofollow" className="break-all text-navy underline underline-offset-4">
                 {link}
               </a>
             </li>
@@ -26,7 +26,7 @@ export function SubmissionContent({ submission }: { submission: SubmissionView }
         </ul>
       ) : null}
       {submission.file ? (
-        <a href={submission.file.url} className="inline-flex min-h-11 items-center break-all text-primary underline">
+        <a href={submission.file.url} className="inline-flex min-h-11 items-center break-all text-navy underline underline-offset-4">
           {submission.file.name} ({fileSize(submission.file.sizeBytes)})
         </a>
       ) : null}

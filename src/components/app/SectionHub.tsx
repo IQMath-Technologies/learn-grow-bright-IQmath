@@ -1,114 +1,66 @@
-import { ArrowRight } from "lucide-react";
-
 import { OpportunityCard } from "@/components/app/OpportunityCard";
 import { AppLink } from "@/components/common/AppLink";
-import { HomePhoto } from "@/components/common/HomePhoto";
-import { appCatalogPath } from "@/lib/app-path";
-import type { AreaId, CatalogItem } from "@/lib/catalog";
+import { PageTitle } from "@/components/common/PageTitle";
+import { SectionHeading } from "@/components/common/SectionHeading";
+import { SampleLabel } from "@/components/common/SampleLabel";
+import type { AreaId } from "@/lib/catalog";
 import { useCatalog } from "@/lib/catalog-context";
-import { itemsForHref, openItems } from "@/lib/catalog-index";
+import { openItems } from "@/lib/catalog-index";
+import { finishFor } from "@/lib/finishes";
+import { artForHref } from "@/lib/item-images";
 import { useSession } from "@/lib/session";
-import { imageForHref } from "@/lib/item-images";
-import { areas, workspaceTitle } from "@/lib/site-data";
+import { areas, menuHref, siteMenu } from "@/lib/site-data";
+import { cn } from "@/lib/utils";
 
 export function SectionHub({ areaId }: { areaId: AreaId }) {
   const area = areas.find((entry) => entry.id === areaId);
+  const group = siteMenu.find((entry) => entry.area === areaId);
   const { user } = useSession();
   const { items: catalogItems } = useCatalog();
-  if (!area) return null;
-  const areaTitle = user ? (workspaceTitle(area.id) ?? area.title) : area.title;
+  if (!area || !group) return null;
 
+  // The strip on top already says it when the whole area is still being built.
+  const allSample = group.links.every((link) => link.sample);
   const items = catalogItems.filter((item) => item.area === areaId);
-  const featured = items.filter((item) => item.featured).slice(0, 6);
-  const open = openItems(items).slice(0, 6);
+  const shown = [...new Set([...items.filter((item) => item.featured), ...openItems(items)])].slice(0, 12);
 
   return (
-    <div className="bg-card pb-4 lg:bg-background lg:pb-4">
-      <div className="container-page space-y-4 py-2 sm:py-3">
-        <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
-          <div className="grid items-stretch lg:grid-cols-[minmax(0,1fr)_16rem]">
-            <div className="px-4 py-3">
-              <p className="text-sm font-semibold text-primary">{areaTitle}</p>
-              <h1 className="mt-1 font-display text-2xl font-extrabold text-navy sm:text-3xl">{area.tagline}</h1>
-              <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{area.description}</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Browse every listing in this area as a guest. Sign in when you want to enroll, register, practise or book.
-              </p>
+    <div className="pb-12">
+      <PageTitle title={group.title} description={area.description} art={artForHref(area.href)} />
+      <div className="container-page space-y-8 pt-6 lg:space-y-12 lg:pt-8">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:has-[>:nth-child(4):last-child]:grid-cols-4 xl:grid-cols-5">
+          {group.links.map((link) => (
+            <li
+              key={link.href}
+              className={cn("group/tile card-hover relative flex flex-col items-start rounded-3xl p-5 max-md:last:odd:col-span-2 max-md:last:odd:flex-row max-md:last:odd:items-center max-md:last:odd:justify-between", finishFor(artForHref(menuHref(link.href, false)), "soft"))}
+            >
+              <h2 className="mb-2 leading-tight font-semibold text-navy sm:text-xl">
+                <AppLink href={menuHref(link.href, Boolean(user))} className="after:absolute after:inset-0">
+                  {link.name}
+                </AppLink>
+              </h2>
+              {link.sample && !allSample ? <SampleLabel /> : null}
+              <img
+                src={artForHref(menuHref(link.href, false))}
+                alt=""
+                width={600}
+                height={600}
+                className="mx-auto mt-auto aspect-square w-full max-w-52 object-contain pt-3 max-md:group-odd/tile:group-last/tile:m-0 max-md:group-odd/tile:group-last/tile:w-2/5 max-md:group-odd/tile:group-last/tile:pt-0"
+              />
+            </li>
+          ))}
+        </ul>
+        {shown.length > 0 ? (
+          <section>
+            <SectionHeading title="Featured and open now" />
+            <div className="mt-4 grid gap-4 lg:mt-6 lg:gap-5 xl:grid-cols-2">
+              {shown.map((item) => (
+                <OpportunityCard key={item.id} item={item} />
+              ))}
             </div>
-            <div className="relative h-24 overflow-hidden lg:h-32">
-              <HomePhoto src={area.image} alt={`${areaTitle} on IQmath`} className="absolute inset-0" />
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="font-display text-xl font-bold text-navy">Browse {areaTitle}</h2>
-          <div className="mt-3 grid items-start gap-3 md:grid-cols-2">
-            {area.items.map((entry) => {
-              const sectionItems = itemsForHref(entry.href);
-              const preview = sectionItems.slice(0, 2);
-              const itemName = user ? (workspaceTitle(entry.href.replace(/^\//, "")) ?? entry.name) : entry.name;
-              return (
-                <article key={entry.href} className="rounded-2xl border border-border bg-card p-3 shadow-soft">
-                  <div className="flex items-start gap-3">
-                    <div className="relative size-14 shrink-0 overflow-hidden rounded-xl">
-                      <HomePhoto src={imageForHref(entry.href)} alt="" className="absolute inset-0" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="font-display text-lg font-bold text-navy">{itemName}</h3>
-                        <AppLink
-                          href={user ? appCatalogPath(entry.href) : entry.href}
-                          className="flex items-center gap-1 text-sm font-semibold text-primary"
-                        >
-                          Open {itemName}
-                          <ArrowRight className="size-4" aria-hidden="true" />
-                        </AppLink>
-                      </div>
-                    </div>
-                  </div>
-                  {preview.length > 0 ? (
-                    <div className="mt-3 grid gap-2">
-                      {preview.map((item) => (
-                        <OpportunityCard key={item.id} item={item} variant="compact" />
-                      ))}
-                    </div>
-                  ) : null}
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        {featured.length > 0 ? <HubRow title="Featured" items={featured} /> : null}
-        {area.items[0] ? (
-          <HubRow title="Open now" items={open} href={user ? appCatalogPath(area.items[0].href) : area.items[0].href} />
+          </section>
         ) : null}
       </div>
     </div>
-  );
-}
-
-function HubRow({ title, items, href }: { title: string; items: CatalogItem[]; href?: string }) {
-  if (items.length === 0) return null;
-  return (
-    <section>
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="h-5 w-1 rounded-full bg-primary" />
-          <h2 className="font-display text-xl font-bold text-navy">{title}</h2>
-        </div>
-        {href ? (
-          <AppLink href={href} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">
-            View listings
-          </AppLink>
-        ) : null}
-      </div>
-      <div className="grid items-start gap-2 sm:grid-cols-2">
-        {items.map((item) => (
-          <OpportunityCard key={item.id} item={item} variant="compact" />
-        ))}
-      </div>
-    </section>
   );
 }

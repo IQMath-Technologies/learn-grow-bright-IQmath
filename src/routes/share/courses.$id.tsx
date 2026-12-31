@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { ItemPlaceholder } from "@/components/common/Placeholders";
 import { CourseDetailsPanel } from "@/components/learn/CourseDetailsPanel";
 import { CourseGuidePanel } from "@/components/learn/CourseGuidePanel";
 import { useCatalog } from "@/lib/catalog-context";
@@ -7,6 +8,7 @@ import { managedCatalog } from "@/lib/catalog-store";
 import { courseGuideFor } from "@/lib/course-guide";
 import { lessonsForCourse } from "@/lib/course-lessons";
 import { courseMeta, readLms } from "@/lib/lms-store";
+import { priceText } from "@/lib/plans";
 
 export const Route = createFileRoute("/share/courses/$id")({
   head: () => ({ meta: [{ title: "Course | IQmath Technologies" }] }),
@@ -20,12 +22,12 @@ function ShareCoursePage() {
   const meta = courseMeta(id);
   const published = item ? !overrides.hidden.includes(item.id) && meta.published : false;
 
-  if (!ready) return <p className="container-page py-16 text-sm text-muted-foreground">Loading course…</p>;
+  if (!ready) return <ItemPlaceholder />;
   if (!item || !published) {
     return (
       <div className="container-page py-16">
-        <h1 className="font-display text-2xl font-bold text-navy">404</h1>
-        <p className="mt-2 text-sm text-muted-foreground">This course is not published.</p>
+        <h1 className="text-3xl font-semibold text-navy lg:text-4xl">Course not available</h1>
+        <p className="mt-3 text-muted-foreground">This course is not published.</p>
       </div>
     );
   }
@@ -35,13 +37,13 @@ function ShareCoursePage() {
   const challenges = readLms().challenges.filter((entry) => entry.courseId === item.id);
 
   return (
-    <div className="container-page space-y-4 py-8">
+    <div className="container-page space-y-8 py-8 lg:space-y-12 lg:py-12">
       <div>
-        <p className="text-sm font-semibold text-primary">Course</p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-navy">{item.title}</h1>
-        <p className="mt-3 text-sm font-semibold text-navy">{item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}</p>
+        <h1 className="text-3xl font-semibold text-balance text-navy lg:text-4xl">{item.title}</h1>
+        <p className="mt-3 max-w-[36rem] text-pretty text-muted-foreground lg:text-lg">{item.summary}</p>
+        <p className="mt-4 text-lg font-semibold text-navy">{priceText(item.priceInr)}</p>
         {meta.courseType === "coding" ? (
-          <p className="mt-6 text-sm text-muted-foreground">{challenges.length} coding problems · locked</p>
+          <p className="mt-1 text-muted-foreground">{challenges.length} coding problems, locked until you enroll</p>
         ) : null}
       </div>
       <CourseDetailsPanel item={item} />

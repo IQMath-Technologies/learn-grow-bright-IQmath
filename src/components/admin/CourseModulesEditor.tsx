@@ -25,13 +25,13 @@ export function CourseModulesEditor({
 }) {
   return (
     <section className="space-y-3">
-      <h3 className="font-semibold text-navy">Modules</h3>
+      <h3 className="text-lg font-semibold text-navy">Modules</h3>
       <p className="text-sm text-muted-foreground">
         Each module holds topics and subtopics with explanations, recorded sessions, and quizzes. Saving this structure
         also updates the Modules tab learners use to watch recorded sessions.
       </p>
       {modules.map((module, moduleIndex) => (
-        <div key={module.id} className="space-y-2 rounded-xl border border-border p-3">
+        <div key={module.id} className="space-y-2 rounded-xl border border-border p-4">
           <AdminField label="Module title">
             <Input
               value={module.title}

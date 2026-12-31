@@ -1,4 +1,5 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { toast } from "sonner";
 
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Moment } from "@/components/platform/Moment";
@@ -24,7 +25,9 @@ function ContactMessagesPage() {
 
   const setHandled = async (messageId: string, handled: boolean) => {
     const result = await run(setMessageHandledFn({ data: { messageId, handled } }));
-    if (result.ok) await router.invalidate();
+    if (!result.ok) return;
+    if (handled) toast("Marked as handled.", { action: { label: "Undo", onClick: () => void setHandled(messageId, false) } });
+    await router.invalidate();
   };
 
   return (
@@ -33,13 +36,13 @@ function ContactMessagesPage() {
       {messages.length === 0 ? <p className="text-muted-foreground">No messages yet.</p> : null}
       <ul className="space-y-3">
         {messages.map((message) => (
-          <li key={message.id} className="rounded-2xl border border-border bg-card p-4">
+          <li key={message.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-bold text-navy">{message.topic}</p>
+              <p className="font-semibold text-navy">{message.topic}</p>
               {message.handled ? <StatusBadge tone="quiet">Handled</StatusBadge> : <StatusBadge tone="warn">New</StatusBadge>}
             </div>
             <p className="text-sm break-words text-muted-foreground">
-              {message.name}, {message.email} · <Moment at={message.createdAt} />
+              {message.name}, {message.email}, <Moment at={message.createdAt} />
             </p>
             <p className="mt-3 whitespace-pre-line">{message.message}</p>
             <div className="mt-3 flex flex-wrap gap-2">

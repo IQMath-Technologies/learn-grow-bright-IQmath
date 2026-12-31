@@ -1,9 +1,9 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { FormPage } from "@/components/common/FormPage";
 import { Field, selectClass } from "@/components/platform/Field";
 import { Problem } from "@/components/platform/Notice";
-import { AccountPage, Panel } from "@/components/platform/PageShell";
 import { useAction } from "@/components/platform/use-action";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,8 +37,7 @@ function NewCompetitionPage() {
   };
 
   return (
-    <AccountPage back={{ href: "/organise", label: "Organise" }} title="New competition" intro="This starts a private draft. Nobody sees it until you publish.">
-      <Panel className="max-w-2xl">
+    <FormPage back={{ href: "/organise", label: "Organise" }} title="New competition" intro="This starts a private draft. Nobody sees it until you publish.">
         <form
           noValidate
           className="space-y-5"
@@ -80,11 +79,10 @@ function NewCompetitionPage() {
             </Field>
           ) : null}
           <Problem message={problem} />
-          <Button type="submit" disabled={pending}>
-            {pending ? "Creating…" : "Create draft"}
+          <Button type="submit" size="xl" className="w-full sm:w-auto" pending={pending}>
+            Create draft
           </Button>
         </form>
-      </Panel>
-    </AccountPage>
+    </FormPage>
   );
 }

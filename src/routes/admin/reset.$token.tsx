@@ -23,7 +23,7 @@ function AdminResetCompletePage() {
   return (
     <div className="container-page flex min-h-[70vh] items-center justify-center py-12">
       <form
-        className="w-full max-w-md rounded-3xl border border-border bg-card p-6 shadow-soft"
+        className="w-full max-w-md rounded-3xl border border-border bg-card p-6"
         onSubmit={(event) => {
           event.preventDefault();
           if (password !== confirm) {
@@ -42,22 +42,22 @@ function AdminResetCompletePage() {
           });
         }}
       >
-        <h1 className="font-display text-2xl font-bold text-navy">Set a new admin password</h1>
-        <p className="mt-2 text-sm text-muted-foreground">This reset link can be used once and expires after 30 minutes.</p>
-        <label className="mt-5 block text-sm">
+        <h1 className="text-3xl font-semibold text-balance text-navy">Set a new admin password</h1>
+        <p className="mt-2 text-muted-foreground">This reset link can be used once and expires after 30 minutes.</p>
+        <label className="mt-5 block text-sm font-medium text-navy">
           New password
           <Input
-            className="mt-1"
+            className="mt-1.5 font-normal"
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
           />
         </label>
-        <label className="mt-4 block text-sm">
+        <label className="mt-4 block text-sm font-medium text-navy">
           Confirm password
           <Input
-            className="mt-1"
+            className="mt-1.5 font-normal"
             type="password"
             value={confirm}
             onChange={(event) => setConfirm(event.target.value)}
@@ -65,11 +65,11 @@ function AdminResetCompletePage() {
           />
         </label>
         {error ? <p className="mt-3 text-sm text-destructive">{error}</p> : null}
-        <Button type="submit" className="mt-5 w-full rounded-full" disabled={pending}>
-          {pending ? "Please wait…" : "Save password"}
+        <Button type="submit" size="xl" className="mt-6 w-full" pending={pending}>
+          Save password
         </Button>
         <p className="mt-4 text-center text-sm">
-          <AppLink href="/admin/login" className="font-medium text-primary">
+          <AppLink href="/admin/login" className="font-medium text-navy underline underline-offset-4">
             Back to admin login
           </AppLink>
         </p>

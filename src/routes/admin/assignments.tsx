@@ -35,13 +35,13 @@ function AssignmentsPage() {
       ) : (
         <ul className="space-y-3">
           {rows.map((row) => (
-            <li key={row.id} className="rounded-2xl border border-border bg-card p-4">
+            <li key={row.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
               <p className="font-semibold text-navy">{row.lessonTitle}</p>
               <p className="text-sm text-muted-foreground">
-                {row.studentName} · {row.fileName || "No file"} · {row.status}
+                {row.studentName}, {row.fileName || "No file"}, {row.status}
               </p>
               {row.link ? (
-                <a href={row.link} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary">
+                <a href={row.link} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-navy underline underline-offset-4">
                   Open link
                 </a>
               ) : null}

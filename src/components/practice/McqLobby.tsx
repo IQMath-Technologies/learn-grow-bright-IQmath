@@ -35,7 +35,7 @@ export function ComfortStep({
         </div>
       </header>
       <div className="container-page flex flex-1 flex-col items-center justify-center py-10">
-        <h1 className="text-center font-display text-2xl font-extrabold text-navy sm:text-4xl">
+        <h1 className="text-center text-3xl font-semibold text-balance text-navy lg:text-4xl">
           How comfortable are you with this topic?
         </h1>
         <p className="mt-2 max-w-xl text-center text-sm text-muted-foreground">
@@ -51,19 +51,19 @@ export function ComfortStep({
                 type="button"
                 disabled={locked}
                 onClick={() => onLevel(entry.id)}
-                className={`relative rounded-2xl border bg-card p-4 text-left shadow-soft ${
+                className={`relative rounded-2xl border bg-card p-4 text-left ${
                   selected ? "border-primary ring-2 ring-primary/30" : "border-border"
                 } ${locked ? "opacity-60" : ""}`}
               >
                 {entry.pro ? (
-                  <span className="absolute top-2 right-2 rounded-full bg-navy px-2 py-0.5 text-[10px] font-semibold text-navy-foreground">
+                  <span className="absolute top-2 right-2 rounded-full bg-navy px-2 py-0.5 text-xs font-semibold text-navy-foreground">
                     pro
                   </span>
                 ) : null}
                 <div className="relative">
                   <LevelBars />
                   {locked ? (
-                    <Lock className="absolute top-1 right-0 size-5 text-primary" aria-hidden="true" />
+                    <Lock className="absolute right-0 -bottom-1 size-5 text-primary" aria-hidden="true" />
                   ) : null}
                 </div>
                 <p className="mt-3 font-semibold text-navy">{entry.title}</p>
@@ -79,7 +79,7 @@ export function ComfortStep({
           <Button type="button" variant="ghost" onClick={onBack}>
             Back
           </Button>
-          <Button type="button" className="rounded-full px-8" onClick={onNext}>
+          <Button type="button" size="xl" onClick={onNext}>
             Next
           </Button>
         </div>
@@ -126,8 +126,8 @@ export function GuidelinesStep({
       </header>
       <div className="container-page grid gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <section>
-          <p className="text-xs font-semibold tracking-wide text-primary uppercase">Assessment</p>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-navy sm:text-4xl">{title}</h1>
+          <p className="text-sm font-medium text-muted-foreground">Assessment</p>
+          <h1 className="mt-2 text-3xl font-semibold text-balance text-navy lg:text-4xl">{title}</h1>
           <p className="mt-3 text-lg text-navy">Good luck, {learnerName}!</p>
           <p className="mt-6 text-sm font-semibold text-muted-foreground">Overview</p>
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -137,17 +137,17 @@ export function GuidelinesStep({
             <Stat label="Marks" value={marks.toFixed(2)} />
           </div>
           <p className="mt-6 text-sm font-semibold text-navy">Section (1)</p>
-          <div className="mt-2 rounded-2xl border border-border bg-card p-4 shadow-soft">
+          <div className="mt-2 rounded-2xl border border-border bg-card p-5">
             <p className="font-semibold text-navy">{title} MCQ</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {questions} sample questions · {minutes} minutes
+              {questions} sample questions, {minutes} minutes
             </p>
           </div>
           <Button type="button" variant="ghost" className="mt-6" onClick={onBack}>
             Back
           </Button>
         </section>
-        <aside className="rounded-2xl border border-border bg-card p-4 shadow-soft">
+        <aside className="rounded-2xl border border-border bg-card p-5">
           <Accordion type="single" collapsible defaultValue="instructions">
             {guidelineSections.map((section) => (
               <AccordionItem key={section.id} value={section.id}>
@@ -164,7 +164,7 @@ export function GuidelinesStep({
           </Accordion>
           <div className="mt-4 flex items-center justify-between gap-3">
             <p className="text-sm text-muted-foreground">Click Start to begin the assessment.</p>
-            <Button type="button" className="rounded-full px-6" onClick={onStart}>
+            <Button type="button" size="xl" onClick={onStart}>
               Start
             </Button>
           </div>
@@ -176,9 +176,9 @@ export function GuidelinesStep({
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 text-center shadow-soft">
+    <div className="rounded-2xl border border-border bg-card p-4 text-center">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-1 font-display text-xl font-bold text-navy">{value}</p>
+      <p className="mt-1 text-xl font-semibold text-navy">{value}</p>
     </div>
   );
 }
@@ -223,11 +223,11 @@ export function ChecksStep({
       </header>
       <div className="container-page grid gap-6 py-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
         <aside>
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Checks</p>
+          <p className="text-xs font-medium text-muted-foreground">Checks</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li className={`flex items-center gap-2 ${phoneReady ? "font-semibold text-brand-green-ink" : "text-navy"}`}>
               {phoneReady ? <CheckCircle2 className="size-4" aria-hidden="true" /> : <Circle className="size-4" aria-hidden="true" />}
-              Disable Mobile Phone
+              Phone away
             </li>
             <li
               className={`flex items-center gap-2 ${
@@ -239,7 +239,7 @@ export function ChecksStep({
               ) : (
                 <Monitor className="size-4" aria-hidden="true" />
               )}
-              Full Screen
+              Full screen
             </li>
             <li
               className={`flex items-center gap-2 ${
@@ -256,37 +256,37 @@ export function ChecksStep({
           </ul>
         </aside>
         <section>
-          <h1 className="font-display text-3xl font-extrabold text-navy">Full-Screen and Camera</h1>
-          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+          <h1 className="text-3xl font-semibold text-balance text-navy lg:text-4xl">Full screen and camera</h1>
+          <p className="mt-2 max-w-xl text-pretty text-muted-foreground">
             Keep this sample assessment in full screen and leave the camera on so your face stays visible.
           </p>
-          <label className="mt-6 flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
+          <label className="mt-6 flex items-start gap-3 rounded-2xl border border-border bg-card p-5">
             <input
               type="checkbox"
-              className="mt-1"
+              className="mt-0.5 size-5 shrink-0"
               checked={phoneReady}
               onChange={(event) => onPhoneReady(event.target.checked)}
             />
             <span className="text-sm text-navy">I will keep phones and extra devices away during this attempt.</span>
           </label>
-          <div className="mt-4 rounded-2xl border border-dashed border-border bg-card p-5">
+          <div className="mt-4 rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-muted px-4 py-3">
               <p className="text-sm text-muted-foreground">
-                {fullscreenReady ? "Full screen mode is on." : "Full screen mode access..."}
+                {fullscreenReady ? "Full screen mode is on." : "Full screen is off."}
               </p>
               <Button type="button" className="rounded-full" onClick={onForceFullscreen}>
-                Force Full Screen
+                Turn on full screen
               </Button>
             </div>
             <div className="mt-6 flex flex-col items-center py-8 text-center">
               <Monitor className="size-10 text-primary" aria-hidden="true" />
-              <p className="mt-3 text-sm text-navy">Allow full screen mode access to proceed</p>
+              <p className="mt-3 text-sm text-navy">Turn on full screen to continue</p>
               {fullscreenNote ? <p className="mt-2 text-sm text-muted-foreground">{fullscreenNote}</p> : null}
             </div>
           </div>
-          <div className="mt-4 rounded-2xl border border-dashed border-border bg-card p-5">
+          <div className="mt-4 rounded-2xl border border-border bg-card p-5 lg:p-6">
             <p className="text-sm text-muted-foreground">
-              {cameraReady ? "Camera is on." : allowWithoutCamera ? "Camera is off." : "Allow camera access to proceed"}
+              {cameraReady ? "Camera is on." : allowWithoutCamera ? "Camera is off." : "Allow the camera to continue"}
             </p>
             <div className="mt-4 max-w-sm">
               <CameraPreview onReady={onCameraReady} />
@@ -299,7 +299,7 @@ export function ChecksStep({
             </Button>
             <Button
               type="button"
-              className="rounded-full px-6"
+              size="xl"
               disabled={!phoneReady || !fullscreenReady || (!cameraReady && !allowWithoutCamera)}
               onClick={onStart}
             >

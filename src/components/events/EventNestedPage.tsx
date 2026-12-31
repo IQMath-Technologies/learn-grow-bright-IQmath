@@ -1,3 +1,4 @@
+import { ItemPlaceholder } from "@/components/common/Placeholders";
 import { EventRegisterPage } from "@/components/events/EventRegisterPage";
 import { EventSubmitPage } from "@/components/events/EventSubmitPage";
 import { EventTeamPage } from "@/components/events/EventTeamPage";
@@ -18,7 +19,7 @@ export function EventNestedPage({
 }) {
   const { items, ready } = useCatalog();
   if (!ready) {
-    return <p className="container-page py-8 text-sm text-muted-foreground">Loading event…</p>;
+    return <ItemPlaceholder />;
   }
   const item = items.find((entry) => entry.kind === kind && entry.slug === slug);
   if (action === "register") return <EventRegisterPage item={item} surface={surface} />;

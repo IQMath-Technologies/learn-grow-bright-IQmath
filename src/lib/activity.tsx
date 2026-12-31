@@ -7,12 +7,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { toast } from "sonner";
+import { z } from "zod";
 
 import { applyEnrollment } from "@/lib/course-access";
 import { freeLimits, type LimitKey } from "@/lib/limits";
 import { hasPaidPlan } from "@/lib/plans";
 import { useSession } from "@/lib/session";
 import { currentStreak } from "@/lib/student-badges";
+import { takeOver } from "@/lib/use-kept-draft";
 
 export interface Booking {
   id: string;
@@ -258,7 +261,15 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setState(user ? readState(user.id) : emptyState());
+    let mine = user ? readState(user.id) : emptyState();
+    // The item they tried to save before logging in.
+    const wanted = user ? takeOver("save", z.string()) : null;
+    if (user && wanted && !mine.saved.includes(wanted)) {
+      mine = { ...mine, saved: [...mine.saved, wanted] };
+      localStorage.setItem(storageKey(user.id), JSON.stringify(mine));
+      toast.success("Saved for you.");
+    }
+    setState(mine);
     setReady(true);
   }, [user]);
 
@@ -376,10 +387,11 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
             : [...current.saved, id],
         })),
       viewItem: (id) =>
-        commit((current) => ({
-          ...current,
-          recentlyViewed: [id, ...current.recentlyViewed.filter((entry) => entry !== id)].slice(0, 8),
-        })),
+        commit((current) =>
+          current.recentlyViewed[0] === id
+            ? current
+            : { ...current, recentlyViewed: [id, ...current.recentlyViewed.filter((entry) => entry !== id)].slice(0, 8) },
+        ),
       enroll: (id, title) => {
         if (user) applyEnrollment(user.id, id, "paid");
         commit((current) =>

@@ -64,13 +64,13 @@ export function AdminCatalog() {
           <AppLink href="/admin/catalog/new">Add listing</AppLink>
         </Button>
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:grid-cols-3">
         <AdminField label="Search">
           <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search catalog" />
         </AdminField>
         <AdminField label="Area">
           <select
-            className="h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={area}
             onChange={(event) => setArea(event.target.value)}
           >
@@ -84,7 +84,7 @@ export function AdminCatalog() {
         </AdminField>
         <AdminField label="Section">
           <select
-            className="h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={kind}
             onChange={(event) => setKind(event.target.value)}
           >
@@ -149,15 +149,14 @@ function CatalogAreaSection({
   return (
     <section className="space-y-4">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{area.number}</p>
-        <h2 className="font-display text-xl font-bold text-navy">{area.title}</h2>
+        <h2 className="text-xl font-semibold text-navy">{area.title}</h2>
         <p className="text-sm text-muted-foreground">{area.description}</p>
       </div>
       <div className="space-y-4">
         {sections.map((section) => (
-          <section key={section.kind} className="rounded-2xl border border-border bg-card p-4">
+          <section key={section.kind} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-semibold text-navy">{sectionTitle(section.kind)}</h3>
+              <h3 className="text-lg font-semibold text-navy">{sectionTitle(section.kind)}</h3>
               <p className="text-sm text-muted-foreground">
                 {section.listings.length} {section.listings.length === 1 ? "listing" : "listings"}
               </p>
@@ -199,9 +198,9 @@ function CatalogListingCard({
         <div>
           <p className="font-semibold text-navy">{item.title}</p>
           <p className="text-sm text-muted-foreground">
-            {item.status} · {kindAreas[item.kind]}
-            {hidden ? " · hidden" : ""}
-            {item.featured ? " · featured" : ""}
+            {item.status}, {kindAreas[item.kind]}
+            {hidden ? ", hidden" : ""}
+            {item.featured ? ", featured" : ""}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

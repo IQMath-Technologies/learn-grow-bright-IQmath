@@ -1,4 +1,5 @@
 import { ListingPage } from "@/components/app/ListingPage";
+import { ListPlaceholder } from "@/components/common/Placeholders";
 import { EventListing } from "@/components/events/EventListing";
 import { PracticeCatalog } from "@/components/practice/PracticeCatalog";
 import { useCatalog } from "@/lib/catalog-context";
@@ -29,11 +30,7 @@ export function KindListing({
     return <EventListing kind={kind} title={title} description={description} surface={surface} />;
   }
   if (!ready) {
-    return (
-      <p className="container-page py-8 text-sm text-muted-foreground">
-        Loading listings…
-      </p>
-    );
+    return <ListPlaceholder />;
   }
   if (statuses) {
     return (

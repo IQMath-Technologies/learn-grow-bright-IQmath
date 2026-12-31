@@ -35,7 +35,7 @@ interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: "IQmath",
   legalName: "IQmath Technologies",
-  tagline: "Learn, practice and compete in one place",
+  tagline: "Learn, practise and compete in one place",
   logo: {
     src: "/iqmath-logo.png",
     width: 1266,

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { TextPlaceholder } from "@/components/common/Placeholders";
 import { LimitDialog } from "@/components/app/LimitDialog";
 import { ChecksStep, ComfortStep, GuidelinesStep } from "@/components/practice/McqLobby";
 import { GuidelinesOverlay, McqAttempt, McqResult } from "@/components/practice/McqAttempt";
@@ -164,7 +165,7 @@ export function McqAssessment({
   };
 
   if (!ready) {
-    return <p className="container-page py-8 text-sm text-muted-foreground">Loading assessment…</p>;
+    return <TextPlaceholder />;
   }
 
   if (bank.length === 0) {

@@ -2,11 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { RequireAuth } from "@/components/app/RequireAuth";
+import { selectClass } from "@/components/platform/Field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { parseAuthSearch } from "@/lib/auth-path";
 import { usePushPath } from "@/lib/nav";
 import { useSession } from "@/lib/session";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/onboarding")({
   validateSearch: parseAuthSearch,
@@ -32,21 +34,23 @@ function OnboardingForm() {
 
   return (
     <form
-      className="container-page max-w-lg py-8 lg:py-12"
+      className="container-page max-w-lg space-y-5 py-8 lg:py-12"
       onSubmit={(event) => {
         event.preventDefault();
         updateProfile({ college, goals, role, onboarded: true });
         pushPath(next ?? "/dashboard");
       }}
     >
-      <h1 className="font-display text-3xl font-bold text-navy">Tell us about you</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        This helps IQmath show relevant courses, practice and competitions on your dashboard.
-      </p>
-      <label className="mt-4 block text-sm">
+      <div className="pb-2">
+        <h1 className="text-3xl font-semibold text-balance text-navy">Tell us about you</h1>
+        <p className="mt-2 text-pretty text-muted-foreground">
+          This helps IQmath show relevant courses, practice and competitions on your dashboard.
+        </p>
+      </div>
+      <label className="block text-sm font-medium text-navy">
         Role
         <select
-          className="mt-1 h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+          className={cn(selectClass, "mt-1.5 font-normal")}
           value={role}
           onChange={(event) => {
             const value = event.target.value;
@@ -60,15 +64,15 @@ function OnboardingForm() {
           <option value="organizer">Organizer</option>
         </select>
       </label>
-      <label className="mt-4 block text-sm">
+      <label className="block text-sm font-medium text-navy">
         College or company
-        <Input className="mt-1" value={college} onChange={(event) => setCollege(event.target.value)} />
+        <Input className="mt-1.5 font-normal" value={college} onChange={(event) => setCollege(event.target.value)} />
       </label>
-      <label className="mt-4 block text-sm">
+      <label className="block text-sm font-medium text-navy">
         Goals
-        <Input className="mt-1" value={goals} onChange={(event) => setGoals(event.target.value)} />
+        <Input className="mt-1.5 font-normal" value={goals} onChange={(event) => setGoals(event.target.value)} />
       </label>
-      <Button type="submit" className="mt-6">
+      <Button type="submit" size="xl" className="w-full">
         Save and continue
       </Button>
     </form>

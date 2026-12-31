@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { AdminField } from "@/components/admin/AdminField";
+import { selectClass } from "@/components/platform/Field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,8 +9,6 @@ import { kindLabels, type CatalogItem, type Faq, type ListingKind, type ListingS
 import { isAccess, isListingKind, isMode, isStatus, kindAreas, listingKinds } from "@/lib/catalog-store";
 import { isEventKind } from "@/lib/event-kinds";
 import { accessLabels, type Access } from "@/lib/site-data";
-
-const selectClass = "h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm";
 
 function lines(value: string) {
   return value
@@ -69,7 +68,7 @@ export function ListingForm({
 
   return (
     <form
-      className="space-y-3 rounded-2xl border border-border bg-card p-4"
+      className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
       onSubmit={(event) => {
         event.preventDefault();
         const seats = Number(seatsLeft);
@@ -113,7 +112,7 @@ export function ListingForm({
         });
       }}
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <AdminField label={kind === "live-course" ? "Course name" : isEventKind(kind) ? "Event name" : "Title"}>
           <Input value={title} onChange={(event) => setTitle(event.target.value)} required />
         </AdminField>

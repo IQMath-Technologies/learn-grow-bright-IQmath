@@ -32,13 +32,13 @@ function AdminCompetitionsPage() {
         {shown.map((row) => {
           const isPublic = row.status === "published" || row.status === "cancelled";
           return (
-            <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
+            <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-5 lg:p-6">
               <div className="min-w-0">
-                <AppLink href={isPublic ? `/competitions/${row.slug}` : `/admin/review/${row.id}`} className="font-bold text-navy underline-offset-4 hover:underline">
+                <AppLink href={isPublic ? `/competitions/${row.slug}` : `/admin/review/${row.id}`} className="inline-flex min-h-11 items-center font-semibold text-navy underline-offset-4 lg:min-h-0 hover:underline">
                   {row.title}
                 </AppLink>
                 <p className="text-sm text-muted-foreground">
-                  {row.organisationName} · {row.entryCount} {row.entryCount === 1 ? "entry" : "entries"}
+                  {row.organisationName}, {row.entryCount} {row.entryCount === 1 ? "entry" : "entries"}
                 </p>
                 {row.statusReason ? <p className="mt-1 text-sm">Reason: {row.statusReason}</p> : null}
               </div>
@@ -50,6 +50,7 @@ function AdminCompetitionsPage() {
                     title={`Take down ${row.title}?`}
                     description="It disappears from the public site and nobody can register or submit. Participants and the organiser see your reason on their pages. You can restore it later."
                     confirmLabel="Take down"
+                    doneText={`${row.title} was taken down.`}
                     reasonLabel="Reason, shown to the organiser and participants"
                     action={(reason) => setTakedownFn({ data: { competitionId: row.id, removed: true, reason } })}
                     onDone={() => router.invalidate()}
@@ -62,6 +63,7 @@ function AdminCompetitionsPage() {
                     title={`Restore ${row.title}?`}
                     description="It goes back to how it was before the takedown."
                     confirmLabel="Restore"
+                    doneText={`${row.title} is back.`}
                     reasonLabel="Reason, kept on record"
                     action={(reason) => setTakedownFn({ data: { competitionId: row.id, removed: false, reason } })}
                     onDone={() => router.invalidate()}

@@ -2,6 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { RequireAuth } from "@/components/app/RequireAuth";
+import { EmptyState } from "@/components/app/EmptyState";
+import { ItemPlaceholder } from "@/components/common/Placeholders";
 import { AppLink } from "@/components/common/AppLink";
 import { CodingCoursePlayer } from "@/components/coding/CodingCoursePlayer";
 import { useActivity } from "@/lib/activity";
@@ -53,25 +55,27 @@ function CourseLearn() {
 
   const body =
     !ready || !activity.ready || !adminReady || nowMs === null ? (
-      <p className="container-page py-16 text-sm text-muted-foreground">Loading course…</p>
+      <ItemPlaceholder />
     ) : !item || !meta ? (
-      <p className="container-page py-16">Course not found.</p>
+      <div className="container-page py-16">
+        <EmptyState title="Course not found" note="Open a course from the catalog." />
+      </div>
     ) : meta.courseType !== "coding" ? (
-      <p className="container-page py-16 text-sm text-muted-foreground">Opening course modules…</p>
+      <ItemPlaceholder />
     ) : access?.reason === "trial_expired" ? (
       <div className="container-page py-16">
-        <h1 className="font-display text-2xl font-bold text-navy">Trial Expired</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Enroll or upgrade to keep watching this course.</p>
+        <h1 className="text-3xl font-semibold text-navy lg:text-4xl">Your trial has ended</h1>
+        <p className="mt-3 text-muted-foreground">Enroll to keep watching this course.</p>
       </div>
     ) : !access?.canPlay ? (
       <div className="container-page py-16">
-        <h1 className="font-display text-2xl font-bold text-navy">{item.title}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h1 className="text-3xl font-semibold text-navy lg:text-4xl">{item.title}</h1>
+        <p className="mt-3 max-w-[40rem] text-muted-foreground">
           Enroll in this course to open the challenges. Lesson links stay hidden until enrollment.
         </p>
         <AppLink
           href={`/dashboard/catalog/learn/courses/${item.slug}`}
-          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+          className="mt-6 inline-flex min-h-12 items-center rounded-full bg-primary px-6 py-2 font-medium text-primary-foreground"
         >
           Open course to enroll
         </AppLink>

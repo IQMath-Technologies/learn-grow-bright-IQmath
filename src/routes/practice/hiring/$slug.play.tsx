@@ -11,7 +11,7 @@ function HiringPlay() {
   const { slug } = Route.useParams();
   return (
     <RequireAuth>
-      <RedirectTo href={`/dashboard/catalog/practice/hiring/${slug}`} label="Hiring Practice" />
+      <RedirectTo href={`/dashboard/catalog/practice/hiring/${slug}`} label="Placement Prep" />
     </RequireAuth>
   );
 }

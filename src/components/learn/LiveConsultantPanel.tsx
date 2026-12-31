@@ -2,6 +2,9 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { AppLink } from "@/components/common/AppLink";
+import { PersonRow } from "@/components/common/DetailParts";
+import { Field } from "@/components/platform/Field";
+import { ItemSection } from "@/components/practice/ItemPage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -41,29 +44,20 @@ export function LiveConsultantPanel({
 
   return (
     <>
-      <section className="rounded-2xl border border-border bg-card p-4">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-navy">
-          <span className="h-5 w-1 rounded-full bg-primary" />
-          Demo consultant
-        </h2>
-        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start">
-          <img
-            src={consultant.image || "/topics/rohan-mehta.jpg"}
-            alt={consultant.name}
-            className="size-20 shrink-0 rounded-2xl object-cover"
-          />
-          <div className="min-w-0">
-            <p className="font-display text-xl font-bold text-navy">{consultant.name}</p>
-            <p className="mt-1 text-sm font-medium text-primary">{consultant.title}</p>
-            <p className="mt-2 text-sm text-muted-foreground">{consultant.bio}</p>
-            <p className="mt-2 text-sm text-navy">{consultant.email}</p>
-            <p className="text-sm text-navy">{consultant.phone}</p>
-          </div>
-        </div>
-      </section>
+      <ItemSection title="Demo consultant">
+        <PersonRow
+          image={consultant.image || "/topics/rohan-mehta.jpg"}
+          name={consultant.name}
+          role={consultant.title}
+        >
+          <p>{consultant.bio}</p>
+          <p className="mt-2 text-navy">{consultant.email}</p>
+          <p className="text-navy">{consultant.phone}</p>
+        </PersonRow>
+      </ItemSection>
 
       <form
-        className="rounded-2xl border border-border bg-card p-4"
+        className="max-w-[34rem] space-y-5"
         onSubmit={(event) => {
           event.preventDefault();
           addInboxItem({
@@ -81,43 +75,63 @@ export function LiveConsultantPanel({
           toast.success(`Information request sent to ${consultant.name}.`);
         }}
       >
-        <h2 className="text-lg font-bold text-navy">Send information</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Ask the consultant for timings, fees, author details or the session plan.
-        </p>
-        <label className="mt-4 block text-sm">
-          Name
-          <Input className="mt-1" value={infoName} onChange={(event) => setInfoName(event.target.value)} required />
-        </label>
-        <label className="mt-4 block text-sm">
-          Email
-          <Input
-            className="mt-1"
-            type="email"
-            value={infoEmail}
-            onChange={(event) => setInfoEmail(event.target.value)}
-            required
-          />
-        </label>
-        <label className="mt-4 block text-sm">
-          Phone
-          <Input className="mt-1" value={infoPhone} onChange={(event) => setInfoPhone(event.target.value)} />
-        </label>
-        <label className="mt-4 block text-sm">
-          Question
-          <Textarea className="mt-1" value={infoMessage} onChange={(event) => setInfoMessage(event.target.value)} required />
-        </label>
-        <Button type="submit" className="mt-4 rounded-full">
+        <div>
+          <h2 className="text-2xl font-semibold text-navy">Send information</h2>
+          <p className="mt-1 text-pretty text-muted-foreground">
+            Ask the consultant for timings, fees, author details or the session plan.
+          </p>
+        </div>
+        <Field label="Name">
+          {(control) => (
+            <Input
+              {...control}
+              value={infoName}
+              onChange={(event) => setInfoName(event.target.value)}
+              required
+            />
+          )}
+        </Field>
+        <Field label="Email">
+          {(control) => (
+            <Input
+              {...control}
+              type="email"
+              value={infoEmail}
+              onChange={(event) => setInfoEmail(event.target.value)}
+              required
+            />
+          )}
+        </Field>
+        <Field label="Phone" optional>
+          {(control) => (
+            <Input
+              {...control}
+              value={infoPhone}
+              onChange={(event) => setInfoPhone(event.target.value)}
+            />
+          )}
+        </Field>
+        <Field label="Question">
+          {(control) => (
+            <Textarea
+              {...control}
+              value={infoMessage}
+              onChange={(event) => setInfoMessage(event.target.value)}
+              required
+            />
+          )}
+        </Field>
+        <Button type="submit" size="xl" className="w-full sm:w-auto">
           Send to consultant
         </Button>
       </form>
 
       <form
-        className="rounded-2xl border border-border bg-card p-4"
+        className="max-w-[34rem] space-y-5"
         onSubmit={(event) => {
           event.preventDefault();
           if (!user) {
-            toast.error("Sign in to send a registration.");
+            toast.error("Log in to send a registration.");
             pushPath(signInHref);
             return;
           }
@@ -136,50 +150,76 @@ export function LiveConsultantPanel({
             college,
             year,
             phone,
-            note: note.trim() ? `Consultant: ${consultant.name}. ${note.trim()}` : `Consultant: ${consultant.name}`,
+            note: note.trim()
+              ? `Consultant: ${consultant.name}. ${note.trim()}`
+              : `Consultant: ${consultant.name}`,
           });
           toast.success(`Registration sent to ${consultant.name}.`);
         }}
       >
-        <h2 className="text-lg font-bold text-navy">Send registration</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Register for {item.title}. The consultant receives this registration and follows up.
-        </p>
+        <div>
+          <h2 className="text-2xl font-semibold text-navy">Send registration</h2>
+          <p className="mt-1 text-pretty text-muted-foreground">
+            Register for {item.title}. The consultant receives this registration and follows up.
+          </p>
+        </div>
         {user ? (
           <>
-            <label className="mt-4 block text-sm">
-              Name
-              <Input className="mt-1" value={user.name} readOnly />
-            </label>
-            <label className="mt-4 block text-sm">
-              Email
-              <Input className="mt-1" value={user.email} readOnly />
-            </label>
-            <label className="mt-4 block text-sm">
-              College or company
-              <Input className="mt-1" value={college} onChange={(event) => setCollege(event.target.value)} required />
-            </label>
-            <label className="mt-4 block text-sm">
-              Year or role
-              <Input className="mt-1" value={year} onChange={(event) => setYear(event.target.value)} />
-            </label>
-            <label className="mt-4 block text-sm">
-              Phone
-              <Input className="mt-1" value={phone} onChange={(event) => setPhone(event.target.value)} />
-            </label>
-            <label className="mt-4 block text-sm">
-              Note for the consultant
-              <Textarea className="mt-1" value={note} onChange={(event) => setNote(event.target.value)} />
-            </label>
-            <Button type="submit" className="mt-4 rounded-full">
+            <Field label="Name">
+              {(control) => <Input {...control} value={user.name} readOnly />}
+            </Field>
+            <Field label="Email">
+              {(control) => <Input {...control} value={user.email} readOnly />}
+            </Field>
+            <Field label="College or company">
+              {(control) => (
+                <Input
+                  {...control}
+                  value={college}
+                  onChange={(event) => setCollege(event.target.value)}
+                  required
+                />
+              )}
+            </Field>
+            <Field label="Year or role" optional>
+              {(control) => (
+                <Input
+                  {...control}
+                  value={year}
+                  onChange={(event) => setYear(event.target.value)}
+                />
+              )}
+            </Field>
+            <Field label="Phone" optional>
+              {(control) => (
+                <Input
+                  {...control}
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value)}
+                />
+              )}
+            </Field>
+            <Field label="Note for the consultant" optional>
+              {(control) => (
+                <Textarea
+                  {...control}
+                  value={note}
+                  onChange={(event) => setNote(event.target.value)}
+                />
+              )}
+            </Field>
+            <Button type="submit" size="xl" className="w-full sm:w-auto">
               {registered ? "Registered" : "Send registration"}
             </Button>
           </>
         ) : (
-          <p className="mt-4 text-sm text-muted-foreground">
-            Sign in to send a registration.{" "}
-            <AppLink href={signInHref} className="font-semibold text-primary">
-              Login
+          <p className="text-muted-foreground">
+            You need an account to send a registration.{" "}
+            <AppLink
+              href={signInHref}
+              className="font-medium text-navy underline underline-offset-4"
+            >
+              Log in
             </AppLink>
           </p>
         )}

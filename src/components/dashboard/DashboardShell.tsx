@@ -14,8 +14,8 @@ export function DashboardShell({
 }) {
   return (
     <RequireAuth>
-      <section className={padded ? "container-page py-5 lg:py-8" : undefined}>
-        {title ? <h1 className="mb-5 text-2xl font-bold text-navy sm:text-3xl">{title}</h1> : null}
+      <section className={padded ? "container-page pt-6 pb-12 lg:pt-8" : undefined}>
+        {title ? <h1 className="mb-6 text-3xl font-semibold text-balance text-navy lg:text-4xl">{title}</h1> : null}
         {children}
       </section>
     </RequireAuth>

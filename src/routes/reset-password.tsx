@@ -29,7 +29,7 @@ function ResetPasswordPage() {
     return (
       <AuthCard title="This link no longer works">
         <p className="text-muted-foreground">Reset links work once and for 30 minutes.</p>
-        <Button asChild size="lg" className="mt-5 w-full">
+        <Button asChild size="xl" className="mt-5 w-full">
           <AppLink href="/forgot-password">Get a new link</AppLink>
         </Button>
       </AuthCard>
@@ -54,14 +54,14 @@ function ResetPasswordPage() {
       {done ? (
         <>
           <Notice tone="good">Your password is changed. You have been logged out everywhere.</Notice>
-          <Button asChild size="lg" className="mt-5 w-full">
+          <Button asChild size="xl" className="mt-5 w-full">
             <AppLink href="/login">Log in</AppLink>
           </Button>
         </>
       ) : (
         <form
           method="post"
-          className="space-y-4"
+          className="space-y-5"
           onSubmit={(event) => {
             event.preventDefault();
             void submit();
@@ -81,8 +81,8 @@ function ResetPasswordPage() {
             )}
           </Field>
           <Problem message={problem} />
-          <Button type="submit" size="lg" className="w-full" disabled={pending}>
-            {pending ? "Saving…" : "Save new password"}
+          <Button type="submit" size="xl" className="w-full" pending={pending}>
+            Save new password
           </Button>
         </form>
       )}

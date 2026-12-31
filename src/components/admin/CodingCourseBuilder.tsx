@@ -72,7 +72,7 @@ export function CodingCourseBuilder({ courseId }: { courseId: string }) {
       </div>
       <ul className="space-y-2">
         {items.map((entry) => (
-          <li key={entry.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-3">
+          <li key={entry.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-4">
             <button
               type="button"
               className="text-left font-medium text-navy"
@@ -102,8 +102,8 @@ export function CodingCourseBuilder({ courseId }: { courseId: string }) {
           </li>
         ))}
       </ul>
-      <div className="space-y-2 rounded-2xl border border-border bg-card p-4">
-        <h2 className="font-semibold text-navy">{editing ? "Edit problem" : "Add problem"}</h2>
+      <div className="space-y-2 rounded-2xl border border-border bg-card p-5 lg:p-6">
+        <h2 className="text-xl font-semibold text-navy">{editing ? "Edit problem" : "Add problem"}</h2>
         <AdminField label="Title">
           <Input value={title} onChange={(event) => setTitle(event.target.value)} />
         </AdminField>

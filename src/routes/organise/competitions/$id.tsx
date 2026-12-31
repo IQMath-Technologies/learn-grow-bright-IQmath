@@ -1,6 +1,8 @@
-import { createFileRoute, Outlet, useRouter, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useHydrated, useLocation, useRouter, useRouterState } from "@tanstack/react-router";
 
+import { ChipRow } from "@/components/common/ChipRow";
 import { AppLink } from "@/components/common/AppLink";
+import { Done } from "@/components/common/Done";
 import { ConfirmButton } from "@/components/platform/ConfirmButton";
 import { Notice } from "@/components/platform/Notice";
 import { AccountPage } from "@/components/platform/PageShell";
@@ -39,12 +41,12 @@ function CompetitionLayout() {
       back={{ href: "/organise", label: "Organise" }}
       title={competition.title}
       intro={
-        <div className="mt-2 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <ListingBadge status={competition.status} />
           {competition.status === "published" ? (
             <>
               <PhaseBadge phase={competition.phase} />
-              <AppLink href={`/competitions/${competition.slug}`} className="inline-flex min-h-11 items-center px-1 text-sm font-medium text-primary underline">
+              <AppLink href={`/competitions/${competition.slug}`} className="inline-flex min-h-11 items-center px-1 text-sm font-medium text-navy underline underline-offset-4">
                 Public page
               </AppLink>
             </>
@@ -54,20 +56,23 @@ function CompetitionLayout() {
       actions={<ListingActions competition={competition} />}
     >
       <StatusNotice competition={competition} />
-      <nav aria-label="Competition" className="mb-6 flex gap-1 overflow-x-auto rounded-xl bg-secondary p-1">
+      <nav aria-label="Competition" className="mb-8">
+        <ChipRow>
         {tabs.map((tab) => (
           <AppLink
             key={tab.href}
             href={tab.href}
+            keepScroll
             aria-current={pathname === tab.href ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-10 shrink-0 items-center rounded-lg px-4 text-sm font-semibold",
-              pathname === tab.href ? "bg-card text-navy shadow-soft" : "text-muted-foreground hover:text-navy",
+              "inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-medium",
+              pathname === tab.href ? "bg-primary text-primary-foreground" : "bg-secondary text-navy hover:bg-accent",
             )}
           >
             {tab.label}
           </AppLink>
         ))}
+        </ChipRow>
       </nav>
       <Outlet />
     </AccountPage>
@@ -75,6 +80,9 @@ function CompetitionLayout() {
 }
 
 function StatusNotice({ competition }: { competition: CompetitionView }) {
+  // The server cannot see this mark, so it counts only once the page is running in the browser.
+  const hydrated = useHydrated();
+  const justSent = useLocation({ select: (location) => location.state.justSentForReview === true });
   switch (competition.status) {
     case "draft":
       return competition.statusReason ? (
@@ -83,7 +91,13 @@ function StatusNotice({ competition }: { competition: CompetitionView }) {
         </Notice>
       ) : null;
     case "in_review":
-      return <Notice className="mb-6">Our team is checking this listing. We email you when it is decided. To change something, withdraw it from review first.</Notice>;
+      return hydrated && justSent ? (
+        <div className="mb-6">
+          <Done title="Sent for review">
+            Our team checks it and emails you when it is decided. To change something before then, withdraw it from review.
+          </Done>
+        </div>
+      ) : <Notice className="mb-6">Our team is checking this listing. We email you when it is decided. To change something, withdraw it from review first.</Notice>;
     case "cancelled":
     case "removed":
       return (
@@ -107,6 +121,7 @@ function ListingActions({ competition }: { competition: CompetitionView }) {
         title="Withdraw from review?"
         description="It becomes a draft again so you can change it. Send it for review again when it is ready."
         confirmLabel="Withdraw"
+        doneText="It is a draft again. You can change it now."
         destructive={false}
         action={() => changeListingFn({ data: { competitionId: competition.id, action: "withdraw" } })}
         onDone={refresh}
@@ -120,9 +135,10 @@ function ListingActions({ competition }: { competition: CompetitionView }) {
         title="Delete this draft?"
         description="The draft and everything in it is removed for good."
         confirmLabel="Delete"
+        doneText="Draft deleted."
         action={() => changeListingFn({ data: { competitionId: competition.id, action: "delete" } })}
         onDone={async () => {
-          await router.navigate({ to: "/organise" });
+          await router.navigate({ to: "/organise", ignoreBlocker: true });
         }}
       />
     );

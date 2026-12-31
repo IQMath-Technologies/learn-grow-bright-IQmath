@@ -14,7 +14,7 @@ import { courseMeta } from "@/lib/lms-store";
 
 export const Route = createFileRoute("/admin/courses")({
   beforeLoad: () => requireAdminRoute("/admin/courses"),
-  head: () => ({ meta: [{ title: "My Courses | IQmath Technologies" }] }),
+  head: () => ({ meta: [{ title: "My courses | IQmath Technologies" }] }),
   component: AdminCoursesPage,
 });
 
@@ -30,10 +30,10 @@ function AdminCoursesPage() {
   });
 
   return (
-    <AdminShell title="My Courses">
+    <AdminShell title="My courses">
       <div className="mb-4">
         <Button asChild className="rounded-full">
-          <AppLink href="/admin/create-course">Create Course</AppLink>
+          <AppLink href="/admin/create-course">Create course</AppLink>
         </Button>
       </div>
       {courses.length === 0 ? (
@@ -44,13 +44,13 @@ function AdminCoursesPage() {
           const meta = courseMeta(course.id);
           const published = !overrides.hidden.includes(course.id) && meta.published;
           return (
-            <li key={course.id} className="rounded-2xl border border-border bg-card p-4">
-              <AppLink href={`/admin/course/${course.id}/builder`} className="font-semibold text-navy">
+            <li key={course.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+              <AppLink href={`/admin/course/${course.id}/builder`} className="inline-flex min-h-11 items-center font-semibold lg:min-h-0 text-navy">
                 {course.title}
               </AppLink>
               <p className="mt-1 text-sm text-muted-foreground">
-                {meta.courseType === "coding" ? `Coding · ${meta.language ?? "python"}` : "Standard"} ·{" "}
-                {published ? "Published" : "Unpublished"} · ₹{course.priceInr}
+                {meta.courseType === "coding" ? `Coding, ${meta.language ?? "python"}` : "Standard"},{" "}
+                {published ? "Published" : "Unpublished"}, ₹{course.priceInr}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button asChild variant="outline">

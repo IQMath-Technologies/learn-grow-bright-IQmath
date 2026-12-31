@@ -1,9 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CodeXml, LayoutGrid, Lightbulb, ListChecks, Palette, Rocket, Trophy, type LucideIcon } from "lucide-react";
 import { z } from "zod";
 
+import { EmptyState } from "@/components/app/EmptyState";
 import { AppLink } from "@/components/common/AppLink";
+import { ChipRow } from "@/components/common/ChipRow";
+import { FinishIcon } from "@/components/common/FinishIcon";
+import { PageTitle } from "@/components/common/PageTitle";
 import { CompetitionCard, artForCompetition } from "@/components/platform/CompetitionCard";
 import { selectClass } from "@/components/platform/Field";
+import { CompeteLinks } from "@/components/platform/CompeteLinks";
 import { GetReady } from "@/components/platform/GetReady";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +19,7 @@ import {
   competitionKinds,
   competitionModeLabels,
   competitionModes,
+  type CompetitionKind,
 } from "@/lib/platform/types";
 import { pageTitle } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -87,6 +94,21 @@ function listHref({ query, show, kind, mode }: Filter, page = 1) {
   return text ? `/competitions?${text}` : "/competitions";
 }
 
+const kindIcons: Record<CompetitionKind, LucideIcon> = {
+  hackathon: Rocket,
+  coding: CodeXml,
+  case: Lightbulb,
+  quiz: ListChecks,
+  design: Palette,
+  other: Trophy,
+};
+
+const chipClass = (on: boolean) =>
+  cn(
+    "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap",
+    on ? "bg-primary text-primary-foreground" : "bg-secondary text-navy hover:bg-accent",
+  );
+
 function CompetitionsPage() {
   const { items, total, query, show, kind, mode, page } = Route.useLoaderData();
   const current = { query, show, kind, mode };
@@ -97,36 +119,29 @@ function CompetitionsPage() {
   const chips = [undefined, ...competitionKinds];
 
   return (
-    <div className="container-page grid gap-6 py-5 lg:py-7 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-8">
+    <div className="pb-12">
+      <PageTitle
+        title={title}
+        description="From colleges, companies and clubs. Our team checks every listing before it goes public."
+        art={artForCompetition(kind ?? "other")}
+      />
+      <div className="container-page grid gap-8 pt-6 lg:pt-8 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-12">
       <div className="min-w-0">
-        <h1 className="text-2xl font-bold text-navy sm:text-3xl">{title}</h1>
-        <p className="mt-1 text-muted-foreground">
-          From colleges, companies and clubs. Our team checks every listing before it goes public.
-        </p>
-
-        <nav aria-label="Type" className="chip-row mt-5">
+        <CompeteLinks />
+        <nav aria-label="Type">
+          <ChipRow>
           {chips.map((value) => (
             <AppLink
               key={value ?? "all"}
               href={listHref({ ...current, kind: value })}
               aria-current={kind === value ? "page" : undefined}
-              className={cn(
-                "inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-sm font-semibold whitespace-nowrap",
-                kind === value
-                  ? "border-primary bg-primary-soft text-primary"
-                  : "border-border text-navy hover:bg-muted",
-              )}
+              className={cn(chipClass(kind === value), "gap-2 pr-4 pl-2")}
             >
-              <img
-                src={artForCompetition(value ?? "other")}
-                alt=""
-                width={600}
-                height={600}
-                className="size-7 object-contain"
-              />
+              <FinishIcon icon={value ? kindIcons[value] : LayoutGrid} art={value ? artForCompetition(value) : undefined} />
               {value ? kindTitles[value] : "All types"}
             </AppLink>
           ))}
+          </ChipRow>
         </nav>
 
         <form
@@ -147,32 +162,27 @@ function CompetitionsPage() {
             maxLength={100}
             placeholder="Title or organiser"
             aria-label="Search competitions"
-            className="rounded-full bg-card px-4"
+            className="h-11 rounded-full bg-card px-4"
           />
-          <Button type="submit" className="rounded-full">
+          <Button type="submit">
             Search
           </Button>
         </form>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <ChipRow className="mt-4">
           {filters.map((filter) => (
             <AppLink
               key={filter.value}
               href={listHref({ ...current, show: filter.value })}
               aria-current={show === filter.value ? "page" : undefined}
-              className={cn(
-                "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium lg:min-h-9",
-                show === filter.value
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-foreground hover:bg-muted",
-              )}
+              className={chipClass(show === filter.value)}
             >
               {filter.label}
             </AppLink>
           ))}
           <select
             aria-label="Where"
-            className={cn(selectClass, "w-auto rounded-full bg-card px-4 text-sm lg:h-9")}
+            className={cn(selectClass, "h-11 w-auto shrink-0 rounded-full border-transparent bg-secondary px-4 text-sm font-medium text-navy shadow-none lg:h-11")}
             value={mode ?? ""}
             onChange={(event) =>
               void navigate({ href: listHref({ ...current, mode: event.target.value }) })
@@ -185,40 +195,39 @@ function CompetitionsPage() {
               </option>
             ))}
           </select>
-          <p className="ml-auto text-sm text-muted-foreground">
-            {total} {total === 1 ? "result" : "results"}
-          </p>
-        </div>
-        {query ? (
-          <p className="mt-3 text-sm">
-            Results for “{query}”.{" "}
-            <AppLink href={listHref({ ...current, query: "" })} className="font-semibold text-primary underline">
-              Clear search
-            </AppLink>
-          </p>
-        ) : null}
+        </ChipRow>
+        <p role="status" className="mt-4 text-sm text-muted-foreground">
+          {total} {total === 1 ? "result" : "results"}
+          {query ? (
+            <>
+              {" "}
+              for “{query}”.{" "}
+              <AppLink href={listHref({ ...current, query: "" })} className="font-medium text-navy underline underline-offset-4">
+                Clear search
+              </AppLink>
+            </>
+          ) : null}
+        </p>
 
         {items.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-dashed border-border bg-card px-5 py-12 text-center">
-            <h2 className="text-lg font-bold text-navy">
-              {query ? `Nothing matches “${query}”` : "Nothing here right now"}
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              {show === "open"
-                ? "Look at past competitions, or host one yourself."
-                : "Try another search."}
-            </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
-              <Button asChild variant="outline">
-                <AppLink href={listHref({ query: "", show: "all" })}>Show all</AppLink>
-              </Button>
-              <Button asChild>
-                <AppLink href="/host">Host a competition</AppLink>
-              </Button>
-            </div>
+          <div className="mt-4">
+            <EmptyState
+              title={query ? `Nothing matches “${query}”` : "Nothing here right now"}
+              note={show === "open" ? "Look at past competitions, or host one yourself." : "Try another search."}
+              action={
+                <div className="flex flex-wrap justify-center gap-2">
+                  <Button asChild className="h-11">
+                    <AppLink href={listHref({ query: "", show: "all" })}>Show all</AppLink>
+                  </Button>
+                  <Button asChild variant="outline" className="h-11">
+                    <AppLink href="/host">Host a competition</AppLink>
+                  </Button>
+                </div>
+              }
+            />
           </div>
         ) : (
-          <ul className="mt-5 space-y-4">
+          <ul className="mt-4 space-y-4 lg:space-y-5">
             {items.map((card) => (
               <li key={card.slug}>
                 <CompetitionCard card={card} />
@@ -230,7 +239,7 @@ function CompetitionsPage() {
         {pages > 1 ? (
           <nav aria-label="Pages" className="mt-8 flex items-center justify-center gap-4">
             {page > 1 ? (
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" className="h-11">
                 <AppLink href={listHref(current, page - 1)}>Previous</AppLink>
               </Button>
             ) : null}
@@ -238,7 +247,7 @@ function CompetitionsPage() {
               Page {page} of {pages}
             </span>
             {page < pages ? (
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" className="h-11">
                 <AppLink href={listHref(current, page + 1)}>Next</AppLink>
               </Button>
             ) : null}
@@ -246,18 +255,19 @@ function CompetitionsPage() {
         ) : null}
       </div>
 
-      <aside className="space-y-4 xl:sticky xl:top-20 xl:h-fit">
-        <section className="rounded-2xl bg-primary-soft p-4">
-          <h2 className="font-bold text-navy">Running one yourself?</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+      <aside className="grid h-fit gap-4 sm:grid-cols-2 xl:sticky xl:top-20 xl:grid-cols-1">
+        <section className="h-fit rounded-2xl bg-primary-soft p-5">
+          <h2 className="font-semibold text-navy">Running one yourself?</h2>
+          <p className="mt-1 text-sm text-pretty text-muted-foreground">
             List it for free. Take registrations, read submissions and publish results here.
           </p>
-          <Button asChild className="mt-3 rounded-full">
+          <Button asChild variant="outline" className="mt-4 h-11">
             <AppLink href="/host">Host a competition</AppLink>
           </Button>
         </section>
         <GetReady />
       </aside>
+      </div>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Field } from "@/components/platform/Field";
 import { nextCertificateId, readExtras, writeExtras } from "@/lib/lms-extras";
 import { courseMeta } from "@/lib/lms-store";
 import { useSession } from "@/lib/session";
@@ -31,7 +32,7 @@ export function CertificateClaim({
 
   if (!eligible) {
     return (
-      <Button type="button" variant="brand" disabled title="Complete the course first">
+      <Button type="button" size="xl" variant="brand" disabled title="Complete the course first">
         Download certificate
       </Button>
     );
@@ -43,7 +44,7 @@ export function CertificateClaim({
     <div className="space-y-2">
       {!submitted ? (
         <form
-          className="flex flex-wrap gap-2"
+          className="max-w-[34rem] space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
             if (!fileName.trim() && !link.trim()) {
@@ -69,18 +70,22 @@ export function CertificateClaim({
             toast.success("Assessment submitted.");
           }}
         >
-          <Input
-            type="file"
-            onChange={(event) => setFileName(event.target.files?.[0]?.name ?? "")}
-          />
-          <Input value={link} onChange={(event) => setLink(event.target.value)} placeholder="Project link" />
-          <Button type="submit" variant="outline">
+          <Field label="Assessment file">
+            {(control) => (
+              <Input {...control} type="file" onChange={(event) => setFileName(event.target.files?.[0]?.name ?? "")} />
+            )}
+          </Field>
+          <Field label="Project link">
+            {(control) => <Input {...control} value={link} onChange={(event) => setLink(event.target.value)} />}
+          </Field>
+          <Button type="submit" size="xl" variant="outline">
             Submit assessment
           </Button>
         </form>
       ) : (
         <Button
           type="button"
+          size="xl"
           variant="brand"
           onClick={() => {
             const extras = readExtras();

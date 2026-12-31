@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { LinesPlaceholder } from "@/components/common/Placeholders";
 import { AdminField } from "@/components/admin/AdminField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,7 +34,7 @@ function isDifficulty(value: string): value is ChoiceQuestion["difficulty"] {
 export function ListingContentEditor({ item }: { item: CatalogItem }) {
   const { ready } = useCatalog();
   if (!ready) {
-    return <p className="text-sm text-muted-foreground">Loading saved content…</p>;
+    return <LinesPlaceholder />;
   }
   if (item.kind === "course") {
     return (
@@ -55,7 +56,7 @@ export function ListingContentEditor({ item }: { item: CatalogItem }) {
   if (item.kind === "coding") return <CodingEditor slug={item.slug} />;
   if (item.kind === "article") return <ArticleEditor slug={item.slug} />;
   return (
-    <p className="rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground">
+    <p className="rounded-2xl border border-border bg-card p-5 lg:p-6 text-sm text-muted-foreground">
       This section uses the listing details above. Course lessons, practice questions, coding problems and article
       bodies appear here when the listing kind needs them.
     </p>
@@ -79,15 +80,15 @@ function QuestionBankEditor({
   );
 
   return (
-    <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
-      <h2 className="font-semibold text-navy">{kind === "tests" ? "Mock test content" : "Question bank"}</h2>
+    <div className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6">
+      <h2 className="text-xl font-semibold text-navy">{kind === "tests" ? "Mock test content" : "Question bank"}</h2>
       {kind === "tests" ? (
         <AdminField label="Minutes">
           <Input value={minutes} onChange={(event) => setMinutes(event.target.value)} />
         </AdminField>
       ) : null}
       {questions.map((question, index) => (
-        <div key={question.id} className="space-y-2 rounded-xl border border-border p-3">
+        <div key={question.id} className="space-y-2 rounded-xl border border-border p-4">
           <AdminField label="Question">
             <Textarea
               value={question.prompt}
@@ -137,7 +138,7 @@ function QuestionBankEditor({
             </AdminField>
             <AdminField label="Difficulty">
               <select
-                className="h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+                className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
                 value={question.difficulty}
                 onChange={(event) => {
                   if (!isDifficulty(event.target.value)) return;
@@ -230,8 +231,8 @@ function CodingEditor({ slug }: { slug: string }) {
   const [sampleOut, setSampleOut] = useState(current?.samples[0]?.output ?? "");
 
   return (
-    <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
-      <h2 className="font-semibold text-navy">Coding problem</h2>
+    <div className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6">
+      <h2 className="text-xl font-semibold text-navy">Coding problem</h2>
       <AdminField label="Prompt">
         <Textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} />
       </AdminField>
@@ -282,8 +283,8 @@ function ArticleEditor({ slug }: { slug: string }) {
   const [full, setFull] = useState(current?.full ?? "");
 
   return (
-    <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
-      <h2 className="font-semibold text-navy">Article body</h2>
+    <div className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6">
+      <h2 className="text-xl font-semibold text-navy">Article body</h2>
       <AdminField label="Free preview">
         <Textarea value={free} onChange={(event) => setFree(event.target.value)} />
       </AdminField>

@@ -1,8 +1,9 @@
+import { ArrowLeft } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { CodeEditor } from "@/components/coding/CodeEditor";
-import { AppLink } from "@/components/common/AppLink";
+import { BackLink } from "@/components/common/BackLink";
 import { Button } from "@/components/ui/button";
 import { runCode } from "@/lib/code-runner";
 import { monacoLanguage, starterFor } from "@/lib/code-templates";
@@ -68,41 +69,39 @@ export function CodingCoursePlayer({
   }
 
   return (
-    <div className="container-page py-4">
-      <AppLink href={`/dashboard/catalog/learn/courses/${slug}`} className="text-sm text-primary">
-        Back
-      </AppLink>
-      <h1 className="mt-2 font-display text-2xl font-bold text-navy">{title}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Language locked to {language}.</p>
-      <div className="mt-3">
+    <div className="container-page pt-2 pb-12 lg:pt-4">
+      <BackLink href={`/dashboard/catalog/learn/courses/${slug}`} label="Course" />
+      <h1 className="mt-2 text-3xl font-semibold text-balance text-navy lg:text-4xl">{title}</h1>
+      <p className="mt-3 text-muted-foreground">Language locked to {language}.</p>
+      <div className="mt-6">
         <CertificateClaim
           courseId={courseId}
           title={title}
           eligible={challenges.length > 0 && challenges.every((entry) => solvedIds.includes(entry.id))}
         />
       </div>
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+      <div className="mt-8 grid gap-4 lg:grid-cols-3 lg:gap-5">
         {stages.map((stage) => {
           const open = stageOpen(stage);
           const items = challenges.filter((entry) => entry.difficulty === stage);
           return (
-            <section key={stage} className="rounded-2xl border border-border bg-card p-4">
-              <h2 className="font-semibold text-navy">{stage}</h2>
+            <section key={stage} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+              <h2 className="text-lg font-semibold text-navy">{stage}</h2>
               {!open ? <p className="mt-2 text-sm text-muted-foreground">Locked until the previous stage is complete.</p> : null}
               {open && items.length === 0 ? (
                 <p className="mt-2 text-sm text-muted-foreground">No problems in this stage yet.</p>
               ) : null}
-              <ul className="mt-3 space-y-2">
+              <ul className="-mx-3 mt-3 space-y-1">
                 {items.map((entry) => (
                   <li key={entry.id}>
                     <button
                       type="button"
                       disabled={!open}
-                      className="flex min-h-11 w-full items-center justify-between rounded-lg px-2 text-left text-sm hover:bg-accent disabled:opacity-50"
+                      className="flex min-h-11 w-full items-center justify-between gap-3 rounded-md px-3 text-left hover:bg-accent disabled:opacity-50"
                       onClick={() => setActiveId(entry.id)}
                     >
                       <span>{entry.title}</span>
-                      <span>{solvedIds.includes(entry.id) ? "Solved" : "Open"}</span>
+                      <span className="text-sm text-muted-foreground">{solvedIds.includes(entry.id) ? "Solved" : "Open"}</span>
                     </button>
                   </li>
                 ))}
@@ -154,25 +153,31 @@ function ChallengeScreen({
   };
 
   return (
-    <div className="container-page grid gap-4 py-4 lg:grid-cols-2">
+    <div className="container-page grid gap-8 pt-2 pb-12 lg:grid-cols-2 lg:gap-12 lg:pt-4">
       <div>
-        <button type="button" className="text-sm text-primary" onClick={onBack}>
-          Back
+        <button
+          type="button"
+          className="-ml-1 inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-1 text-sm text-muted-foreground hover:text-navy"
+          onClick={onBack}
+        >
+          <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+          All problems
         </button>
-        <p className="mt-2 text-xs font-semibold uppercase text-primary">{language}</p>
-        <h1 className="mt-1 font-display text-2xl font-bold text-navy">{challenge.title}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">{challenge.description}</p>
-        <ul className="mt-3 space-y-2 text-sm">
+        <h1 className="mt-2 text-3xl font-semibold text-balance text-navy">{challenge.title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground first-letter:uppercase">{language}</p>
+        <p className="mt-4 text-pretty text-muted-foreground">{challenge.description}</p>
+        <ul className="mt-6 space-y-3">
           {visible.map((entry, index) => (
-            <li key={`${entry.input}-${index}`} className="rounded-xl border border-border p-3">
-              Input: {entry.input} · Output: {entry.output}
+            <li key={`${entry.input}-${index}`} className="rounded-md bg-secondary p-4 font-mono text-sm wrap-anywhere">
+              <p>Input: {entry.input}</p>
+              <p className="mt-1">Output: {entry.output}</p>
             </li>
           ))}
         </ul>
-        {solved ? <p className="mt-3 text-sm font-semibold text-navy">Solved</p> : null}
+        {solved ? <p className="mt-4 font-semibold text-navy">Solved</p> : null}
       </div>
       <div className="space-y-3">
-        <p className="text-xs text-muted-foreground">Use return, do not use input().</p>
+        <p className="text-sm text-muted-foreground lg:pt-3">Use return, do not use input().</p>
         <CodeEditor
           language={monacoLanguage(language)}
           value={code}
@@ -181,12 +186,12 @@ function ChallengeScreen({
             setRunPassed(false);
           }}
         />
-        <pre className="min-h-20 rounded-xl bg-navy p-3 text-xs text-navy-foreground">{output || "Output"}</pre>
+        <pre className="min-h-20 overflow-x-auto rounded-md bg-navy p-4 text-xs text-navy-foreground">{output || "Output"}</pre>
         <div className="flex gap-2">
-          <Button type="button" variant="outline" disabled={pending} onClick={() => execute(false)}>
-            Run Code
+          <Button type="button" size="xl" variant="outline" disabled={pending} onClick={() => execute(false)}>
+            Run code
           </Button>
-          <Button type="button" disabled={pending || !runPassed} onClick={() => execute(true)}>
+          <Button type="button" size="xl" disabled={pending || !runPassed} onClick={() => execute(true)}>
             Submit
           </Button>
         </div>

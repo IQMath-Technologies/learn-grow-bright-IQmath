@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
+import { LinesPlaceholder } from "@/components/common/Placeholders";
 import { EmptyState } from "@/components/app/EmptyState";
 import { AppLink } from "@/components/common/AppLink";
 import type { Surface } from "@/lib/app-path";
@@ -34,7 +35,7 @@ export function BankTestList({
     [kind, tests],
   );
 
-  if (!ready) return <p className="text-sm text-muted-foreground">Loading published tests…</p>;
+  if (!ready) return <LinesPlaceholder />;
   if (visible.length === 0) {
     return kind ? null : <EmptyState title="No published tests" note="Ask an admin to publish a question-bank test." />;
   }
@@ -47,28 +48,28 @@ export function BankTestList({
   }
 
   return (
-    <section className="mt-6">
-      <h2 className="font-display text-xl font-bold text-navy">{heading}</h2>
-      <div className="mt-3 space-y-5">
+    <section className="mt-8 lg:mt-12">
+      <h2 className="text-2xl font-semibold text-navy">{heading}</h2>
+      <div className="mt-4 space-y-6">
         {[...groups.entries()].map(([section, sectionTests]) => (
           <div key={section}>
-            <h3 className="text-sm font-semibold text-navy">{section}</h3>
-            <div className="mt-2 grid gap-3 md:grid-cols-2">
+            <h3 className="font-semibold text-navy">{section}</h3>
+            <div className="mt-3 grid gap-4 md:grid-cols-2">
               {sectionTests.map((test) => {
                 const href = user
                   ? bankPath(`/practice/bank/${test.id}`, surface)
                   : loginPath(bankPath(`/practice/bank/${test.id}`, surface));
                 return (
-                  <article key={test.id} className="rounded-2xl border border-border bg-card p-4 shadow-soft">
-                    <p className="font-semibold text-navy">{test.name}</p>
+                  <article key={test.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+                    <p className="text-lg font-semibold text-navy">{test.name}</p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      {test.questionCount} questions · {test.durationMinutes} min · pass {test.passPercent}%
+                      {test.questionCount} questions, {test.durationMinutes} min, pass mark {test.passPercent}%
                     </p>
                     <AppLink
                       href={href}
-                      className="mt-3 inline-flex min-h-11 items-center rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground"
+                      className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground"
                     >
-                      {user ? "Start test" : "Sign in to start"}
+                      {user ? "Start test" : "Log in to start"}
                     </AppLink>
                   </article>
                 );

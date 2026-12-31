@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import { AdminField } from "@/components/admin/AdminField";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { EmptyState } from "@/components/app/EmptyState";
 import { demoLearners } from "@/lib/demo-learners";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,12 +35,13 @@ function StudentsPage() {
 
   return (
     <AdminShell title="Students">
+      {users.length === 0 ? <EmptyState title="No students yet" note="Students you add under Add admits appear here." /> : null}
       <ul className="space-y-3">
         {users.map((student) => {
           const enrolled = readStoredActivity(student.id).enrolled;
           const titles = courses.filter((course) => enrolled.includes(course.id)).map((course) => course.title);
           return (
-            <li key={student.id} className="rounded-2xl border border-border bg-card p-4">
+            <li key={student.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
               <p className="font-semibold text-navy">{student.name}</p>
               <p className="text-sm text-muted-foreground">{student.email}</p>
               <p className="mt-1 text-sm">{titles.length > 0 ? titles.join(", ") : "No courses yet"}</p>
