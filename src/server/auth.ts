@@ -34,7 +34,7 @@ function createAuth() {
     secret: authSecret(),
     database: drizzleAdapter(getRawDb(), {
       provider: "mysql",
-      transaction: true,
+      transaction: false,
       schema: {
         user: users,
         session: userSessions,
