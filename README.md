@@ -4,7 +4,7 @@ IQmath hosts hackathons and competitions. Organisations create them, people regi
 
 The app runs on Render, stores its data in TiDB, keeps files in S3-compatible storage such as Cloudflare R2, and sends email through Brevo.
 
-Courses, practice and the other learning sections still run on sample data, so they are hidden. `showLearningSections` in `src/lib/site-config.ts` turns them back on. The name, logo and minimum age are set in the same file.
+Courses, practice and the other learning sections still run on sample data. All sections remain visible and accessible. The `finishedSections` switches in `src/lib/site-config.ts` control the "Coming soon" labels for each section. The name, logo and minimum age are set in the same file.
 
 ## Development
 

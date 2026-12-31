@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { useAdminSession } from "@/lib/admin-session";
 import { adminRoleLabel, canAccessAdminPath } from "@/lib/admin-types";
 import { usePushPath } from "@/lib/nav";
-import { redirectForHiddenPath } from "@/lib/site-config";
 
 const links = [
   { href: "/admin", label: "Home" },
@@ -36,7 +35,7 @@ export function AdminShell({ title, children }: { title: string; children: React
   const pushPath = usePushPath();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const visibleLinks = links.filter(
-    (link) => admin && canAccessAdminPath(admin.role, link.href) && redirectForHiddenPath(link.href) === null,
+    (link) => admin && canAccessAdminPath(admin.role, link.href),
   );
 
   return (
