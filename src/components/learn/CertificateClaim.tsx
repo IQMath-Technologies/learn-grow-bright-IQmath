@@ -32,7 +32,7 @@ export function CertificateClaim({
 
   if (!eligible) {
     return (
-      <Button type="button" variant="brand" disabled title="Complete the course first">
+      <Button type="button" size="xl" variant="brand" disabled title="Complete the course first">
         Download certificate
       </Button>
     );
@@ -78,13 +78,14 @@ export function CertificateClaim({
           <Field label="Project link">
             {(control) => <Input {...control} value={link} onChange={(event) => setLink(event.target.value)} />}
           </Field>
-          <Button type="submit" variant="outline">
+          <Button type="submit" size="xl" variant="outline">
             Submit assessment
           </Button>
         </form>
       ) : (
         <Button
           type="button"
+          size="xl"
           variant="brand"
           onClick={() => {
             const extras = readExtras();
