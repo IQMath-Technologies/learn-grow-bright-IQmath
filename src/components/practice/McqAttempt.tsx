@@ -1,5 +1,16 @@
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { CameraPreview } from "@/components/common/CameraPreview";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import type { ChoiceQuestion } from "@/lib/questions";
 import { formatClock } from "@/lib/mcq-data";
@@ -128,9 +139,7 @@ export function McqAttempt({
       </div>
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-card px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <Button type="button" variant="destructive" onClick={onFinish}>
-          Finish
-        </Button>
+        <FinishButton unanswered={questions.length - locked.length} onFinish={onFinish} />
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="outline" disabled={index === 0} onClick={onPrevious}>
             Previous
@@ -144,6 +153,32 @@ export function McqAttempt({
         </div>
       </footer>
     </div>
+  );
+}
+
+function FinishButton({ unanswered, onFinish }: { unanswered: number; onFinish: () => void }) {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button type="button" variant="outline">
+          Finish
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Finish the test?</AlertDialogTitle>
+          <AlertDialogDescription>
+            {unanswered === 0
+              ? "You submitted an answer to every question."
+              : `${unanswered} ${unanswered === 1 ? "question has" : "questions have"} no submitted answer and will count as wrong.`}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Keep going</AlertDialogCancel>
+          <AlertDialogAction onClick={onFinish}>Finish the test</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
 

@@ -6,7 +6,7 @@ import { ConfirmButton } from "@/components/platform/ConfirmButton";
 import { Notice, Problem } from "@/components/platform/Notice";
 import { AccountPage, Panel } from "@/components/platform/PageShell";
 import { missingOccupation, ProfileFields, readProfileDraft, toProfileDraft } from "@/components/platform/ProfileFields";
-import { useAction } from "@/components/platform/use-action";
+import { focusFirstProblem, useAction } from "@/components/platform/use-action";
 import { VerifyEmailNotice } from "@/components/platform/VerifyEmail";
 import { Button } from "@/components/ui/button";
 import { loaded, requireAccount } from "@/lib/platform/guards";
@@ -32,7 +32,10 @@ function ProfilePage() {
   const save = async () => {
     const input = readProfileDraft(draft);
     setMissing(!input);
-    if (!input) return;
+    if (!input) {
+      focusFirstProblem();
+      return;
+    }
     const result = await run(saveProfileFn({ data: input }));
     if (!result.ok) return;
     toast.success("Profile saved.");
@@ -57,8 +60,8 @@ function ProfilePage() {
             </p>
             <ProfileFields draft={draft} errors={missing ? missingOccupation : fields} onChange={setDraft} />
             <Problem message={problem} />
-            <Button type="submit" size="xl" className="w-full sm:w-auto" disabled={pending}>
-              {pending ? "Saving…" : "Save profile"}
+            <Button type="submit" size="xl" className="w-full sm:w-auto" pending={pending}>
+              Save profile
             </Button>
           </form>
         </Panel>
@@ -70,7 +73,7 @@ function ProfilePage() {
                 type="button"
                 variant="outline"
                 className="mt-4"
-                disabled={pending}
+                pending={pending}
                 onClick={() => {
                   void run(setDeletionRequestFn({ data: { requested: false } })).then((result) =>
                     result.ok ? router.invalidate() : undefined,

@@ -38,7 +38,7 @@ function EmailsPage() {
         <p className="mt-4">Everything was sent.</p>
       ) : (
         <>
-          <Button type="button" className="mt-4" disabled={pending} onClick={() => void retry()}>
+          <Button type="button" className="mt-4" pending={pending} onClick={() => void retry()}>
             Try all again
           </Button>
           <ul className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">

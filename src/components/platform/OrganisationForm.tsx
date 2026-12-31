@@ -72,8 +72,8 @@ export function OrganisationForm({ organisation }: { organisation: OrganisationV
           )}
         </Field>
         <Problem message={problem} />
-        <Button type="submit" size="xl" className="w-full sm:w-auto" disabled={pending}>
-          {pending ? "Saving…" : organisation ? "Save" : "Add organisation"}
+        <Button type="submit" size="xl" className="w-full sm:w-auto" pending={pending}>
+          {organisation ? "Save" : "Add organisation"}
         </Button>
       </form>
   );

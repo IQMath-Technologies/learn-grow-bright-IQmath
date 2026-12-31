@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { toast } from "sonner";
 
 import { Field } from "@/components/platform/Field";
 import { Problem } from "@/components/platform/Notice";
@@ -29,6 +30,7 @@ export function ConfirmButton({
   destructive = true,
   disabled = false,
   action,
+  doneText,
   onDone,
 }: {
   label: ReactNode;
@@ -41,6 +43,8 @@ export function ConfirmButton({
   destructive?: boolean;
   disabled?: boolean;
   action: (reason: string) => Promise<ActionResult<unknown>>;
+  /** Said once it has worked, when the page itself does not make that plain. */
+  doneText?: string;
   onDone: () => void | Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
@@ -52,6 +56,7 @@ export function ConfirmButton({
     if (!result.ok) return;
     setOpen(false);
     setReason("");
+    if (doneText) toast.success(doneText);
     await onDone();
   };
 
@@ -75,8 +80,8 @@ export function ConfirmButton({
         <Problem message={problem} />
         <AlertDialogFooter>
           <AlertDialogCancel>Go back</AlertDialogCancel>
-          <Button type="button" variant={destructive ? "destructive" : "default"} disabled={pending} onClick={() => void confirm()}>
-            {pending ? "Working…" : confirmLabel}
+          <Button type="button" variant={destructive ? "destructive" : "default"} pending={pending} onClick={() => void confirm()}>
+            {confirmLabel}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

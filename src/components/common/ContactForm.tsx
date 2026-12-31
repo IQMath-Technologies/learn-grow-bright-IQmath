@@ -63,8 +63,8 @@ export function ContactForm({ reported = null }: { reported?: string | null }) {
         {(control) => <Textarea {...control} rows={6} maxLength={5000} value={message} onChange={(event) => setMessage(event.target.value)} />}
       </Field>
       <Problem message={problem} />
-      <Button type="submit" size="xl" disabled={pending}>
-        {pending ? "Sending…" : "Send message"}
+      <Button type="submit" size="xl" pending={pending}>
+        Send message
       </Button>
     </form>
   );

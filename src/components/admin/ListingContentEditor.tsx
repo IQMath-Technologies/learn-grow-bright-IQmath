@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { LinesPlaceholder } from "@/components/common/Placeholders";
 import { AdminField } from "@/components/admin/AdminField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,7 +34,7 @@ function isDifficulty(value: string): value is ChoiceQuestion["difficulty"] {
 export function ListingContentEditor({ item }: { item: CatalogItem }) {
   const { ready } = useCatalog();
   if (!ready) {
-    return <p className="text-sm text-muted-foreground">Loading saved content…</p>;
+    return <LinesPlaceholder />;
   }
   if (item.kind === "course") {
     return (

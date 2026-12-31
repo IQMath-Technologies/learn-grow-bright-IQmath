@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { z } from "zod";
 
 import { LimitDialog } from "@/components/app/LimitDialog";
 import { ToggleChips } from "@/components/common/ToggleChips";
@@ -13,7 +14,20 @@ import { useCatalog } from "@/lib/catalog-context";
 import { usePushPath } from "@/lib/nav";
 import { hasPaidPlan } from "@/lib/plans";
 import { useSession } from "@/lib/session";
+import { handOver, takeOver } from "@/lib/use-kept-draft";
 import { cn } from "@/lib/utils";
+
+const resumeShape = z.object({
+  id: z.string(),
+  template: z.string(),
+  name: z.string(),
+  email: z.string(),
+  phone: z.string(),
+  education: z.string(),
+  experience: z.string(),
+  projects: z.string(),
+  skills: z.string(),
+});
 
 const longFields = [
   ["education", "Education"],
@@ -43,7 +57,7 @@ export function ResumeBuilder({
 }) {
   const { user } = useSession();
   const pushPath = usePushPath();
-  const { state, saveResume } = useActivity();
+  const { state, ready, saveResume } = useActivity();
   const { items } = useCatalog();
   const templates = items.filter((item) => item.kind === "resume-template");
   const [doc, setDoc] = useState<ResumeDoc>(state.resumes[0] ?? blank(initialTemplate || "classic-student"));
@@ -52,6 +66,17 @@ export function ResumeBuilder({
     if (!initialTemplate) return;
     setDoc((current) => ({ ...current, template: initialTemplate }));
   }, [initialTemplate]);
+  const savedBefore = state.resumes[0];
+  useEffect(() => {
+    if (!user || !ready) return;
+    const typed = takeOver("resume", resumeShape);
+    if (!typed) return;
+    setDoc(typed);
+    toast(
+      "What you typed is still here. Save it to keep it.",
+      savedBefore ? { action: { label: "Use my saved one", onClick: () => setDoc(savedBefore) } } : {},
+    );
+  }, [ready, savedBefore, user]);
   const [limitOpen, setLimitOpen] = useState(false);
   const selected = templates.find((item) => item.slug === doc.template);
 
@@ -107,7 +132,7 @@ export function ResumeBuilder({
               size="xl"
               onClick={() => {
                 if (!user) {
-                  toast.error("Sign in to save a resume.");
+                  handOver("resume", doc);
                   pushPath(loginPath("/dashboard/catalog/resources/resume"));
                   return;
                 }

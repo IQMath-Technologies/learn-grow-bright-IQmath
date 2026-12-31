@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { RequireAuth } from "@/components/app/RequireAuth";
+import { TextPlaceholder } from "@/components/common/Placeholders";
 import { Button } from "@/components/ui/button";
 import type { Surface } from "@/lib/app-path";
 import { formatClock } from "@/lib/mcq-data";
@@ -63,7 +64,7 @@ function PlayerBody({ attemptId, surface }: { attemptId: string; surface: Surfac
 
   if (!user || !userId || !userName || !userEmail) return null;
   const candidate = { id: userId, name: userName, email: userEmail };
-  if (!attempt) return <p className="container-page py-8 text-sm text-muted-foreground">Loading test…</p>;
+  if (!attempt) return <TextPlaceholder />;
   const question = attempt.questions[index];
   if (!question) return null;
 
@@ -110,12 +111,17 @@ function PlayerBody({ attemptId, surface }: { attemptId: string; surface: Surfac
                     },
                   })
                     .then(() => {
-                      setAttempt({
-                        ...attempt,
-                        questions: attempt.questions.map((entry) =>
-                          entry.id === question.id ? { ...entry, selectedOptionId: option.id } : entry,
-                        ),
-                      });
+                      // From the latest copy, so that two quick answers do not undo each other.
+                      setAttempt((latest) =>
+                        latest
+                          ? {
+                              ...latest,
+                              questions: latest.questions.map((entry) =>
+                                entry.id === question.id ? { ...entry, selectedOptionId: option.id } : entry,
+                              ),
+                            }
+                          : latest,
+                      );
                     })
                     .catch((caught: unknown) =>
                       toast.error(caught instanceof Error ? caught.message : "Could not save the answer."),

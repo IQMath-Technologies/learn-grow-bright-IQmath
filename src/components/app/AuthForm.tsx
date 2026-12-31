@@ -7,6 +7,7 @@ import { Field } from "@/components/platform/Field";
 import { Problem } from "@/components/platform/Notice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { authReason } from "@/lib/auth-path";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
@@ -75,7 +76,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next: strin
   return (
     <AuthCard
       title={signingUp ? "Create your account" : "Log in"}
-      intro={signingUp ? "One account to enter competitions and to host your own." : "Use the email and password you signed up with."}
+      intro={authReason(next, signingUp)}
     >
       <form
         // Without this, sending the form before the page is ready would put the password in the address bar.
@@ -136,8 +137,8 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next: strin
           </div>
         )}
         <Problem message={error} />
-        <Button type="submit" size="xl" className="w-full" disabled={!ready || pending || Boolean(user)}>
-          {pending ? "Please wait…" : signingUp ? "Create account" : "Log in"}
+        <Button type="submit" size="xl" className="w-full" disabled={!ready || Boolean(user)} pending={pending}>
+          {signingUp ? "Create account" : "Log in"}
         </Button>
       </form>
       <p className="mt-6 text-center text-sm text-muted-foreground">

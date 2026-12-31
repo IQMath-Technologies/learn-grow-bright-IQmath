@@ -1,16 +1,20 @@
+import { z } from "zod";
+
 import { Field, selectClass } from "@/components/platform/Field";
 import { Input } from "@/components/ui/input";
-import type { FieldErrors, Occupation, ProfileInput, ProfileView } from "@/lib/platform/types";
+import type { FieldErrors, ProfileInput, ProfileView } from "@/lib/platform/types";
 
 /** What the form holds while someone is typing, when answers may still be missing. */
-export interface ProfileDraft {
-  name: string;
-  occupation: Occupation | "";
-  institution: string;
-  course: string;
-  graduationYear: string;
-  dateOfBirth: string;
-}
+export const profileDraftShape = z.object({
+  name: z.string(),
+  occupation: z.enum(["", "student", "professional"]),
+  institution: z.string(),
+  course: z.string(),
+  graduationYear: z.string(),
+  dateOfBirth: z.string(),
+});
+
+export type ProfileDraft = z.infer<typeof profileDraftShape>;
 
 export function toProfileDraft(profile: ProfileView): ProfileDraft {
   return {

@@ -1,6 +1,8 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, useHydrated, useLocation, useRouter } from "@tanstack/react-router";
+import { useState } from "react";
 
 import { AppLink } from "@/components/common/AppLink";
+import { Done } from "@/components/common/Done";
 import { ConfirmButton } from "@/components/platform/ConfirmButton";
 import { Moment } from "@/components/platform/Moment";
 import { Notice } from "@/components/platform/Notice";
@@ -10,6 +12,7 @@ import { PhaseBadge } from "@/components/platform/status";
 import { TeamPanel } from "@/components/platform/TeamPanel";
 import { loaded, requireAccount } from "@/lib/platform/guards";
 import { getMyEntryFn, leaveEntryFn } from "@/lib/platform/platform.functions";
+import type { EntryView } from "@/lib/platform/types";
 import { pageTitle } from "@/lib/site-config";
 
 export const Route = createFileRoute("/dashboard/entries/$id")({
@@ -19,7 +22,71 @@ export const Route = createFileRoute("/dashboard/entries/$id")({
   component: EntryPage,
 });
 
+function Registered({ entry }: { entry: EntryView }) {
+  const { competition, membersNeeded } = entry;
+  const first = entry.rounds.find((round) => round.startsAt && round.timing === "before");
+  if (!entry.confirmed) {
+    return (
+      <Done title="Your team is registered">
+        <p>
+          Next, invite {membersNeeded} more {membersNeeded === 1 ? "person" : "people"}
+          {competition.registrationClosesAt ? (
+            <>
+              {" "}
+              by <Moment at={competition.registrationClosesAt} />
+            </>
+          ) : null}
+          . Your place is confirmed once they join.
+        </p>
+      </Done>
+    );
+  }
+  return (
+    <Done title="You're registered">
+      <p>
+        {first?.startsAt ? (
+          <>
+            {first.title} opens <Moment at={first.startsAt} />. Everything you need will be on this page.
+          </>
+        ) : (
+          "Everything you need for the competition is on this page."
+        )}
+      </p>
+    </Done>
+  );
+}
+
+/** Good news belongs at the top of the page, not inside the round it came from. */
+function GoodResult({ entry }: { entry: EntryView }) {
+  const at = entry.rounds.findLastIndex((round) => round.result);
+  const outcome = entry.rounds[at]?.result?.outcome;
+  const next = entry.rounds[at + 1];
+  const us = entry.members.length > 1 ? "Your team" : "You";
+  if (outcome === "winner") return <Done title={`${us} won`}>Congratulations. If you have questions, contact the organiser.</Done>;
+  if (outcome === "runner_up") return <Done title={us === "You" ? "You are a runner-up" : "Your team is a runner-up"}>Congratulations on your place.</Done>;
+  if (outcome !== "through" || !next || next.timing === "after") return null;
+  return (
+    <Done title={us === "You" ? "You are through to the next round" : "Your team is through to the next round"}>
+      <p>
+        {next.title} {next.timing === "open" ? "is open now" : "comes next"}
+        {next.timing === "before" && next.startsAt ? (
+          <>
+            {" and opens "}
+            <Moment at={next.startsAt} />
+          </>
+        ) : null}
+        .
+      </p>
+    </Done>
+  );
+}
+
 function EntryPage() {
+  // The server cannot see this mark, so it counts only once the page is running in the browser.
+  const hydrated = useHydrated();
+  const marked = useLocation({ select: (location) => location.state.justRegistered === true });
+  const [sentRound, setSentRound] = useState<string | null>(null);
+  const justRegistered = hydrated && marked && !sentRound;
   const entry = Route.useLoaderData();
   const router = useRouter();
   const { competition } = entry;
@@ -45,6 +112,10 @@ function EntryPage() {
             {competition.status === "cancelled" ? "The organiser cancelled this competition." : "This competition was taken down."}
             {competition.statusReason ? ` Reason: ${competition.statusReason}` : ""}
           </Notice>
+        ) : justRegistered && competition.phase === "open" ? (
+          <Registered entry={entry} />
+        ) : entry.rounds.some((round) => round.result && round.result.outcome !== "out") && !sentRound ? (
+          <GoodResult entry={entry} />
         ) : entry.confirmed ? (
           competition.phase === "ended" ? null : <Notice tone="good">Your registration is confirmed.</Notice>
         ) : competition.phase === "closed" || competition.phase === "ended" ? (
@@ -74,6 +145,8 @@ function EntryPage() {
                 number={index + 1}
                 live={competition.status === "published"}
                 confirmed={entry.confirmed}
+                justSent={sentRound === round.id}
+                onSent={() => setSentRound(round.id)}
               />
             ))}
           </div>
@@ -91,6 +164,7 @@ function EntryPage() {
                       : "You can join another team or register again while registration is open."
                 }
                 confirmLabel={alone ? "Withdraw" : "Leave"}
+                doneText={alone ? `You are out of ${competition.title}.` : "You left the team."}
                 action={() => leaveEntryFn({ data: { entryId: entry.id } })}
                 onDone={async () => {
                   await router.navigate({ to: "/dashboard" });

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { LinesPlaceholder } from "@/components/common/Placeholders";
 import { QuestionBankShell } from "@/components/admin/QuestionBankShell";
 import { QuestionTestForm } from "@/components/admin/QuestionTestForm";
 import { requireAdminRoute } from "@/lib/admin-guard";
@@ -26,7 +27,7 @@ function EditTestPage() {
 
   return (
     <QuestionBankShell title={test?.name ?? "Edit test"}>
-      {test ? <QuestionTestForm test={test} /> : <p className="text-sm text-muted-foreground">Loading test…</p>}
+      {test ? <QuestionTestForm test={test} /> : <LinesPlaceholder />}
     </QuestionBankShell>
   );
 }

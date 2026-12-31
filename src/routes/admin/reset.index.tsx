@@ -54,8 +54,8 @@ function AdminResetRequestPage() {
             </AppLink>
           </p>
         ) : null}
-        <Button type="submit" size="xl" className="mt-6 w-full" disabled={pending}>
-          {pending ? "Please wait…" : "Create reset link"}
+        <Button type="submit" size="xl" className="mt-6 w-full" pending={pending}>
+          Create reset link
         </Button>
         <p className="mt-4 text-center text-sm">
           <AppLink href="/admin/login" className="font-medium text-navy underline underline-offset-4">

@@ -45,7 +45,7 @@ function AdminCoursesPage() {
           const published = !overrides.hidden.includes(course.id) && meta.published;
           return (
             <li key={course.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
-              <AppLink href={`/admin/course/${course.id}/builder`} className="font-semibold text-navy">
+              <AppLink href={`/admin/course/${course.id}/builder`} className="inline-flex min-h-11 items-center font-semibold lg:min-h-0 text-navy">
                 {course.title}
               </AppLink>
               <p className="mt-1 text-sm text-muted-foreground">

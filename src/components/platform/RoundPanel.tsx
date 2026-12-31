@@ -1,7 +1,8 @@
 import { useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import { toast } from "sonner";
+import { z } from "zod";
 
+import { Done } from "@/components/common/Done";
 import { Field } from "@/components/platform/Field";
 import { Moment } from "@/components/platform/Moment";
 import { Notice, Problem } from "@/components/platform/Notice";
@@ -15,6 +16,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { submitWorkFn } from "@/lib/platform/platform.functions";
 import type { RoundProgress } from "@/lib/platform/types";
+import { useSession } from "@/lib/session";
+import { useKeptDraft } from "@/lib/use-kept-draft";
+
+const textShape = z.object({ body: z.string(), links: z.string() });
 
 /** One round as a participant sees it: dates, instructions, their work and their result. */
 export function RoundPanel({
@@ -23,12 +28,17 @@ export function RoundPanel({
   number,
   live,
   confirmed,
+  justSent,
+  onSent,
 }: {
   entryId: string;
   round: RoundProgress;
   number: number;
   live: boolean;
   confirmed: boolean;
+  /** The work was sent a moment ago, on this visit. */
+  justSent: boolean;
+  onSent: () => void;
 }) {
   const [editing, setEditing] = useState(false);
   const canSubmit = live && round.kind === "submission" && round.canTakePart && round.timing === "open";
@@ -67,6 +77,15 @@ export function RoundPanel({
           </Button>
         ) : null}
 
+        {justSent && round.submission ? (
+          <Done title="We have your work">
+            {round.endsAt ? (
+              <p>
+                You can change it until <Moment at={round.endsAt} />.
+              </p>
+            ) : null}
+          </Done>
+        ) : null}
         {round.submission ? (
           <div className="border-t border-border pt-4">
             <h3 className="mb-2 font-semibold text-navy">Your submission</h3>
@@ -78,7 +97,7 @@ export function RoundPanel({
             Change your submission
           </Button>
         ) : null}
-        {canSubmit && (!round.submission || editing) ? <SubmissionForm entryId={entryId} round={round} /> : null}
+        {canSubmit && (!round.submission || editing) ? <SubmissionForm entryId={entryId} round={round} onSent={onSent} /> : null}
         {round.kind === "submission" && !canSubmit && !round.submission && live && !round.result ? (
           <p className="text-sm text-muted-foreground">{waitingText(round, confirmed)}</p>
         ) : null}
@@ -94,12 +113,18 @@ function waitingText(round: RoundProgress, confirmed: boolean) {
   return "You can submit when this round opens.";
 }
 
-function SubmissionForm({ entryId, round }: { entryId: string; round: RoundProgress }) {
+function SubmissionForm({ entryId, round, onSent }: { entryId: string; round: RoundProgress; onSent: () => void }) {
   const router = useRouter();
   const { run, pending, problem, fields } = useAction();
   const previous = round.submission;
-  const [body, setBody] = useState(previous?.body ?? "");
-  const [links, setLinks] = useState((previous?.links ?? []).join("\n"));
+  const { user } = useSession();
+  // The version is part of the name, so words kept before a teammate's change never replace it.
+  const [text, setText, forgetText] = useKeptDraft(
+    `iqmath.submission.${user?.id ?? ""}.${entryId}.${round.id}.${previous?.version ?? 0}`,
+    textShape,
+    () => ({ body: previous?.body ?? "", links: (previous?.links ?? []).join("\n") }),
+  );
+  const { body, links } = text;
   const [file, setFile] = useState<File | null>(null);
   const [keepFile, setKeepFile] = useState(Boolean(previous?.file));
   const linkError = Object.entries(fields).find(([key]) => key.startsWith("links"))?.[1];
@@ -111,8 +136,9 @@ function SubmissionForm({ entryId, round }: { entryId: string; round: RoundProgr
     if (file) form.set("file", file);
     const result = await run(submitWorkFn({ data: form }));
     if (!result.ok) return;
-    toast.success("Submission received.");
+    forgetText();
     await router.invalidate();
+    onSent();
   };
 
   return (
@@ -126,10 +152,10 @@ function SubmissionForm({ entryId, round }: { entryId: string; round: RoundProgr
     >
       <h3 className="font-semibold text-navy">{previous ? "Replace your submission" : "Submit your work"}</h3>
       <Field label="Description" error={fields["body"]}>
-        {(control) => <Textarea {...control} rows={5} maxLength={10_000} value={body} onChange={(event) => setBody(event.target.value)} />}
+        {(control) => <Textarea {...control} rows={5} maxLength={10_000} value={body} onChange={(event) => setText({ ...text, body: event.target.value })} />}
       </Field>
       <Field label="Links" optional hint="One per line, up to 5. For example your repository, demo or video." error={linkError}>
-        {(control) => <Textarea {...control} rows={3} value={links} onChange={(event) => setLinks(event.target.value)} />}
+        {(control) => <Textarea {...control} rows={3} value={links} onChange={(event) => setText({ ...text, links: event.target.value })} />}
       </Field>
       {previous?.file ? (
         <label className="flex min-h-11 items-center gap-2 text-sm">
@@ -150,8 +176,8 @@ function SubmissionForm({ entryId, round }: { entryId: string; round: RoundProgr
       </Field>
       <Problem message={problem} />
       <Notice>Your whole team can change this until the round closes. Only the last version counts.</Notice>
-      <Button type="submit" size="xl" className="w-full sm:w-auto" disabled={pending}>
-        {pending ? "Sending…" : previous ? "Send the new version" : "Submit"}
+      <Button type="submit" size="xl" className="w-full sm:w-auto" pending={pending}>
+        {previous ? "Send the new version" : "Submit"}
       </Button>
     </form>
   );

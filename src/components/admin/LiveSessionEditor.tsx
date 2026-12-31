@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { LinesPlaceholder } from "@/components/common/Placeholders";
 import { AdminField } from "@/components/admin/AdminField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,7 +25,7 @@ export function LiveSessionEditor({ item }: { item: CatalogItem }) {
   const [consultant, setConsultant] = useState<LiveConsultant | null>(null);
 
   if (!ready) {
-    return <p className="text-sm text-muted-foreground">Loading live session structure…</p>;
+    return <LinesPlaceholder />;
   }
 
   const currentGuide = guide ?? liveGuideFor(item.slug, item, content.liveGuides);

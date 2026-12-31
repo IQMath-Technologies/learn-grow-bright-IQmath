@@ -38,6 +38,7 @@ export function TeamPanel({ entry }: { entry: EntryView }) {
                 title={`Remove ${member.name}?`}
                 description="They can join another team while registration is open. Your invitation link keeps working for anyone who has it."
                 confirmLabel="Remove"
+                doneText={`${member.name} is out of the team.`}
                 action={() => removeTeammateFn({ data: { entryId: entry.id, userId: member.userId } })}
                 onDone={() => router.invalidate()}
               />
@@ -90,7 +91,7 @@ function Invitations({ entry }: { entry: EntryView }) {
         <Field label="Or invite by email" error={fields["email"]}>
           {(control) => <Input {...control} type="email" value={email} onChange={(event) => setEmail(event.target.value)} />}
         </Field>
-        <Button type="submit" variant="outline" className="mt-2 h-11 w-full lg:h-11" disabled={pending || !email.trim()}>
+        <Button type="submit" variant="outline" className="mt-2 h-11 w-full lg:h-11" pending={pending} disabled={!email.trim()}>
           Send invitation
         </Button>
       </form>

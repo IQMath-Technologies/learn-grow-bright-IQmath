@@ -79,8 +79,8 @@ function NewCompetitionPage() {
             </Field>
           ) : null}
           <Problem message={problem} />
-          <Button type="submit" size="xl" className="w-full sm:w-auto" disabled={pending}>
-            {pending ? "Creating…" : "Create draft"}
+          <Button type="submit" size="xl" className="w-full sm:w-auto" pending={pending}>
+            Create draft
           </Button>
         </form>
     </FormPage>

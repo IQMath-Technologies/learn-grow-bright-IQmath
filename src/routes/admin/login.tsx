@@ -77,8 +77,8 @@ function AdminLoginPage() {
           />
         </label>
         {error ? <p className="mt-3 text-sm text-destructive">{error}</p> : null}
-        <Button type="submit" size="xl" className="mt-6 w-full" disabled={pending}>
-          {pending ? "Please wait…" : "Log in"}
+        <Button type="submit" size="xl" className="mt-6 w-full" pending={pending}>
+          Log in
         </Button>
         <p className="mt-4 text-center text-sm">
           <AppLink href="/admin/reset" className="font-medium text-navy underline underline-offset-4">

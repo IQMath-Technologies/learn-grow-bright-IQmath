@@ -4,10 +4,12 @@ import { AppLink } from "@/components/common/AppLink";
 import { CompetitionDetails } from "@/components/platform/CompetitionDetails";
 import { CopyButton } from "@/components/platform/CopyButton";
 import { Notice } from "@/components/platform/Notice";
+import { VerifyEmailNotice } from "@/components/platform/VerifyEmail";
 import { Button } from "@/components/ui/button";
 import { loaded } from "@/lib/platform/guards";
 import { findMyEntryFn, getCompetitionFn } from "@/lib/platform/platform.functions";
 import type { CompetitionPhase } from "@/lib/platform/types";
+import { useSession } from "@/lib/session";
 import { pageTitle } from "@/lib/site-config";
 
 export const Route = createFileRoute("/competitions/$slug/")({
@@ -73,8 +75,19 @@ function MainButton({ className }: { className: string }) {
   );
 }
 
+/** Says before the form, not after it, that registering needs a confirmed email. */
+function EmailFirst({ slug }: { slug: string }) {
+  const { ready, user } = useSession();
+  if (!ready || user?.emailVerified) return null;
+  return user ? (
+    <VerifyEmailNotice next={`/competitions/${slug}/register`} />
+  ) : (
+    <p className="py-1 text-center text-sm text-pretty text-muted-foreground">You need a free account with a confirmed email to register.</p>
+  );
+}
+
 function CompetitionPage() {
-  const { competition, siteUrl } = Route.useLoaderData();
+  const { competition, siteUrl, entryId } = Route.useLoaderData();
   return (
     <CompetitionDetails
       competition={competition}
@@ -90,6 +103,7 @@ function CompetitionPage() {
             </Notice>
           ) : null}
           <MainButton className="hidden w-full lg:inline-flex" />
+          {competition.phase === "open" && !entryId ? <EmailFirst slug={competition.slug} /> : null}
           <CopyButton text={`${siteUrl}/competitions/${competition.slug}`} label="Copy link to share" className="h-11 w-full lg:h-11" />
           <AppLink
             href={`/contact?report=${competition.slug}`}

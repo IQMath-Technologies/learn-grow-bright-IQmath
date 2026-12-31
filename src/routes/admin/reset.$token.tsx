@@ -65,8 +65,8 @@ function AdminResetCompletePage() {
           />
         </label>
         {error ? <p className="mt-3 text-sm text-destructive">{error}</p> : null}
-        <Button type="submit" size="xl" className="mt-6 w-full" disabled={pending}>
-          {pending ? "Please wait…" : "Save password"}
+        <Button type="submit" size="xl" className="mt-6 w-full" pending={pending}>
+          Save password
         </Button>
         <p className="mt-4 text-center text-sm">
           <AppLink href="/admin/login" className="font-medium text-navy underline underline-offset-4">

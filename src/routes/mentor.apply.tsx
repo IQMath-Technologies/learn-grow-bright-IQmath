@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { z } from "zod";
 
 import { FormPage } from "@/components/common/FormPage";
 import { Field } from "@/components/platform/Field";
@@ -11,6 +12,9 @@ import { loginPath } from "@/lib/auth-path";
 import { addInboxItem } from "@/lib/inbox";
 import { usePushPath } from "@/lib/nav";
 import { useSession } from "@/lib/session";
+import { handOver, takeOver } from "@/lib/use-kept-draft";
+
+const answersShape = z.object({ domain: z.string(), experience: z.string() });
 
 export const Route = createFileRoute("/mentor/apply")({
   head: () => ({ meta: [{ title: "Become a mentor | IQmath Technologies" }] }),
@@ -22,6 +26,14 @@ function MentorApply() {
   const pushPath = usePushPath();
   const [domain, setDomain] = useState("");
   const [experience, setExperience] = useState("");
+
+  useEffect(() => {
+    const typed = takeOver("mentor", answersShape);
+    if (!typed) return;
+    setDomain(typed.domain);
+    setExperience(typed.experience);
+  }, []);
+
   return (
     <FormPage
       title="Become a mentor"
@@ -40,6 +52,7 @@ function MentorApply() {
         onSubmit={(event) => {
           event.preventDefault();
           if (!user) {
+            handOver("mentor", { domain, experience });
             pushPath(loginPath("/mentor/apply"));
             return;
           }

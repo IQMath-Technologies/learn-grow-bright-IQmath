@@ -38,6 +38,7 @@ function RoundDesk() {
   const setOutcome = async (outcome: Outcome) => {
     const result = await run(setOutcomesFn({ data: { competitionId, roundId, entryIds: ticked, outcome } }));
     if (!result.ok) return;
+    toast.success(`${ticked.length} ${ticked.length === 1 ? "entry" : "entries"} marked: ${outcomeLabels[outcome]}. Nobody sees it until you publish.`);
     setTicked([]);
     await router.invalidate();
   };

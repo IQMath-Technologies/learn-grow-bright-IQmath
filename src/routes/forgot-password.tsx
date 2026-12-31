@@ -56,8 +56,8 @@ function ForgotPasswordPage() {
             )}
           </Field>
           <Problem message={problem} />
-          <Button type="submit" size="xl" className="w-full" disabled={pending}>
-            {pending ? "Sending…" : "Send the link"}
+          <Button type="submit" size="xl" className="w-full" pending={pending}>
+            Send the link
           </Button>
         </form>
       )}

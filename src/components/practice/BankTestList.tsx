@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
+import { LinesPlaceholder } from "@/components/common/Placeholders";
 import { EmptyState } from "@/components/app/EmptyState";
 import { AppLink } from "@/components/common/AppLink";
 import type { Surface } from "@/lib/app-path";
@@ -34,7 +35,7 @@ export function BankTestList({
     [kind, tests],
   );
 
-  if (!ready) return <p className="text-sm text-muted-foreground">Loading published tests…</p>;
+  if (!ready) return <LinesPlaceholder />;
   if (visible.length === 0) {
     return kind ? null : <EmptyState title="No published tests" note="Ask an admin to publish a question-bank test." />;
   }

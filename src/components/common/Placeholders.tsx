@@ -43,3 +43,14 @@ export function TextPlaceholder() {
     </div>
   );
 }
+
+/** Grey lines where a short part of a page will be. */
+export function LinesPlaceholder() {
+  return (
+    <div role="status" aria-label="Loading" className="space-y-3">
+      <Skeleton className="h-5 max-w-sm" />
+      <Skeleton className="h-5 max-w-lg" />
+      <Skeleton className="h-5 max-w-md" />
+    </div>
+  );
+}

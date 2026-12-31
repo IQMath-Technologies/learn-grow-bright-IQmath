@@ -277,7 +277,7 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
       ) : null}
 
       <Dialog open={openRow !== null} onOpenChange={(open) => !open && setOpenRow(null)}>
-        <DialogContent className="max-h-[90dvh] w-[calc(100vw-1.5rem)] overflow-y-auto sm:w-full">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{openRow?.name ?? "Registration"}</DialogTitle>
             <DialogDescription>Full registration details for {openRow?.title ?? "this event"}.</DialogDescription>

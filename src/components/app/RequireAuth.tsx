@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 
+import { TextPlaceholder } from "@/components/common/Placeholders";
 import { loginPath } from "@/lib/auth-path";
 import { usePushPath } from "@/lib/nav";
 import { useSession } from "@/lib/session";
@@ -14,11 +15,6 @@ export function RequireAuth({ children }: { children: ReactNode }) {
     pushPath(loginPath(next));
   }, [pushPath, ready, user]);
 
-  if (!ready) {
-    return <p className="container-page py-8 text-sm text-muted-foreground">Loading your account…</p>;
-  }
-  if (!user) {
-    return <p className="container-page py-8 text-sm text-muted-foreground">Redirecting to sign in…</p>;
-  }
+  if (!ready || !user) return <TextPlaceholder />;
   return children;
 }

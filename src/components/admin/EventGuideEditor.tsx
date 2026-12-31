@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { LinesPlaceholder } from "@/components/common/Placeholders";
 import { AdminField } from "@/components/admin/AdminField";
 import {
   AgendaEditor,
@@ -30,7 +31,7 @@ export function EventGuideEditor({ item }: { item: CatalogItem }) {
   const [guide, setGuide] = useState<EventGuide | null>(null);
 
   if (!ready) {
-    return <p className="text-sm text-muted-foreground">Loading event structure…</p>;
+    return <LinesPlaceholder />;
   }
 
   const current = guide ?? eventGuideFor(item.slug, item, content.eventGuides);

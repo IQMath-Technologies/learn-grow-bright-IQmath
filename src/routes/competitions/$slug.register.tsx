@@ -1,21 +1,26 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState } from "react";
+import { z } from "zod";
 
 import { FormGroup } from "@/components/common/FormGroup";
 import { FormPage } from "@/components/common/FormPage";
 import { Field } from "@/components/platform/Field";
 import { Moment } from "@/components/platform/Moment";
 import { Problem } from "@/components/platform/Notice";
-import { missingOccupation, ProfileFields, readProfileDraft, toProfileDraft } from "@/components/platform/ProfileFields";
+import { missingOccupation, profileDraftShape, ProfileFields, readProfileDraft, toProfileDraft } from "@/components/platform/ProfileFields";
 import { ShareConsent } from "@/components/platform/ShareConsent";
-import { useAction } from "@/components/platform/use-action";
-import { VerifyEmailNotice } from "@/components/platform/VerifyEmail";
+import { focusFirstProblem, useAction } from "@/components/platform/use-action";
+import { ResendVerification, VerifyEmailNotice } from "@/components/platform/VerifyEmail";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { loaded, requireAccount } from "@/lib/platform/guards";
 import { teamSizeLabel } from "@/lib/platform/moments";
 import { findMyEntryFn, getCompetitionFn, getProfileFn, registerFn } from "@/lib/platform/platform.functions";
+import { useSession } from "@/lib/session";
 import { pageTitle } from "@/lib/site-config";
+import { useKeptDraft } from "@/lib/use-kept-draft";
+
+const answersShape = z.object({ draft: profileDraftShape, teamName: z.string() });
 
 export const Route = createFileRoute("/competitions/$slug/register")({
   beforeLoad: requireAccount,
@@ -39,8 +44,13 @@ function RegisterPage() {
   const { competition, profile } = Route.useLoaderData();
   const navigate = Route.useNavigate();
   const { run, pending, problem, fields } = useAction();
-  const [draft, setDraft] = useState(() => toProfileDraft(profile));
-  const [teamName, setTeamName] = useState("");
+  const { user } = useSession();
+  const [answers, setAnswers, forgetAnswers] = useKeptDraft(`iqmath.register.${user?.id ?? ""}.${competition.id}`, answersShape, () => ({
+    draft: toProfileDraft(profile),
+    teamName: "",
+  }));
+  const { draft, teamName } = answers;
+  const [leaving, setLeaving] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [blocked, setBlocked] = useState<Record<string, string>>({});
   const teamEvent = competition.maxTeamSize > 1;
@@ -53,9 +63,15 @@ function RegisterPage() {
       ...(agreed ? {} : { agreed: "Agree to share these details to continue." }),
     };
     setBlocked(problems);
-    if (!input || !agreed) return;
+    if (!input || !agreed) {
+      focusFirstProblem();
+      return;
+    }
     const result = await run(registerFn({ data: { slug: competition.slug, teamName: teamName.trim(), agreed, profile: input } }));
-    if (result.ok) await navigate({ to: "/dashboard/entries/$id", params: { id: result.data.entryId } });
+    if (!result.ok) return;
+    setLeaving(true);
+    forgetAnswers();
+    await navigate({ to: "/dashboard/entries/$id", params: { id: result.data.entryId }, state: { justRegistered: true } });
   };
 
   return (
@@ -94,19 +110,21 @@ function RegisterPage() {
               hint="Joining someone's team? Use the link they send you instead."
               error={errors["teamName"]}
             >
-              {(control) => <Input {...control} maxLength={100} value={teamName} onChange={(event) => setTeamName(event.target.value)} />}
+              {(control) => <Input {...control} maxLength={100} value={teamName} onChange={(event) => setAnswers({ ...answers, teamName: event.target.value })} />}
             </Field>
           </FormGroup>
         ) : null}
         <FormGroup title="Your details">
-          <ProfileFields draft={draft} errors={errors} onChange={setDraft} />
+          <ProfileFields draft={draft} errors={errors} onChange={(next) => setAnswers({ ...answers, draft: next })} />
         </FormGroup>
         <FormGroup title="What the organiser sees">
           <ShareConsent organisation={competition.organisationName} agreed={agreed} error={errors["agreed"]} onChange={setAgreed} />
         </FormGroup>
         <Problem message={problem} />
-        <Button type="submit" size="xl" className="w-full" disabled={pending}>
-          {pending ? "Registering…" : "Register"}
+        {/* The answers stay here, so they can confirm in their inbox and come back to press Register. */}
+        {problem && user && !user.emailVerified ? <ResendVerification next={`/competitions/${competition.slug}/register`} /> : null}
+        <Button type="submit" size="xl" className="w-full" pending={pending || leaving}>
+          Register
         </Button>
       </form>
     </FormPage>

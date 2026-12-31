@@ -1,4 +1,5 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { toast } from "sonner";
 
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Moment } from "@/components/platform/Moment";
@@ -24,7 +25,9 @@ function ContactMessagesPage() {
 
   const setHandled = async (messageId: string, handled: boolean) => {
     const result = await run(setMessageHandledFn({ data: { messageId, handled } }));
-    if (result.ok) await router.invalidate();
+    if (!result.ok) return;
+    if (handled) toast("Marked as handled.", { action: { label: "Undo", onClick: () => void setHandled(messageId, false) } });
+    await router.invalidate();
   };
 
   return (

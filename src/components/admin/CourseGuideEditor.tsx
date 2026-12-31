@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { LinesPlaceholder } from "@/components/common/Placeholders";
 import { AdminField } from "@/components/admin/AdminField";
 import { CourseModulesEditor } from "@/components/admin/CourseModulesEditor";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ export function CourseGuideEditor({ item }: { item: CatalogItem }) {
   const [guide, setGuide] = useState<CourseGuide | null>(null);
 
   if (!ready) {
-    return <p className="text-sm text-muted-foreground">Loading course structure…</p>;
+    return <LinesPlaceholder />;
   }
 
   const current = guide ?? courseGuideFor(item.slug, item, lessons, content.courseGuides);

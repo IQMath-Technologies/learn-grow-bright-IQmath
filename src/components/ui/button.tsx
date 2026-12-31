@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import { LoaderCircle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -41,13 +42,35 @@ const buttonVariants = cva(
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  /** The work this button started is still running: shows a spinner, keeps the width, ignores more presses. */
+  pending?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, pending = false, children, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
+    if (pending && !asChild) {
+      return (
+        <button
+          {...props}
+          ref={ref}
+          // Not "disabled", which would drop the keyboard's place on the page.
+          aria-busy="true"
+          aria-disabled="true"
+          onClick={(event) => event.preventDefault()}
+          className={cn(buttonVariants({ variant, size, className }), "pointer-events-none relative")}
+        >
+          <span className="inline-flex items-center gap-2 opacity-0">{children}</span>
+          <span className="absolute inset-0 inline-flex items-center justify-center">
+            <LoaderCircle className="size-5! animate-spin motion-reduce:animate-none" aria-hidden="true" />
+          </span>
+        </button>
+      );
+    }
     return (
-      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props}>
+        {children}
+      </Comp>
     );
   },
 );

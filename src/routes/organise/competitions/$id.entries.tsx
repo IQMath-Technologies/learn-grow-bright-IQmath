@@ -57,7 +57,13 @@ function EntriesTab() {
 
   if (entries.length === 0) {
     return (
-      <EmptyState title="Nobody has registered yet" note="Share the public page to get the word out." />
+      <EmptyState
+        title="Nobody has registered yet"
+        note="Share the public page to get the word out."
+        action={
+          <CopyButton text={new URL(`/competitions/${competition.slug}`, typeof window === "undefined" ? "http://localhost" : window.location.origin).href} label="Copy the link" />
+        }
+      />
     );
   }
 
@@ -189,6 +195,7 @@ function MemberRow({
         title={`Remove ${member.name}?`}
         description="They are taken out of this competition and get an email with your reason. A team left with too few members is out of the competition once registration has closed."
         confirmLabel="Remove"
+        doneText={`${member.name} is out of the competition.`}
         reasonLabel="Reason, shown to them"
         action={(reason) =>
           organiserRemoveMemberFn({

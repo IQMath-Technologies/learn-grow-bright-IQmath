@@ -1,6 +1,7 @@
-import { createFileRoute, Outlet, useRouter, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useHydrated, useLocation, useRouter, useRouterState } from "@tanstack/react-router";
 
 import { AppLink } from "@/components/common/AppLink";
+import { Done } from "@/components/common/Done";
 import { ConfirmButton } from "@/components/platform/ConfirmButton";
 import { Notice } from "@/components/platform/Notice";
 import { AccountPage } from "@/components/platform/PageShell";
@@ -59,6 +60,7 @@ function CompetitionLayout() {
           <AppLink
             key={tab.href}
             href={tab.href}
+            keepScroll
             aria-current={pathname === tab.href ? "page" : undefined}
             className={cn(
               "inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-medium",
@@ -75,6 +77,9 @@ function CompetitionLayout() {
 }
 
 function StatusNotice({ competition }: { competition: CompetitionView }) {
+  // The server cannot see this mark, so it counts only once the page is running in the browser.
+  const hydrated = useHydrated();
+  const justSent = useLocation({ select: (location) => location.state.justSentForReview === true });
   switch (competition.status) {
     case "draft":
       return competition.statusReason ? (
@@ -83,7 +88,13 @@ function StatusNotice({ competition }: { competition: CompetitionView }) {
         </Notice>
       ) : null;
     case "in_review":
-      return <Notice className="mb-6">Our team is checking this listing. We email you when it is decided. To change something, withdraw it from review first.</Notice>;
+      return hydrated && justSent ? (
+        <div className="mb-6">
+          <Done title="Sent for review">
+            Our team checks it and emails you when it is decided. To change something before then, withdraw it from review.
+          </Done>
+        </div>
+      ) : <Notice className="mb-6">Our team is checking this listing. We email you when it is decided. To change something, withdraw it from review first.</Notice>;
     case "cancelled":
     case "removed":
       return (
@@ -107,6 +118,7 @@ function ListingActions({ competition }: { competition: CompetitionView }) {
         title="Withdraw from review?"
         description="It becomes a draft again so you can change it. Send it for review again when it is ready."
         confirmLabel="Withdraw"
+        doneText="It is a draft again. You can change it now."
         destructive={false}
         action={() => changeListingFn({ data: { competitionId: competition.id, action: "withdraw" } })}
         onDone={refresh}
@@ -120,9 +132,10 @@ function ListingActions({ competition }: { competition: CompetitionView }) {
         title="Delete this draft?"
         description="The draft and everything in it is removed for good."
         confirmLabel="Delete"
+        doneText="Draft deleted."
         action={() => changeListingFn({ data: { competitionId: competition.id, action: "delete" } })}
         onDone={async () => {
-          await router.navigate({ to: "/organise" });
+          await router.navigate({ to: "/organise", ignoreBlocker: true });
         }}
       />
     );

@@ -43,8 +43,8 @@ export function BannerPanel({ competitionId, bannerUrl }: { competitionId: strin
         }}
       />
       <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" disabled={pending} onClick={() => picker.current?.click()}>
-          {pending ? "Saving…" : bannerUrl ? "Replace" : "Choose an image"}
+        <Button type="button" variant="outline" pending={pending} onClick={() => picker.current?.click()}>
+          {bannerUrl ? "Replace" : "Choose an image"}
         </Button>
         {bannerUrl ? (
           <Button type="button" variant="ghost" disabled={pending} onClick={() => void save(null)}>

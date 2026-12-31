@@ -24,6 +24,16 @@ export function fieldErrorsFromRejection(error: unknown): FieldErrors | null {
   }
 }
 
+/** Takes the person to the first answer that needs fixing. */
+export function focusFirstProblem() {
+  requestAnimationFrame(() => {
+    const first = document.querySelector<HTMLElement>("[aria-invalid='true']");
+    // Centred, so the fixed bars at the top and bottom do not cover it.
+    first?.scrollIntoView({ block: "center" });
+    first?.focus({ preventScroll: true });
+  });
+}
+
 /** Runs one server action at a time and keeps what the form needs to show about it. */
 export function useAction() {
   const router = useRouter();
@@ -53,14 +63,7 @@ export function useAction() {
       }
       setProblem(result.message);
       setFields(result.fields);
-      if (Object.keys(result.fields).length > 0) {
-        requestAnimationFrame(() => {
-          const first = document.querySelector<HTMLElement>("[aria-invalid='true']");
-          // Centred, so the fixed bars at the top and bottom do not cover it.
-          first?.scrollIntoView({ block: "center" });
-          first?.focus({ preventScroll: true });
-        });
-      }
+      if (Object.keys(result.fields).length > 0) focusFirstProblem();
       return result;
     },
     [router],

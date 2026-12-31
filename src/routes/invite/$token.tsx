@@ -8,7 +8,7 @@ import { AuthCard } from "@/components/app/AuthForm";
 import { Notice, Problem } from "@/components/platform/Notice";
 import { missingOccupation, ProfileFields, readProfileDraft, toProfileDraft } from "@/components/platform/ProfileFields";
 import { ShareConsent } from "@/components/platform/ShareConsent";
-import { useAction } from "@/components/platform/use-action";
+import { focusFirstProblem, useAction } from "@/components/platform/use-action";
 import { VerifyEmailNotice } from "@/components/platform/VerifyEmail";
 import { Button } from "@/components/ui/button";
 import { loginPath } from "@/lib/auth-path";
@@ -95,6 +95,7 @@ function JoinForm({ token, invite, profile }: { token: string; invite: InviteVie
   const router = useRouter();
   const { run, pending, problem, fields } = useAction();
   const [draft, setDraft] = useState(() => toProfileDraft(profile));
+  const [leaving, setLeaving] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [blocked, setBlocked] = useState<Record<string, string>>({});
   const errors = { ...fields, ...blocked };
@@ -105,9 +106,14 @@ function JoinForm({ token, invite, profile }: { token: string; invite: InviteVie
       ...(input ? {} : missingOccupation),
       ...(agreed ? {} : { agreed: "Agree to share these details to continue." }),
     });
-    if (!input || !agreed) return;
+    if (!input || !agreed) {
+      focusFirstProblem();
+      return;
+    }
     const result = await run(acceptInviteFn({ data: { token, agreed, profile: input } }));
-    if (result.ok) await router.navigate({ to: "/dashboard/entries/$id", params: { id: result.data.entryId } });
+    if (!result.ok) return;
+    setLeaving(true);
+    await router.navigate({ to: "/dashboard/entries/$id", params: { id: result.data.entryId }, state: { justRegistered: true } });
   };
 
   return (
@@ -126,8 +132,8 @@ function JoinForm({ token, invite, profile }: { token: string; invite: InviteVie
         <ShareConsent organisation={invite.organisationName} agreed={agreed} error={errors["agreed"]} onChange={setAgreed} />
       </FormGroup>
       <Problem message={problem} />
-      <Button type="submit" size="xl" className="w-full" disabled={pending}>
-        {pending ? "Joining…" : "Join the team"}
+      <Button type="submit" size="xl" className="w-full" pending={pending || leaving}>
+        Join the team
       </Button>
     </form>
   );

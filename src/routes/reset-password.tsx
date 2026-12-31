@@ -81,8 +81,8 @@ function ResetPasswordPage() {
             )}
           </Field>
           <Problem message={problem} />
-          <Button type="submit" size="xl" className="w-full" disabled={pending}>
-            {pending ? "Saving…" : "Save new password"}
+          <Button type="submit" size="xl" className="w-full" pending={pending}>
+            Save new password
           </Button>
         </form>
       )}

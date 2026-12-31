@@ -53,6 +53,7 @@ function ReviewListingPage() {
               title="Publish this listing?"
               description="It becomes public right away and the organiser gets an email."
               confirmLabel="Publish"
+              doneText={`${competition.title} is live. The organiser gets an email.`}
               action={() => decideCompetitionFn({ data: { competitionId: competition.id, approved: true, reason: "" } })}
               onDone={backToQueue}
             />
@@ -61,6 +62,7 @@ function ReviewListingPage() {
               title="Send it back to the organiser?"
               description="It becomes a draft again and the organiser gets an email with your reason."
               confirmLabel="Send back"
+              doneText={`${competition.title} went back to the organiser.`}
               reasonLabel="What must change"
               destructive={false}
               action={(reason) => decideCompetitionFn({ data: { competitionId: competition.id, approved: false, reason } })}

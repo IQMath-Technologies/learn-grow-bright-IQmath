@@ -14,6 +14,8 @@ type AppLinkProps = {
   href: string;
   className?: string;
   children: ReactNode;
+  /** Stay where the page is scrolled to, for tabs that change only the part below them. */
+  keepScroll?: boolean;
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "children" | "onClick">;
 
@@ -22,7 +24,7 @@ function isInternalHref(href: string) {
 }
 
 export const AppLink = forwardRef<HTMLAnchorElement, AppLinkProps>(function AppLink(
-  { href, className, children, onClick, onFocus, onMouseEnter, onTouchStart, ...props },
+  { href, className, children, keepScroll = false, onClick, onFocus, onMouseEnter, onTouchStart, ...props },
   ref,
 ) {
   const router = useRouter();
@@ -41,7 +43,7 @@ export const AppLink = forwardRef<HTMLAnchorElement, AppLinkProps>(function AppL
     }
     if (!isInternalHref(href)) return;
     event.preventDefault();
-    void router.navigate({ href });
+    void router.navigate({ href, resetScroll: !keepScroll });
   };
 
   const handleMouseEnter = (event: MouseEvent<HTMLAnchorElement>) => {

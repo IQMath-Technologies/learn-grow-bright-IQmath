@@ -11,6 +11,7 @@ import { imageForItem } from "@/lib/item-images";
 import { usePushPath } from "@/lib/nav";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import { handOver } from "@/lib/use-kept-draft";
 
 export type ItemFact = readonly [label: string, value: ReactNode];
 
@@ -77,11 +78,13 @@ function ItemTools({ item }: { item: CatalogItem }) {
         aria-pressed={saved}
         onClick={() => {
           if (!user) {
-            toast.error("Sign in to save items.");
+            handOver("save", item.id);
+            toast("Log in and we save it for you.");
             pushPath(loginPath(`${window.location.pathname}${window.location.search}`));
             return;
           }
           toggleSave(item.id);
+          if (saved) toast("Removed from saved.", { action: { label: "Undo", onClick: () => toggleSave(item.id) } });
         }}
       >
         <Heart className={cn("size-4", saved ? "fill-current" : "")} aria-hidden="true" />

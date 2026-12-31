@@ -14,6 +14,7 @@ import { useActivity } from "@/lib/activity";
 import { listingTitle } from "@/lib/listing-title";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import { handOver } from "@/lib/use-kept-draft";
 
 export function OpportunityCard({
   item,
@@ -36,11 +37,13 @@ export function OpportunityCard({
 
   const save = () => {
     if (!user) {
-      toast.error("Sign in to save items.");
+      handOver("save", item.id);
+      toast("Log in and we save it for you.");
       pushPath(loginPath(`${window.location.pathname}${window.location.search}`));
       return;
     }
     toggleSave(item.id);
+    if (saved) toast("Removed from saved.", { action: { label: "Undo", onClick: () => toggleSave(item.id) } });
   };
 
   if (variant === "poster") {

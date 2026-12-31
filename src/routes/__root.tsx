@@ -4,16 +4,17 @@ import {
   Link,
   createRootRouteWithContext,
   redirect,
-  useRouter,
   HeadContent,
   Scripts,
-  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useLocation } from "@tanstack/react-router";
+import { useRouterState } from "@tanstack/react-router";
 
 import { AppProviders } from "../components/app/AppProviders";
+import { NavigationProgress } from "../components/common/NavigationProgress";
+import { PageChange } from "../components/common/PageChange";
+import { PageError } from "../components/common/PageError";
 import { MobileBottomNav } from "../components/layout/MobileBottomNav";
 import { SiteFrame } from "../components/layout/SideMenu";
 import { SiteHeader } from "../components/layout/SiteHeader";
@@ -38,37 +39,6 @@ function NotFoundComponent() {
           </Button>
           <Button asChild size="xl" variant="outline">
             <Link to="/competitions">See competitions</Link>
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
-  const router = useRouter();
-
-  return (
-    <div className="flex min-h-[70dvh] items-center justify-center px-5">
-      <div className="max-w-md text-center">
-        <h1 className="text-3xl font-semibold text-balance text-navy lg:text-4xl">This page didn't load</h1>
-        <p className="mt-3 text-pretty text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button
-            type="button"
-            size="xl"
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-          >
-            Try again
-          </Button>
-          <Button asChild size="xl" variant="outline">
-            <a href="/">Go home</a>
           </Button>
         </div>
       </div>
@@ -126,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
+  errorComponent: PageError,
 });
 
 function RootShell({ children }: { children: ReactNode }) {
@@ -145,9 +115,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 const signInPages = new Set(["/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/onboarding"]);
 
+/** The tabs of one hosted competition are one page, so changing tab moves only what is under the tabs. */
+const hostedListing = /^(\/organise\/competitions\/[^/]+)\/.*$/;
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const pathname = useLocation({ select: (location) => location.pathname });
+  // The page on screen, not the one being fetched, so the old page stays still until the new one is ready.
+  const pathname = useRouterState({
+    select: ({ matches, location }) => (matches.length > 1 && matches.at(-1)?.pathname.replace(/(.)\/$/, "$1")) || location.pathname,
+  });
   const adminRoute = pathname.startsWith("/admin");
   const playerRoute = pathname.startsWith("/learn/courses/") && pathname.endsWith("/learn");
   const assessmentRoute =
@@ -171,6 +147,8 @@ function RootComponent() {
           >
             Skip to content
           </a>
+          <NavigationProgress />
+          <PageChange page={pathname} />
           <div className="flex min-h-dvh flex-col">
             <SiteFrame
               sideMenu={sideMenu}
@@ -180,8 +158,9 @@ function RootComponent() {
               <AnimatePresence initial={false}>
                 <motion.main
                   id="main"
-                  key={pathname}
-                  className={`min-w-0 flex-1 ${bare ? "" : "pb-6 lg:pb-10"}`}
+                  tabIndex={-1}
+                  key={pathname.replace(hostedListing, "$1")}
+                  className={`min-w-0 flex-1 outline-none ${bare ? "" : "pb-6 lg:pb-10"}`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.12, ease: "easeOut" }}
