@@ -15,7 +15,7 @@ import { readLms, writeLms, type ArenaProblem, type ArenaTest } from "@/lib/lms-
 
 export const Route = createFileRoute("/admin/code-arena")({
   beforeLoad: () => requireAdminRoute("/admin/code-arena"),
-  head: () => ({ meta: [{ title: "Code Arena | IQmath Technologies" }] }),
+  head: () => ({ meta: [{ title: "Code arena | IQmath Technologies" }] }),
   component: CodeArenaAdminPage,
 });
 
@@ -57,7 +57,7 @@ function CodeArenaAdminPage() {
   };
 
   return (
-    <AdminShell title="Code Arena">
+    <AdminShell title="Code arena">
       <form
         className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { EmptyState } from "@/components/app/EmptyState";
 import { CodeCompiler } from "@/components/coding/CodeCompiler";
+import { AppLink } from "@/components/common/AppLink";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { readLms, writeLms, type ArenaTest } from "@/lib/lms-store";
@@ -127,9 +129,22 @@ export function ArenaPlay({ onDone }: { onDone: () => void }) {
     );
   }
 
+  if (openTests.length === 0) {
+    return (
+      <EmptyState
+        title="No code test is open right now"
+        note="When your college or trainer opens one, it shows up here. Until then you can practise in the Coding Lab."
+        action={
+          <Button asChild className="h-11">
+            <AppLink href="/dashboard/catalog/practice/coding">Open the Coding Lab</AppLink>
+          </Button>
+        }
+      />
+    );
+  }
+
   return (
     <ul className="space-y-4">
-      {openTests.length === 0 ? <li className="text-muted-foreground">No open challenges right now.</li> : null}
       {openTests.map((test) => (
         <li key={test.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
           <p className="text-lg font-semibold text-navy">{test.title}</p>

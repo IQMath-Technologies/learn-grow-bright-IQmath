@@ -69,7 +69,7 @@ export function BankTestList({
                       href={href}
                       className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground"
                     >
-                      {user ? "Start test" : "Sign in to start"}
+                      {user ? "Start test" : "Log in to start"}
                     </AppLink>
                   </article>
                 );

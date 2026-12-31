@@ -7,7 +7,7 @@ export const Route = createFileRoute("/practice/interviews/")({
   component: () => (
     <KindListing
       title="Mock Interviews"
-      description="Read the interview details, then sign in to book."
+      description="Practise an interview and get feedback."
       kind="mock-interview"
     />
   ),

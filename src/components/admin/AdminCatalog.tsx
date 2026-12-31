@@ -149,7 +149,6 @@ function CatalogAreaSection({
   return (
     <section className="space-y-4">
       <div>
-        <p className="text-sm font-medium text-muted-foreground">{area.number}</p>
         <h2 className="text-xl font-semibold text-navy">{area.title}</h2>
         <p className="text-sm text-muted-foreground">{area.description}</p>
       </div>

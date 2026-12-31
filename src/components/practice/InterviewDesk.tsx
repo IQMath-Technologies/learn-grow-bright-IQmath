@@ -37,7 +37,7 @@ export function InterviewDesk({
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
   if (!user) {
-    return <p className="text-sm text-muted-foreground">Sign in to schedule this sample mock interview.</p>;
+    return <p className="text-sm text-muted-foreground">Log in to schedule this sample mock interview.</p>;
   }
 
   if (lockedReason) {

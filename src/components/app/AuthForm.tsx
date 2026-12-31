@@ -94,7 +94,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next: strin
             )}
           </Field>
         ) : null}
-        <Field label="Email" hint={signingUp ? "We send a link here to confirm it is yours." : undefined}>
+        <Field label="Email" hint={signingUp ? "We send a link here. Open it before you enter a competition." : undefined}>
           {(control) => (
             <Input {...control} name="email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
           )}

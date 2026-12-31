@@ -3,6 +3,7 @@ import { ItemSection } from "@/components/practice/ItemPage";
 import type { CatalogItem } from "@/lib/catalog";
 import { listingDate } from "@/lib/catalog-index";
 import { authorImageFor, type LiveSessionGuide } from "@/lib/live-session";
+import { priceText } from "@/lib/plans";
 
 export function LiveSessionDetailsPanel({ item }: { item: CatalogItem }) {
   return (
@@ -23,7 +24,7 @@ export function LiveSessionDetailsPanel({ item }: { item: CatalogItem }) {
           facts={[
             ["Course name", item.title],
             ["Duration", item.duration],
-            ["Price", item.priceInr === 0 ? "Free" : `₹${item.priceInr}`],
+            ["Price", priceText(item.priceInr)],
             ["Level", item.level],
             ["Starts", item.startsOn ? listingDate(item.startsOn) : "Date to be announced"],
             ["Seats left", item.seatsLeft ?? "Open"],

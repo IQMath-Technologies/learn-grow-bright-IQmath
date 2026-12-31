@@ -91,6 +91,7 @@ function ModuleDetailPage() {
                 onChange={() => setOptions(options.map((entry, entryIndex) => ({ ...entry, isCorrect: entryIndex === index })))}
               />
               <Input
+                aria-label={`Option ${index + 1}`}
                 value={option.text}
                 onChange={(event) =>
                   setOptions(options.map((entry, entryIndex) => (entryIndex === index ? { ...entry, text: event.target.value } : entry)))

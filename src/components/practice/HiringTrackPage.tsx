@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { usePushPath } from "@/lib/nav";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import { priceText } from "@/lib/plans";
 
 export function HiringTrackPage({
   slug,
@@ -102,12 +103,12 @@ export function HiringTrackPage({
         ["Tests", tests.length],
         ["Interviews", interviews.length],
         ["To clear a round", `${HIRING_PASS_PERCENT}% or more`],
-        ["Price", item.priceInr === 0 ? "Free" : `₹${item.priceInr}`],
+        ["Price", priceText(item.priceInr)],
       ]}
       action={
         <>
           <Button type="button" size="xl" onClick={takeMockTest}>
-            {practiceLabel("Take the next test", "Sign in to take a test")}
+            {practiceLabel("Take the next test", "Log in to take a test")}
           </Button>
           <Button
             type="button"
@@ -116,11 +117,11 @@ export function HiringTrackPage({
             disabled={Boolean(user && surface === "app" && !interviewOpen)}
             onClick={takeMockInterview}
           >
-            {user && surface === "public" ? "Schedule an interview" : practiceLabel("Take the next interview", "Sign in to interview")}
+            {user && surface === "public" ? "Schedule an interview" : practiceLabel("Take the next interview", "Log in to interview")}
           </Button>
         </>
       }
-      note={user ? null : "Your results and progress appear here after you sign in."}
+      note={user ? null : "Your results and progress appear here after you log in."}
     >
       <section>
         <h2 className="text-2xl font-semibold text-navy">The hiring process, round by round</h2>
@@ -154,13 +155,11 @@ export function HiringTrackPage({
                         ? `Test, ${hiringRoundQuestions(slug, round.id).length} questions, ${round.minutes} minutes`
                         : `Interview, ${round.minutes} minutes`}
                     </span>
+                    {locked ? <span className="block text-sm text-muted-foreground">Clear round {index} first</span> : null}
                   </span>
                   {cleared ? <span className="text-sm text-brand-green-ink">Cleared</span> : null}
                   {locked ? (
-                    <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                      <Lock className="size-4" aria-hidden="true" />
-                      Clear round {index} first
-                    </span>
+                    <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   ) : (
                     <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   )}

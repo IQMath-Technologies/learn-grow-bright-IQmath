@@ -27,7 +27,7 @@ export function StaffAdmin() {
     <section className="mb-8">
       <h2 className="text-xl font-semibold text-navy">Staff accounts</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Super Admin can create Content Editor and Support accounts. Passwords are stored hashed in the database.
+        Super Admin can create Content Editor and Support accounts.
       </p>
       <form
         className="mt-3 grid gap-2 rounded-2xl border border-border bg-card p-5 lg:p-6 sm:grid-cols-2"

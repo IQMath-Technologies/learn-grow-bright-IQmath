@@ -93,7 +93,7 @@ function QuestionModulesPage() {
                 </Button>
                 <Button
                   type="button"
-                  variant="destructive"
+                  variant="outline"
                   onClick={() => {
                     void removeQbModuleFn({ data: { id: module.id } })
                       .then((result) => {

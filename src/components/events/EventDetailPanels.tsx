@@ -6,6 +6,7 @@ import type { CatalogItem } from "@/lib/catalog";
 import { listingDate } from "@/lib/catalog-index";
 import type { EventGuide } from "@/lib/event-guide";
 import { judgingTotal } from "@/lib/event-guide";
+import { pricesPublic } from "@/lib/plans";
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -266,7 +267,7 @@ export function EventDetailPanels({
           ))}
         </dl>
         <p>Attendance and certificate rules are listed with the event benefits.</p>
-        <p>Refunds follow the IQmath refund policy for paid events.</p>
+        {pricesPublic ? <p>Refunds follow the IQmath refund policy for paid events.</p> : null}
       </Block>
     );
   }

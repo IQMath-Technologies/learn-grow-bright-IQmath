@@ -36,10 +36,10 @@ export function eventCta(kind: EventKind, registered: boolean) {
     if (kind === "campus") return "View league";
     return "View workshop";
   }
-  if (kind === "competition") return "Enter Contest";
+  if (kind === "competition") return "Enter contest";
   if (kind === "hackathon") return "Participate";
-  if (kind === "campus") return "Join League";
-  return "Register Now";
+  if (kind === "campus") return "Join league";
+  return "Register now";
 }
 
 export function eventTabLabels(kind: EventKind) {

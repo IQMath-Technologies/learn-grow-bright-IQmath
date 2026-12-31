@@ -7,6 +7,7 @@ import { useActivity } from "@/lib/activity";
 import type { CatalogItem } from "@/lib/catalog";
 import { consumePromo, validatePromo } from "@/lib/lms-extras";
 import { usePushPath } from "@/lib/nav";
+import { pricesPublic } from "@/lib/plans";
 
 export function CourseEnrollExtras({ item }: { item: CatalogItem }) {
   const activity = useActivity();
@@ -14,7 +15,8 @@ export function CourseEnrollExtras({ item }: { item: CatalogItem }) {
   const [code, setCode] = useState("");
   const enrolled = activity.state.enrolled.includes(item.id);
 
-  if (item.kind !== "course" || enrolled) return null;
+  // A trial or a promo code only makes sense once there is something to pay.
+  if (!pricesPublic || item.kind !== "course" || enrolled) return null;
 
   return (
     <>

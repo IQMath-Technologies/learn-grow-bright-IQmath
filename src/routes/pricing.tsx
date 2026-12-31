@@ -7,7 +7,7 @@ import { ToggleChips } from "@/components/common/ToggleChips";
 import { Button } from "@/components/ui/button";
 import { loginPath } from "@/lib/auth-path";
 import { usePushPath } from "@/lib/nav";
-import { planOffers } from "@/lib/plans";
+import { planOffers, pricesPublic, priceText } from "@/lib/plans";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
@@ -26,17 +26,19 @@ function PricingPage() {
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
         <TextPageTitle
           title="Pricing"
-          intro="Sample prices until live amounts are confirmed. Razorpay is not connected yet, so plan changes are simulated after sign-in."
+          {...(pricesPublic ? {} : { intro: "Every plan is free for now." })}
         />
-        <ToggleChips
-          label="Billing period"
-          options={[
-            { value: "monthly", label: "Monthly" },
-            { value: "yearly", label: "Yearly" },
-          ]}
-          value={yearly ? "yearly" : "monthly"}
-          onChange={(period) => setYearly(period === "yearly")}
-        />
+        {pricesPublic ? (
+          <ToggleChips
+            label="Billing period"
+            options={[
+              { value: "monthly", label: "Monthly" },
+              { value: "yearly", label: "Yearly" },
+            ]}
+            value={yearly ? "yearly" : "monthly"}
+            onChange={(period) => setYearly(period === "yearly")}
+          />
+        ) : null}
       </div>
       <div className="mt-8 grid gap-4 md:grid-cols-3 lg:mt-12 lg:gap-5">
         {planOffers.map((plan) => {
@@ -51,8 +53,10 @@ function PricingPage() {
               )}
             >
               <h2 className="text-lg font-semibold text-current">{plan.name}</h2>
-              <p className="mt-2 text-4xl font-semibold tabular-nums">{`₹${price}`}</p>
-              <p className="mt-1 text-sm opacity-80">{free ? "No payment needed" : yearly ? "a year" : "a month"}</p>
+              <p className="mt-2 text-4xl font-semibold tabular-nums">{priceText(price)}</p>
+              {pricesPublic ? (
+                <p className="mt-1 text-sm opacity-80">{free ? "No payment needed" : yearly ? "a year" : "a month"}</p>
+              ) : null}
               <Button
                 type="button"
                 size="xl"
@@ -60,7 +64,7 @@ function PricingPage() {
                 className="mt-5"
                 onClick={() => pushPath(user ? "/dashboard/billing" : free ? "/signup" : loginPath("/dashboard/billing"))}
               >
-                {user ? "Open billing" : free ? "Create an account" : "Sign in to upgrade"}
+                {user ? "See my plan" : free ? "Create an account" : "Log in to choose"}
               </Button>
               <p className="mt-6 font-medium text-pretty">{plan.summary}</p>
               <p className="mt-2 text-sm text-pretty opacity-80">{plan.access}</p>

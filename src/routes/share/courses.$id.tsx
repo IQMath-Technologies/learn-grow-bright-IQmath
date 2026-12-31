@@ -8,6 +8,7 @@ import { managedCatalog } from "@/lib/catalog-store";
 import { courseGuideFor } from "@/lib/course-guide";
 import { lessonsForCourse } from "@/lib/course-lessons";
 import { courseMeta, readLms } from "@/lib/lms-store";
+import { priceText } from "@/lib/plans";
 
 export const Route = createFileRoute("/share/courses/$id")({
   head: () => ({ meta: [{ title: "Course | IQmath Technologies" }] }),
@@ -40,7 +41,7 @@ function ShareCoursePage() {
       <div>
         <h1 className="text-3xl font-semibold text-balance text-navy lg:text-4xl">{item.title}</h1>
         <p className="mt-3 max-w-[36rem] text-pretty text-muted-foreground lg:text-lg">{item.summary}</p>
-        <p className="mt-4 text-lg font-semibold text-navy">{item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}</p>
+        <p className="mt-4 text-lg font-semibold text-navy">{priceText(item.priceInr)}</p>
         {meta.courseType === "coding" ? (
           <p className="mt-1 text-muted-foreground">{challenges.length} coding problems, locked until you enroll</p>
         ) : null}

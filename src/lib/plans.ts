@@ -31,7 +31,7 @@ export const planOffers: PlanOffer[] = [
     name: "Pro",
     monthly: 499,
     yearly: 3999,
-    summary: "Remove the practice limits and open the paid study tools.",
+    summary: "Remove the practice limits and open every study tool.",
     access: "Unlimited practice, coding, mock tests and placement prep. Intermediate and higher comfort levels unlock.",
     features: [
       "Everything in Base",
@@ -47,16 +47,24 @@ export const planOffers: PlanOffer[] = [
     monthly: 799,
     yearly: 6999,
     summary: "Add interview and career extras on top of Pro access.",
-    access: "Pro access plus mock interviews and paid course checkout without a separate unlock.",
+    access: "Pro access plus mock interviews and every course, without a separate unlock.",
     features: [
       "Everything in Pro",
       "Mock interviews included",
-      "Paid courses and live sessions included",
+      "Every course and live session included",
       "Premium articles without the monthly cap",
       "Career extras stay unlocked while Premium is active",
     ],
   },
 ];
+
+/** Turn on when the final prices are decided. Until then nothing on the site shows an amount. */
+export const pricesPublic: boolean = false;
+
+export function priceText(rupees: number) {
+  if (rupees === 0) return "Free";
+  return pricesPublic ? `₹${rupees}` : "Free for now";
+}
 
 export function planLabel(plan: PlanId | undefined) {
   if (plan === "pro-plus") return "Premium";

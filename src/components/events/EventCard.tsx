@@ -17,6 +17,7 @@ import { imageForItem } from "@/lib/item-images";
 import { useSession } from "@/lib/session";
 import { registrationFor } from "@/lib/event-registration";
 import { useEventClient } from "@/lib/use-event-client";
+import { priceText } from "@/lib/plans";
 
 export function EventCard({ item, surface }: { item: CatalogItem; surface: Surface }) {
   const { content } = useCatalog();
@@ -57,7 +58,7 @@ export function EventCard({ item, surface }: { item: CatalogItem; surface: Surfa
   if (typeof item.seatsLeft === "number") facts.push(["Seats left", String(item.seatsLeft)]);
   if (item.prize) facts.push(["Prize", item.prize]);
 
-  const labels = [item.status, item.mode, item.priceInr === 0 ? "Free" : `₹${item.priceInr}`];
+  const labels = [item.status, item.mode, priceText(item.priceInr)];
   if (item.kind === "workshop") {
     labels.push(
       guide.certificate.toLowerCase().includes("certificate")

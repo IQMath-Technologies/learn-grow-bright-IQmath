@@ -9,7 +9,7 @@ import { useActivity } from "@/lib/activity";
 import { appCatalogPath, sectionHref, type Surface } from "@/lib/app-path";
 import { loginPath } from "@/lib/auth-path";
 import { getItem } from "@/lib/catalog-index";
-import { hasPlusPlan } from "@/lib/plans";
+import { hasPlusPlan, priceText } from "@/lib/plans";
 import { interviewBookingId, standaloneInterviews } from "@/lib/hiring-data";
 import { usePushPath } from "@/lib/nav";
 import { useSession } from "@/lib/session";
@@ -44,7 +44,7 @@ export function InterviewPracticePage({
       return;
     }
     enroll(item.id, item.title);
-    toast.success("Sample checkout complete. Razorpay keys are not connected yet.");
+    toast.success("Added to your profile.");
   };
 
   const inWorkspace = surface === "app" && Boolean(user);
@@ -52,7 +52,7 @@ export function InterviewPracticePage({
     if (paidLocked) {
       return (
         <Button type="button" size="xl" onClick={unlock}>
-          {user ? "Unlock and continue" : "Sign in to book"}
+          {user ? "Continue" : "Log in to book"}
         </Button>
       );
     }
@@ -60,7 +60,7 @@ export function InterviewPracticePage({
     const workspace = appCatalogPath(`/practice/interviews/${slug}`);
     return (
       <Button type="button" size="xl" onClick={() => pushPath(user ? workspace : loginPath(workspace))}>
-        {user ? "Open in workspace" : "Sign in to schedule"}
+        {user ? "Open in workspace" : "Log in to schedule"}
       </Button>
     );
   };
@@ -75,10 +75,10 @@ export function InterviewPracticePage({
         ["Time", `${interview.minutes} minutes`],
         ["Topic", item.category],
         ["Level", item.level],
-        ["Price", item.priceInr === 0 ? "Free" : `₹${item.priceInr}`],
+        ["Price", priceText(item.priceInr)],
       ]}
       action={action()}
-      note={paidLocked ? "Unlock it first, then choose a slot." : null}
+      note={paidLocked ? "Next, choose a slot." : null}
     >
       {inWorkspace && !paidLocked ? (
         <InterviewDesk

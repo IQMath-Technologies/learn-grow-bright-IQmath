@@ -131,7 +131,7 @@ export function LiveConsultantPanel({
         onSubmit={(event) => {
           event.preventDefault();
           if (!user) {
-            toast.error("Sign in to send a registration.");
+            toast.error("Log in to send a registration.");
             pushPath(signInHref);
             return;
           }
@@ -219,7 +219,7 @@ export function LiveConsultantPanel({
               href={signInHref}
               className="font-medium text-navy underline underline-offset-4"
             >
-              Sign in
+              Log in
             </AppLink>
           </p>
         )}

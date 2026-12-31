@@ -43,7 +43,7 @@ export function CourseModulesStage({ item, guide }: { item: CatalogItem; guide: 
       <div className="space-y-8">
         <section className="rounded-2xl bg-secondary p-5 lg:p-6">
           <h2 className="text-lg font-semibold text-navy">Your trial has ended</h2>
-          <p className="mt-1 text-muted-foreground">Enroll or upgrade to keep watching this course.</p>
+          <p className="mt-1 text-muted-foreground">Enroll to keep watching this course.</p>
         </section>
         <CourseModulesPanel modules={guide.modules} />
       </div>

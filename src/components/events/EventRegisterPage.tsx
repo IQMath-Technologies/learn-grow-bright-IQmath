@@ -89,12 +89,12 @@ export function EventRegisterPage({
     return (
       <div className="container-page py-16">
         <EmptyState
-          title="Sign in to register"
+          title="Log in to register"
           note="Registration is saved to your learner account."
           action={
             <Button asChild size="xl">
               <AppLink href={loginPath(eventDetailHref(item, "app") + "/register")}>
-                Sign in
+                Log in
               </AppLink>
             </Button>
           }

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/compete/competitions/")({
   component: () => (
     <KindListing
       title="Competitions"
-      description="Read the challenge details, then sign in to register."
+      description="Open challenges you can enter."
       kind="competition"
       statuses={["open", "upcoming", "ended"]}
     />

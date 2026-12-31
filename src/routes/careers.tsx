@@ -22,7 +22,7 @@ function CareersPage() {
     <div>
       <LiveContentPage id="careers" />
       <section className="container-page pb-12">
-        <h2 className="text-2xl font-semibold text-navy lg:text-3xl">Roles on this demo</h2>
+        <h2 className="text-2xl font-semibold text-navy lg:text-3xl">Roles</h2>
         <div className="mt-4 grid gap-4 lg:mt-6 lg:gap-5 sm:grid-cols-2">
           {content.careers.map((role) => (
             <article key={role.id} className="flex flex-col items-start rounded-2xl bg-primary-soft p-5 lg:p-6">

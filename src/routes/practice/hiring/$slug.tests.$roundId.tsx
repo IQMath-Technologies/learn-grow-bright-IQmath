@@ -36,7 +36,7 @@ function HiringTestInner({ slug, roundId }: { slug: string; roundId: string }) {
     <McqAssessment
       kind="hiring"
       slug={slug}
-      title={`${round.title} - Hiring Practice`}
+      title={`${round.title} - Placement Prep`}
       resultId={`hiring:${slug}:${roundId}`}
       exitTo={`/dashboard/catalog/practice/hiring/${slug}`}
       bank={hiringRoundQuestions(slug, roundId)}

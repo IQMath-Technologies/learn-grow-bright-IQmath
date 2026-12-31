@@ -24,6 +24,7 @@ import { deadlinePassed, registrationFor } from "@/lib/event-registration";
 import { loginPath } from "@/lib/auth-path";
 import { useEventClient } from "@/lib/use-event-client";
 import { useSession } from "@/lib/session";
+import { priceText } from "@/lib/plans";
 
 const listNames: Record<EventKind, string> = {
   workshop: "Workshops",
@@ -61,7 +62,7 @@ export function EventDetailPage({
 
   const workspace = surface === "public" ? "app" : surface;
   const facts: ItemFact[] = [
-    ["Price", item.priceInr === 0 ? "Free" : `₹${item.priceInr}`],
+    ["Price", priceText(item.priceInr)],
     ["Deadline", listingDate(guide.deadline)],
   ];
   if (item.startsOn) facts.push(["Starts", listingDate(item.startsOn)]);
@@ -108,7 +109,7 @@ export function EventDetailPage({
           </Button>
         ) : (
           <Button asChild size="xl">
-            <AppLink href={registerHref}>{user ? eventCta(kind, false) : "Sign in to register"}</AppLink>
+            <AppLink href={registerHref}>{user ? eventCta(kind, false) : "Log in to register"}</AppLink>
           </Button>
         )
       }

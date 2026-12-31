@@ -50,13 +50,13 @@ export const areas: Area[] = [
     number: "01",
     title: "Learn",
     tagline: "Build knowledge",
-    description: "Structured courses, live classes and hands-on workshops.",
+    description: "Structured courses, live sessions and hands-on workshops.",
     href: "/learn",
     image: "/home/area-learn.jpg",
     icon: BookOpen,
     items: [
       { name: "Courses", access: "free-paid", href: "/learn/courses" },
-      { name: "Live Classes", access: "paid", href: "/learn/live" },
+      { name: "Live Sessions", access: "paid", href: "/learn/live" },
       { name: "Workshops", access: "free-paid", href: "/learn/workshops" },
       { name: "Mentorship", access: "paid", href: "/learn/mentorships" },
     ],
@@ -71,10 +71,10 @@ export const areas: Area[] = [
     image: "/home/area-practice.jpg",
     icon: Target,
     items: [
-      { name: "Skill Practice", access: "limited-free", href: "/practice/skills" },
-      { name: "Coding Practice", access: "limited-free", href: "/practice/coding" },
+      { name: "Skill Assessments", access: "limited-free", href: "/practice/skills" },
+      { name: "Coding Lab", access: "limited-free", href: "/practice/coding" },
       { name: "Mock Tests", access: "limited-free", href: "/practice/tests" },
-      { name: "Hiring Practice", access: "limited-free", href: "/practice/hiring" },
+      { name: "Placement Prep", access: "limited-free", href: "/practice/hiring" },
       { name: "Mock Interviews", access: "paid", href: "/practice/interviews" },
     ],
   },
@@ -103,7 +103,7 @@ export const areas: Area[] = [
     image: "/home/area-resources.jpg",
     icon: LibraryBig,
     items: [
-      { name: "Articles", access: "limited-free", href: "/resources/articles" },
+      { name: "Insights & Articles", access: "limited-free", href: "/resources/articles" },
       { name: "Resume Builder", access: "limited-free", href: "/resources/resume" },
     ],
   },
@@ -303,7 +303,7 @@ export const homeHero = {
   accent: "skill!",
   description:
     "Learn with courses and mentors, practise with mocks and coding, compete in challenges, and keep every result with the section you used.",
-  note: "Browse every listing as a guest. Sign in to enroll, register, attempt and save progress.",
+  note: "Browse every listing as a guest. Log in to enroll, register, attempt and save progress.",
   image: "/home/hero-learners.jpg",
 };
 
@@ -316,7 +316,7 @@ export const homeTiles: { label: string; href: string; icon: LucideIcon; blurb: 
     image: "/home/section-courses.jpg",
   },
   {
-    label: "Live Classes",
+    label: "Live Sessions",
     href: "/learn/live",
     icon: GraduationCap,
     blurb: "Scheduled faculty sessions with a clear topic, time and next practice step.",
@@ -365,7 +365,7 @@ export const homeTiles: { label: string; href: string; icon: LucideIcon; blurb: 
     image: "/home/section-workshop.jpg",
   },
   {
-    label: "Coding Practice",
+    label: "Coding Lab",
     href: "/practice/coding",
     icon: Code2,
     blurb: "Solve focused problems, check your approach and build speed with each attempt.",
@@ -395,7 +395,7 @@ export const homeTrustStats: {
 export const homeTrustPoints: { title: string; body: string; image: string }[] = [
   {
     title: "Clear access before you pay",
-    body: "Every listing shows whether it is free, limited free or paid, so students know the next step before signing in.",
+    body: "Every listing shows what it costs, so students know the next step before logging in.",
     image: "/home/section-courses.jpg",
   },
   {
@@ -442,7 +442,7 @@ export const homeReviews: { name: string; role: string; quote: string; certified
   {
     name: "Rohan M.",
     role: "School student",
-    quote: "I could browse competitions and skill drills first, then sign in when I was ready to attempt a timed paper.",
+    quote: "I could browse competitions and skill drills first, then log in when I was ready to attempt a timed paper.",
     certified: true,
     image: "/home/review-rohan.jpg",
   },
@@ -464,7 +464,7 @@ export const homeSteps: { step: string; title: string; body: string; image: stri
   },
   {
     step: "02",
-    title: "Sign in",
+    title: "Log in",
     body: "Create a free student account when you want to enroll, register, attempt or book.",
     image: "/home/section-live.jpg",
   },
@@ -508,7 +508,7 @@ export const homeRails: { title: string; description: string; href: string; kind
 
 export const homeHighlights: { title: string; body: string; href: string; cta: string; image: string }[] = [
   {
-    title: "Coding Practice",
+    title: "Coding Lab",
     body: "Pick a topic, solve problems, and build speed with each attempt.",
     href: "/practice/coding",
     cta: "Start now",
@@ -548,15 +548,15 @@ export const footerLinks = [
 export const homeFaqs = [
   {
     q: "What can I do without paying?",
-    a: "Guests can browse every listing, announcement and article. Enrollment, registration, practice and payments open after you sign in.",
+    a: "Guests can browse every listing, announcement and article. Enrollment, registration and practice open after you log in.",
   },
   {
-    q: "When do I need to sign in?",
-    a: "Sign in to enroll, register, attempt a test, book a mentor or save your progress.",
+    q: "When do I need to log in?",
+    a: "Log in to enroll, register, attempt a test, book a mentor or save your progress.",
   },
   {
-    q: "Can I open a listing before I sign in?",
-    a: "Yes. Guests can read every listing. Sign in to enroll, register, practise or book.",
+    q: "Can I open a listing before I log in?",
+    a: "Yes. Guests can read every listing. Log in to enroll, register, practise or book.",
   },
   {
     q: "How do Learn, Practice, Compete and Resources work?",

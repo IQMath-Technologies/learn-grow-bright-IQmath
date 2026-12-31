@@ -9,6 +9,7 @@ import { getItem } from "@/lib/catalog-index";
 import { useCatalog } from "@/lib/catalog-context";
 import { usePushPath } from "@/lib/nav";
 import { useSession } from "@/lib/session";
+import { priceText } from "@/lib/plans";
 
 export function MockTestDetailPage({
   slug,
@@ -55,14 +56,14 @@ export function MockTestDetailPage({
         ["Time", `${test.minutes} minutes`],
         ["Topic", item.category],
         ["Level", item.level],
-        ["Price", item.priceInr === 0 ? "Free" : `₹${item.priceInr}`],
+        ["Price", priceText(item.priceInr)],
       ]}
       action={
         <Button type="button" size="xl" onClick={start}>
-          {!user ? "Sign in to take the test" : surface === "public" ? "Open in workspace" : "Take the test"}
+          {!user ? "Log in to take the test" : surface === "public" ? "Open in workspace" : "Take the test"}
         </Button>
       }
-      note={user ? null : "Your results and progress appear here after you sign in."}
+      note={user ? null : "Your results and progress appear here after you log in."}
     >
       <ItemDetails item={item} about={<p className="mb-3">Timed questions in the same format as your assessment.</p>} />
       {user ? (

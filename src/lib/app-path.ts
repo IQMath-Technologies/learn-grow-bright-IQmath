@@ -31,15 +31,15 @@ export function publicActionLabel(item: CatalogItem, signedIn: boolean) {
   if (item.kind === "article") return "Read article";
   if (item.kind === "resume-template") return "View templates";
   if (signedIn) return "Open in workspace";
-  if (item.kind === "course" || item.kind === "live-course") return "Sign in to enroll";
+  if (item.kind === "course" || item.kind === "live-course") return "Log in to enroll";
   if (
     item.kind === "workshop" ||
     item.kind === "competition" ||
     item.kind === "hackathon" ||
     item.kind === "campus"
   ) {
-    return "Sign in to register";
+    return "Log in to register";
   }
-  if (item.kind === "mentorship" || item.kind === "mock-interview") return "Sign in to book";
-  return "Sign in to continue";
+  if (item.kind === "mentorship" || item.kind === "mock-interview") return "Log in to book";
+  return "Log in to start";
 }

@@ -40,7 +40,7 @@ export function EventTeamPage({ item }: { item: CatalogItem | undefined }) {
     return (
       <div className="container-page py-16">
         <EmptyState
-          title="Sign in to manage a team"
+          title="Log in to manage a team"
           note="Team setup is saved to your learner account."
         />
       </div>
@@ -122,7 +122,7 @@ export function EventTeamPage({ item }: { item: CatalogItem | undefined }) {
                 setInviteName("");
                 setRevision((value) => value + 1);
                 toast.success(
-                  "Invitation saved. The member can accept after signing in with that email.",
+                  "Invitation saved. The member can accept after logging in with that email.",
                 );
               }}
             >

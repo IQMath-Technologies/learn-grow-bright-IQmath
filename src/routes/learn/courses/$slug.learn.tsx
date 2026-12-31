@@ -65,7 +65,7 @@ function CourseLearn() {
     ) : access?.reason === "trial_expired" ? (
       <div className="container-page py-16">
         <h1 className="text-3xl font-semibold text-navy lg:text-4xl">Your trial has ended</h1>
-        <p className="mt-3 text-muted-foreground">Enroll or upgrade to keep watching this course.</p>
+        <p className="mt-3 text-muted-foreground">Enroll to keep watching this course.</p>
       </div>
     ) : !access?.canPlay ? (
       <div className="container-page py-16">

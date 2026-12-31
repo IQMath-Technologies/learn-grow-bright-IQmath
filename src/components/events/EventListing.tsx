@@ -14,6 +14,7 @@ import { useCatalog } from "@/lib/catalog-context";
 import { eventGuideFor } from "@/lib/event-guide";
 import { artForHref } from "@/lib/item-images";
 import { eventPhase, eventTabLabels, type EventKind } from "@/lib/event-kinds";
+import { pricesPublic } from "@/lib/plans";
 
 const PAGE_SIZE = 6;
 
@@ -140,16 +141,18 @@ export function EventListing({
             <option value="offline">Offline</option>
             <option value="hybrid">Hybrid</option>
           </select>
-          <select
-            className="h-11 w-full min-w-0 rounded-full border border-input bg-card px-4 text-base lg:text-sm"
-            value={fee}
-            onChange={(event) => setFee(event.target.value)}
-            aria-label="Fee"
-          >
-            <option value="all">Free and paid</option>
-            <option value="free">Free</option>
-            <option value="paid">Paid</option>
-          </select>
+          {pricesPublic ? (
+            <select
+              className="h-11 w-full min-w-0 rounded-full border border-input bg-card px-4 text-base lg:text-sm"
+              value={fee}
+              onChange={(event) => setFee(event.target.value)}
+              aria-label="Fee"
+            >
+              <option value="all">Free and paid</option>
+              <option value="free">Free</option>
+              <option value="paid">Paid</option>
+            </select>
+          ) : null}
           <select
             className="h-11 w-full min-w-0 rounded-full border border-input bg-card px-4 text-base lg:text-sm"
             value={sort}
@@ -158,7 +161,7 @@ export function EventListing({
           >
             <option value="soonest">Soonest first</option>
             <option value="deadline">Deadline</option>
-            <option value="fee">Fee</option>
+            {pricesPublic ? <option value="fee">Fee</option> : null}
           </select>
         </div>
         {visible.length === 0 ? (
@@ -179,29 +182,31 @@ export function EventListing({
             ))}
           </div>
         )}
-        <div className="mt-8 flex items-center justify-center gap-4">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 lg:h-11"
-            disabled={page <= 1}
-            onClick={() => setPage(page - 1)}
-          >
-            Previous
-          </Button>
-          <span className="text-sm text-muted-foreground">
-            Page {page} of {pages}
-          </span>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 lg:h-11"
-            disabled={page >= pages}
-            onClick={() => setPage(page + 1)}
-          >
-            Next
-          </Button>
-        </div>
+        {pages > 1 ? (
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 lg:h-11"
+              disabled={page <= 1}
+              onClick={() => setPage(page - 1)}
+            >
+              Previous
+            </Button>
+            <span className="text-sm text-muted-foreground">
+              Page {page} of {pages}
+            </span>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 lg:h-11"
+              disabled={page >= pages}
+              onClick={() => setPage(page + 1)}
+            >
+              Next
+            </Button>
+          </div>
+        ) : null}
       </div>
     </div>
   );

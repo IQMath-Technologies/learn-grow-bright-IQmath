@@ -63,18 +63,18 @@ export interface CatalogItem {
 
 export const kindLabels: Record<ListingKind, string> = {
   course: "Course",
-  "live-course": "Live Class",
+  "live-course": "Live Session",
   workshop: "Workshop",
   mentorship: "Mentorship",
-  "skill-topic": "Skill Practice",
+  "skill-topic": "Skill Assessment",
   "mock-test": "Mock Test",
-  "hiring-track": "Hiring Practice",
+  "hiring-track": "Placement Prep",
   "mock-interview": "Mock Interview",
   competition: "Competition",
   hackathon: "Hackathon",
   campus: "Campus Challenge",
   article: "Article",
-  coding: "Coding Practice",
+  coding: "Coding Lab",
   "resume-template": "Resume Builder",
 };
 
@@ -98,7 +98,7 @@ export const kindPaths: Record<ListingKind, string> = {
 const defaultFaqs: Faq[] = [
   {
     q: "Do I need an account?",
-    a: "You can browse as a guest. Sign in to enroll, register, attempt or book.",
+    a: "You can browse as a guest. Log in to enroll, register, attempt or book.",
   },
 ];
 
@@ -149,7 +149,7 @@ export const catalog: CatalogItem[] = [
     organiser: "Meera Iyer",
     summary: "A four-week live quant clinic with weekly mentor classes and one intro session.",
     description:
-      "Join a weekly live class for campus quant. Each session covers a set topic, a timed drill and a mentor review. Paid plan, with one free intro session.",
+      "Join a weekly live class for campus quant. Each session covers a set topic, a timed drill and a mentor review.",
     access: "paid",
     priceInr: 2999,
     category: "Aptitude",
@@ -204,7 +204,7 @@ export const catalog: CatalogItem[] = [
     organiser: "IQmath Mentors",
     summary: "Placement quant, mock interviews and weekly study plans.",
     description:
-      "Quant mentoring for campus hiring, with mock interviews and weekly study plans. Book a session after signing in.",
+      "Quant mentoring for campus hiring, with mock interviews and weekly study plans. Book a session after logging in.",
     access: "paid",
     priceInr: 799,
     category: "Aptitude",

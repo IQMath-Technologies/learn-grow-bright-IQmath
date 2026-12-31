@@ -16,10 +16,14 @@ import { cn } from "@/lib/utils";
 
 const accountLinks: SiteMenuLink[] = [overview, myEntries, { name: "Organise", href: "/organise", icon: Megaphone }, ...accountMenu];
 
+/** These pages are about logging in already, so the bar does not offer it again. */
+const accountPages = ["/login", "/signup", "/forgot-password", "/reset-password"];
+
 /** The bar on top of every page. The menu and the page title already say where you are, so search leads here. */
 export function SiteHeader({ sideMenu }: { sideMenu: boolean }) {
   const { ready, user, logout } = useSession();
   const here = useRouterState({ select: (state) => withSearch(state.location.pathname, state.location.searchStr ?? "") });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const loginHref = loginPath(here === "/" ? "" : here);
 
   return (
@@ -40,7 +44,7 @@ export function SiteHeader({ sideMenu }: { sideMenu: boolean }) {
             </AppLink>
           </Button>
           {!ready ? <span className="inline-block h-9 w-20" aria-hidden="true" /> : null}
-          {ready && !user ? (
+          {ready && !user && !accountPages.includes(pathname) ? (
             <Button asChild className="rounded-full px-5">
               <AppLink href={loginHref}>Log in</AppLink>
             </Button>

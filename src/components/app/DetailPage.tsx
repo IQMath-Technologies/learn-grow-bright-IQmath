@@ -16,7 +16,6 @@ import { courseGuideFor } from "@/lib/course-guide";
 import { lessonsForCourse } from "@/lib/course-lessons";
 import { courseMeta } from "@/lib/lms-store";
 import { liveConsultantFor, liveGuideFor } from "@/lib/live-session";
-import { AppLink } from "@/components/common/AppLink";
 import { BackLink } from "@/components/common/BackLink";
 import { FactGrid, TagList } from "@/components/common/DetailParts";
 import { ToggleChips } from "@/components/common/ToggleChips";
@@ -27,16 +26,16 @@ import { useActivity } from "@/lib/activity";
 import { loginPath, withSearch } from "@/lib/auth-path";
 import { kindLabels, kindPaths, type CatalogItem, type ListingKind } from "@/lib/catalog";
 import { listingDate, listingMeta, relatedItems } from "@/lib/catalog-index";
-import { appItemHref, isPublicReadable, publicActionLabel, sectionHref, type Surface } from "@/lib/app-path";
+import { appItemHref, publicActionLabel, sectionHref, type Surface } from "@/lib/app-path";
 import { usePushPath } from "@/lib/nav";
-import { hasPlusPlan } from "@/lib/plans";
+import { hasPlusPlan, priceText } from "@/lib/plans";
 import { addRegistration } from "@/lib/inbox";
 import { listingTitle } from "@/lib/listing-title";
 import { useSession } from "@/lib/session";
 
 const listNames: Partial<Record<ListingKind, string>> = {
   course: "Courses",
-  "live-course": "Live sessions",
+  "live-course": "Live Sessions",
 };
 
 const listingTabs = ["Details", "Dates & Deadlines", "FAQs"] as const;
@@ -94,7 +93,7 @@ export function DetailPage({
   const watchingModules = item.kind === "course" && tab === "Modules" && enrolled;
 
   const goLogin = () => {
-    toast.error("Sign in to continue.");
+    toast.error("Log in to continue.");
     pushPath(signInHref);
   };
 
@@ -134,7 +133,7 @@ export function DetailPage({
       }
       if (item.priceInr > 0 && !hasPlusPlan(user.plan)) {
         activity.enroll(item.id, item.title);
-        toast.success("Sample checkout complete. Razorpay keys are not connected yet.");
+        toast.success("Enrolled.");
         if (item.kind === "course") setTab("Modules");
         return;
       }
@@ -177,7 +176,7 @@ export function DetailPage({
     if (item.kind === "skill-topic" || item.kind === "mock-test" || item.kind === "coding" || item.kind === "hiring-track") {
       if (!enrolled) {
         activity.enroll(item.id, item.title);
-        toast.success("Enrolled.");
+        toast.success("Added to your profile.");
       }
       if (item.kind === "skill-topic") {
         pushPath(`/practice/skills/${item.slug}/play`);
@@ -210,10 +209,7 @@ export function DetailPage({
     if (item.kind === "mentorship") return "Book session";
     if (item.kind === "mock-interview") return "Book interview";
     if (item.kind === "live-course") return enrolled ? "Continue" : "Enroll";
-    if (item.kind === "skill-topic") return enrolled ? "Start practice" : "Enroll";
-    if (item.kind === "mock-test") return enrolled ? "Start test" : "Enroll";
-    if (item.kind === "hiring-track") return enrolled ? "Start track" : "Enroll";
-    if (item.kind === "coding") return enrolled ? "Solve problem" : "Enroll";
+    if (item.kind === "skill-topic" || item.kind === "mock-test" || item.kind === "hiring-track" || item.kind === "coding") return "Start";
     if (item.kind === "article") return "Read article";
     return "Open";
   };
@@ -258,7 +254,7 @@ export function DetailPage({
   }
 
   const related = relatedItems(item);
-  const facts: ItemFact[] = [["Price", item.priceInr === 0 ? "Free" : `₹${item.priceInr}`]];
+  const facts: ItemFact[] = [["Price", priceText(item.priceInr)]];
   if (item.teamSize) facts.push(["Team", item.teamSize]);
   else facts.push(["Duration", item.duration]);
   if (item.kind !== "course") facts.push(["Schedule", listingMeta(item)]);
@@ -284,9 +280,9 @@ export function DetailPage({
               <Field label="Time" className="mb-2">
                 {(control) => (
                   <select {...control} className={selectClass} value={slot} onChange={(event) => setSlot(event.target.value)}>
-                    <option>2027-01-15 18:00 IST</option>
-                    <option>2027-01-16 11:00 IST</option>
-                    <option>2027-01-17 16:30 IST</option>
+                    <option value="2027-01-15 18:00 IST">15 January 2027, 6:00 PM IST</option>
+                    <option value="2027-01-16 11:00 IST">16 January 2027, 11:00 AM IST</option>
+                    <option value="2027-01-17 16:30 IST">17 January 2027, 4:30 PM IST</option>
                   </select>
                 )}
               </Field>
@@ -301,16 +297,6 @@ export function DetailPage({
             ) : null}
             {surface === "app" && user ? <CourseEnrollExtras item={item} /> : null}
           </>
-        }
-        note={
-          !user && !isPublicReadable(item.kind) ? (
-            <>
-              You need an account to use this.{" "}
-              <AppLink href={signInHref} className="font-medium text-navy underline underline-offset-4">
-                Sign in
-              </AppLink>
-            </>
-          ) : null
         }
       >
         {tabChips}

@@ -15,6 +15,7 @@ import { listingTitle } from "@/lib/listing-title";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { handOver } from "@/lib/use-kept-draft";
+import { priceText } from "@/lib/plans";
 
 export function OpportunityCard({
   item,
@@ -53,7 +54,7 @@ export function OpportunityCard({
           <img src={imageForItem(item)} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <span className="absolute inset-0 bg-linear-to-t from-navy/80 via-navy/20 to-transparent" />
           <span className="relative mb-2 w-fit rounded-full bg-navy/55 px-2 py-1 text-xs font-semibold capitalize">
-            {item.mode} {item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}
+            {item.mode} {priceText(item.priceInr)}
           </span>
           <p className="relative line-clamp-3 text-lg font-semibold">{title}</p>
         </div>
@@ -62,7 +63,7 @@ export function OpportunityCard({
             {item.mode}
           </span>
           <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">
-            {item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}
+            {priceText(item.priceInr)}
           </span>
         </div>
         <p className="mt-2 line-clamp-2 text-sm font-semibold text-navy">{title}</p>
@@ -88,7 +89,7 @@ export function OpportunityCard({
           </div>
         </div>
         <p className="mt-4 text-xs font-medium text-brand-green-ink">
-          {item.prize ?? (item.priceInr === 0 ? "Free" : `₹${item.priceInr}`)}
+          {item.prize ?? priceText(item.priceInr)}
         </p>
         <p className="mt-1 flex items-center gap-1 text-xs capitalize text-muted-foreground">
           <MapPin className="size-3.5" aria-hidden="true" />
@@ -114,7 +115,7 @@ export function OpportunityCard({
             </div>
           </div>
           <p className="mt-2 text-xs font-medium text-brand-green-ink">
-            {item.prize ?? (item.priceInr === 0 ? "Free" : `₹${item.priceInr}`)}
+            {item.prize ?? priceText(item.priceInr)}
           </p>
           <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
             <MapPin className="size-3.5" aria-hidden="true" />
@@ -172,7 +173,7 @@ export function OpportunityCard({
             <span className="rounded-sm bg-brand-green-soft px-2 py-1 text-xs text-brand-green-ink">{item.prize}</span>
           ) : item.kind === "live-course" ? (
             <span className="rounded-sm bg-brand-green-soft px-2 py-1 text-xs text-brand-green-ink">
-              {item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}
+              {priceText(item.priceInr)}
             </span>
           ) : null}
         </div>

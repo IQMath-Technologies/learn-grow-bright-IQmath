@@ -32,7 +32,7 @@ export const pageContent = {
   },
   help: {
     title: "Help Center",
-    intro: "Find answers for browsing, accounts, practice limits and sample payments.",
+    intro: "Find answers for browsing, accounts, practice limits and plans.",
     sections: [
       {
         heading: "Browsing",
@@ -40,21 +40,21 @@ export const pageContent = {
       },
       {
         heading: "Accounts",
-        body: "Create an account with email and password. After sign-in you can enroll, register, attempt tests, book mentors and keep a dashboard.",
+        body: "Create an account with email and password. After you log in you can enroll, register, attempt tests, book mentors and keep a dashboard.",
       },
       {
-        heading: "Limits and payments",
-        body: "Free practice and mock tests have daily or monthly limits. Paid checkout is simulated until Razorpay keys are connected.",
+        heading: "Limits and plans",
+        body: "Free practice and mock tests have daily or monthly limits. Every plan is free for now.",
       },
     ],
   },
   careers: {
     title: "Careers",
-    intro: "Open roles will be published here. Until hiring starts, you can still register interest after signing in.",
+    intro: "Open roles will be published here. Until hiring starts, you can still register interest after logging in.",
     sections: [
       {
         heading: "How hiring will work",
-        body: "Each role will list the team, location and how to apply. Applications stay in your account once a live hiring flow is connected.",
+        body: "Each role will list the team, location and how to apply. Your application then stays in your account.",
       },
     ],
   },
@@ -113,15 +113,15 @@ export const pageContent = {
   },
   refunds: {
     title: "Refund policy",
-    intro: "Paid items will include a written refund window before checkout.",
+    intro: "Everything on IQmath is free for now.",
     sections: [
       {
-        heading: "Current demo",
-        body: "Upgrade and paid enroll buttons do not charge a card. Live refunds need Razorpay keys and the approved policy text.",
+        heading: "Today",
+        body: "We do not take any payment, so there is nothing to refund.",
       },
       {
-        heading: "When payments go live",
-        body: "The refund window, eligible items and contact path will be shown on the listing and at checkout.",
+        heading: "If that changes",
+        body: "The refund terms will be on this page before we take any payment.",
       },
     ],
   },

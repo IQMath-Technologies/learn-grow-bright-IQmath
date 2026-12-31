@@ -26,7 +26,8 @@ export function listingActionLabel(
   options: { signedIn: boolean; enrolled: boolean; registered: boolean },
 ) {
   if (!options.signedIn) {
-    if (isEnrollKind(item.kind)) return "Sign in to enroll";
+    if (item.kind === "course" || item.kind === "live-course") return "Log in to enroll";
+    if (isEnrollKind(item.kind)) return "Log in to start";
     return publicActionLabel(item, false);
   }
   if (item.kind === "course") {
@@ -34,10 +35,7 @@ export function listingActionLabel(
     return courseMeta(item.id).courseType === "coding" ? "Open challenges" : "Open modules";
   }
   if (item.kind === "live-course") return options.enrolled ? "Continue" : "Enroll";
-  if (item.kind === "skill-topic") return options.enrolled ? "Start practice" : "Enroll";
-  if (item.kind === "coding") return options.enrolled ? "Solve problem" : "Enroll";
-  if (item.kind === "mock-test") return options.enrolled ? "Start test" : "Enroll";
-  if (item.kind === "hiring-track") return options.enrolled ? "Start track" : "Enroll";
+  if (item.kind === "skill-topic" || item.kind === "mock-test" || item.kind === "hiring-track" || item.kind === "coding") return "Start";
   if (isRegisterKind(item.kind)) return options.registered ? "Registered" : "Register";
   if (item.kind === "mentorship") return "Book session";
   if (item.kind === "mock-interview") return "Book interview";

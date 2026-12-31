@@ -82,7 +82,7 @@ function SectionsPage() {
               </Button>
               <Button
                 type="button"
-                variant="destructive"
+                variant="outline"
                 onClick={() => {
                   void removeQbSectionFn({ data: { id: section.id } })
                     .then(() => {

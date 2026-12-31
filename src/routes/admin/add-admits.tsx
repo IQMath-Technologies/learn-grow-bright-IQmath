@@ -74,7 +74,7 @@ function AddAdmitsPage() {
   };
 
   return (
-    <AdminShell title="Add Admits">
+    <AdminShell title="Add admits">
       <form
         className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {

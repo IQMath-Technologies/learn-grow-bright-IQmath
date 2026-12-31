@@ -146,6 +146,7 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
                 Download Excel
               </Button>
             </div>
+            {group.rows.length > 0 ? (
             <div className="mt-4 max-w-full overflow-x-auto">
               <Table>
                 <TableHeader>
@@ -160,14 +161,7 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {group.rows.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={7} className="text-muted-foreground">
-                        No registrations for this event yet.
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    group.rows.map((row) => {
+                  {group.rows.map((row) => {
                       const eventRow = eventRowFor(row, eventRows);
                       return (
                       <TableRow key={row.id}>
@@ -217,11 +211,11 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
                         </TableCell>
                       </TableRow>
                       );
-                    })
-                  )}
+                    })}
                 </TableBody>
               </Table>
             </div>
+            ) : null}
           </section>
         ))
       )}

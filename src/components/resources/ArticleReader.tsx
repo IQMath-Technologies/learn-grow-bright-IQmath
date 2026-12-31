@@ -62,7 +62,7 @@ export function ArticleReader({
           className="mt-6"
           onClick={() => {
             if (!user) {
-              toast.error("Sign in to unlock the full article.");
+              toast.error("Log in to unlock the full article.");
               return;
             }
             if (!activity.consume("premiumArticlesPerMonth", id)) {
@@ -81,7 +81,7 @@ export function ArticleReader({
           variant="outline"
           onClick={() => {
             if (!user) {
-              toast.error("Sign in to like.");
+              toast.error("Log in to like.");
               return;
             }
             activity.likeArticle(id);
@@ -117,7 +117,7 @@ export function ArticleReader({
           className="mt-3"
           onClick={() => {
             if (!user) {
-              toast.error("Sign in to comment.");
+              toast.error("Log in to comment.");
               return;
             }
             if (!comment.trim()) return;

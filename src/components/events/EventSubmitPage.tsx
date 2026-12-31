@@ -75,7 +75,7 @@ export function EventSubmitPage({ item }: { item: CatalogItem | undefined }) {
   if (!user) {
     return (
       <div className="container-page py-16">
-        <EmptyState title="Sign in to submit" note="Submissions stay with your team." />
+        <EmptyState title="Log in to submit" note="Submissions stay with your team." />
       </div>
     );
   }

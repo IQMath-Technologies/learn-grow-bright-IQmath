@@ -37,7 +37,7 @@ function CreateCoursePage() {
   const [language, setLanguage] = useState<CodingLanguage>("python");
 
   return (
-    <AdminShell title="Create Course">
+    <AdminShell title="Create course">
       <form
         className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {

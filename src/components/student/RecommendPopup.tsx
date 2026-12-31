@@ -178,7 +178,7 @@ export function RecommendPopup() {
           <p className="mt-1 hidden line-clamp-2 text-xs text-muted-foreground sm:block">{pick.summary}</p>
           <Button asChild className="mt-3 h-11 w-full rounded-full">
             <AppLink href={loginPath(itemHref)} onClick={dismiss}>
-              Sign in to continue
+              Log in to continue
             </AppLink>
           </Button>
         </div>

@@ -14,7 +14,7 @@ import { courseMeta } from "@/lib/lms-store";
 
 export const Route = createFileRoute("/admin/courses")({
   beforeLoad: () => requireAdminRoute("/admin/courses"),
-  head: () => ({ meta: [{ title: "My Courses | IQmath Technologies" }] }),
+  head: () => ({ meta: [{ title: "My courses | IQmath Technologies" }] }),
   component: AdminCoursesPage,
 });
 
@@ -30,10 +30,10 @@ function AdminCoursesPage() {
   });
 
   return (
-    <AdminShell title="My Courses">
+    <AdminShell title="My courses">
       <div className="mb-4">
         <Button asChild className="rounded-full">
-          <AppLink href="/admin/create-course">Create Course</AppLink>
+          <AppLink href="/admin/create-course">Create course</AppLink>
         </Button>
       </div>
       {courses.length === 0 ? (

@@ -37,7 +37,7 @@ function MentorApply() {
   return (
     <FormPage
       title="Become a mentor"
-      intro="Tell us your domain and the sessions you can run. Sign in to submit an application."
+      intro="Tell us your domain and the sessions you can run. Log in to submit an application."
       aside={
         <>
           <h2 className="text-lg font-semibold text-navy">What happens next</h2>
@@ -77,7 +77,7 @@ function MentorApply() {
           )}
         </Field>
         <Button type="submit" size="xl">
-          {user ? "Submit application" : "Sign in to submit"}
+          {user ? "Submit application" : "Log in to submit"}
         </Button>
       </form>
     </FormPage>

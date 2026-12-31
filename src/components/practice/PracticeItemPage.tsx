@@ -3,11 +3,10 @@ import { toast } from "sonner";
 
 import { EmptyState } from "@/components/app/EmptyState";
 import { OpportunityCard } from "@/components/app/OpportunityCard";
-import { AppLink } from "@/components/common/AppLink";
 import { ItemDetails, ItemPage, type ItemFact } from "@/components/practice/ItemPage";
 import { Button } from "@/components/ui/button";
 import { useActivity } from "@/lib/activity";
-import { appItemHref, isPublicReadable, publicActionLabel, sectionHref, type Surface } from "@/lib/app-path";
+import { appItemHref, publicActionLabel, sectionHref, type Surface } from "@/lib/app-path";
 import { loginPath } from "@/lib/auth-path";
 import { kindPaths, type CatalogItem } from "@/lib/catalog";
 import { listingDate, listingMeta, relatedItems } from "@/lib/catalog-index";
@@ -16,6 +15,7 @@ import { listingTitle } from "@/lib/listing-title";
 import { usePushPath } from "@/lib/nav";
 import { useSession } from "@/lib/session";
 import { workspaceTitle } from "@/lib/site-data";
+import { priceText } from "@/lib/plans";
 
 /** The page of one skill topic, coding problem or article. */
 export function PracticeItemPage({ item, surface = "public" }: { item: CatalogItem | undefined; surface?: Surface }) {
@@ -46,7 +46,7 @@ export function PracticeItemPage({ item, surface = "public" }: { item: CatalogIt
       return;
     }
     if (!user) {
-      toast.error("Sign in to continue.");
+      toast.error("Log in to continue.");
       pushPath(signInHref);
       return;
     }
@@ -56,7 +56,7 @@ export function PracticeItemPage({ item, surface = "public" }: { item: CatalogIt
     }
     if (!enrolled) {
       activity.enroll(item.id, item.title);
-      toast.success("Enrolled.");
+      toast.success("Added to your profile.");
     }
     pushPath(item.kind === "skill-topic" ? `/practice/skills/${item.slug}/play` : `/practice/coding/${item.slug}/solve`);
   };
@@ -71,7 +71,7 @@ export function PracticeItemPage({ item, surface = "public" }: { item: CatalogIt
     ["Where", <span key="mode" className="capitalize">{item.mode}</span>],
     ...(item.startsOn ? [["Starts", listingDate(item.startsOn)] as const] : []),
     [item.endsOn ? "Closes" : "Status", item.endsOn ? listingDate(item.endsOn) : listingMeta({ ...item, startsOn: "" })],
-    ["Price", item.priceInr === 0 ? "Free" : `₹${item.priceInr}`],
+    ["Price", priceText(item.priceInr)],
     ["By", item.organiser],
   ];
 
@@ -85,16 +85,6 @@ export function PracticeItemPage({ item, surface = "public" }: { item: CatalogIt
         <Button type="button" size="xl" onClick={start}>
           {label}
         </Button>
-      }
-      note={
-        !user && !isPublicReadable(item.kind) ? (
-          <>
-            You need an account for this.{" "}
-            <AppLink href={signInHref} className="font-semibold text-navy underline underline-offset-4">
-              Log in
-            </AppLink>
-          </>
-        ) : null
       }
     >
       <ItemDetails item={item} />
