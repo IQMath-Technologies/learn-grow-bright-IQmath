@@ -113,15 +113,15 @@ export const pageContent = {
   },
   refunds: {
     title: "Refund policy",
-    intro: "Everything on IQmath is free for now.",
+    intro: "Paid items will include a written refund window before checkout.",
     sections: [
       {
-        heading: "Today",
-        body: "We do not take any payment, so there is nothing to refund.",
+        heading: "Current demo",
+        body: "Upgrade and paid enroll buttons do not charge a card. Live refunds need Razorpay keys and the approved policy text.",
       },
       {
-        heading: "If that changes",
-        body: "The refund terms will be on this page before we take any payment.",
+        heading: "When payments go live",
+        body: "The refund window, eligible items and contact path will be shown on the listing and at checkout.",
       },
     ],
   },

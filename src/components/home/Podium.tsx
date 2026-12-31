@@ -22,7 +22,7 @@ export function Podium() {
           <Reveal delay={step.delay} className="card-hover relative">
             <img src={artForCompetition(step.kind)} alt="" width={600} height={600} className="relative -mb-[13%] aspect-square w-full object-contain" />
             <div className={cn("rounded-t-2xl bg-linear-to-b from-card/35 to-transparent px-1 pt-5 text-center lg:pt-7", finishFor(artForCompetition(step.kind), "strong"), step.height)}>
-              <AppLink href={step.href} className="block text-sm leading-tight font-semibold text-navy after:absolute after:inset-0 lg:text-base">
+              <AppLink href={step.href} className="block text-xs leading-tight font-semibold text-navy after:absolute after:inset-0 min-[400px]:text-sm lg:text-base">
                 {step.name}
               </AppLink>
             </div>
