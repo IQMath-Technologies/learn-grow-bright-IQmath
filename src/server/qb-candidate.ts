@@ -1,4 +1,4 @@
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, inArray } from "drizzle-orm";
 
 import { didPass, endsAtIso, isAttemptExpired, percentageScore, shuffleItems } from "@/lib/qb-score";
 import type {
@@ -92,7 +92,13 @@ async function submitAttemptInternal(attemptId: string) {
     .where(eq(qbAttemptQuestions.attemptId, attemptId))
     .orderBy(asc(qbAttemptQuestions.sortOrder));
   const answers = await db.select().from(qbAttemptAnswers).where(eq(qbAttemptAnswers.attemptId, attemptId));
-  const options = await db.select().from(qbAttemptOptions);
+  const questionIds = questions.map((question) => question.id);
+  const options = questionIds.length === 0
+    ? []
+    : await db
+        .select()
+        .from(qbAttemptOptions)
+        .where(inArray(qbAttemptOptions.attemptQuestionId, questionIds));
   let score = 0;
   for (const question of questions) {
     const answer = answers.find((entry) => entry.attemptQuestionId === question.id);
@@ -242,7 +248,13 @@ export async function getAttemptPlayer(attemptId: string, candidateInput: Candid
     .from(qbAttemptQuestions)
     .where(eq(qbAttemptQuestions.attemptId, attemptId))
     .orderBy(asc(qbAttemptQuestions.sortOrder));
-  const options = await db.select().from(qbAttemptOptions);
+  const questionIds = questions.map((question) => question.id);
+  const options = questionIds.length === 0
+    ? []
+    : await db
+        .select()
+        .from(qbAttemptOptions)
+        .where(inArray(qbAttemptOptions.attemptQuestionId, questionIds));
   const answers = await db.select().from(qbAttemptAnswers).where(eq(qbAttemptAnswers.attemptId, attemptId));
   return {
     attemptId,
@@ -322,7 +334,13 @@ export async function getAttemptResult(attemptId: string, candidateInput: Candid
     .from(qbAttemptQuestions)
     .where(eq(qbAttemptQuestions.attemptId, attemptId))
     .orderBy(asc(qbAttemptQuestions.sortOrder));
-  const options = await db.select().from(qbAttemptOptions);
+  const questionIds = questions.map((question) => question.id);
+  const options = questionIds.length === 0
+    ? []
+    : await db
+        .select()
+        .from(qbAttemptOptions)
+        .where(inArray(qbAttemptOptions.attemptQuestionId, questionIds));
   const answers = await db.select().from(qbAttemptAnswers).where(eq(qbAttemptAnswers.attemptId, attemptId));
   const showAnswers = asBool(test.showAnswers);
   const review: QbReviewQuestion[] = questions.map((question) => {
