@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import mysql from "mysql2/promise";
 
-import { runMigrations } from "../src/server/migrations.ts";
+import { runMigrations } from "../src/migrations.ts";
 
 function readEnvFile() {
   try {

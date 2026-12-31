@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 
 // Starts the local database and then the site, in one terminal. Ctrl+C stops both.
 
-const database = spawn(process.execPath, ["scripts/local-db.mjs"], { stdio: ["ignore", "pipe", "inherit"] });
+const database = spawn(process.execPath, ["backend/scripts/local-db.mjs"], { stdio: ["ignore", "pipe", "inherit"] });
 let site = null;
 
 console.log("Starting the local database. The first time, it downloads MySQL, which can take a few minutes.");

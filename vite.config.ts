@@ -11,6 +11,7 @@ import tsConfigPaths from "vite-tsconfig-paths";
 if (existsSync(".env")) process.loadEnvFile(".env");
 
 export default defineConfig(({ command }) => ({
+  publicDir: "frontend/public",
   server: {
     port: 8080,
     strictPort: true,
@@ -21,16 +22,17 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
+      srcDirectory: "frontend/src",
       server: { entry: "server" },
       importProtection: {
         behavior: "error",
         client: {
-          files: ["**/server/**"],
+          files: ["**/backend/**"],
           specifiers: ["server-only"],
         },
       },
     }),
-    ...(command === "build" ? [nitro({ defaultPreset: "node-server" })] : []),
+    ...(command === "build" ? [nitro({ defaultPreset: "node-server", publicAssets: [{ dir: "frontend/public", maxAge: 0 }] })] : []),
     viteReact(),
   ],
 }));
