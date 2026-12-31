@@ -3,17 +3,21 @@ import { SampleLabel } from "@/components/common/SampleLabel";
 import { artForHref } from "@/lib/item-images";
 import { useSession } from "@/lib/session";
 import { menuHref, siteMenu } from "@/lib/site-data";
+import { siteConfig } from "@/lib/site-config";
 
 const links = siteMenu.find((group) => group.area === "practice")?.links ?? [];
 
 /** The side panel of the competitions pages: where to practise before entering. */
 export function GetReady() {
   const { user } = useSession();
+  const hasUnfinishedSections =
+  links.some((link) => link.sample) ||
+  !siteConfig.finishedSections.practiceTests;
   return (
     <section className="rounded-2xl border border-border p-4">
       <h2 className="flex items-center justify-between gap-2 font-bold text-navy">
         Get ready
-        <SampleLabel />
+        {hasUnfinishedSections ? <SampleLabel /> : null}
       </h2>
       <ul className="mt-2 divide-y divide-border">
         {links.map((link) => (

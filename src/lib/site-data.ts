@@ -19,6 +19,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
+import { isSamplePath } from "./site-config";
 
 export type Access = "free-paid" | "limited-free" | "paid" | "coming-soon";
 
@@ -130,16 +131,37 @@ export interface SiteMenuGroup {
 }
 
 /** The one menu of the site for people who are signed in: every section, under the four areas. */
+
 export const siteMenu: SiteMenuGroup[] = [
   {
     area: "learn",
     title: "Learn",
     href: "/dashboard/catalog/learn",
     links: [
-      { name: "Courses", href: "/dashboard/catalog/learn/courses", icon: BookOpen, sample: true },
-      { name: "Live Sessions", href: "/dashboard/catalog/learn/live", icon: Radio, sample: true },
-      { name: "Workshops", href: "/dashboard/catalog/learn/workshops", icon: Wrench, sample: true },
-      { name: "Mentorship", href: "/dashboard/catalog/learn/mentorships", icon: Users, sample: true },
+      {
+        name: "Courses",
+        href: "/dashboard/catalog/learn/courses",
+        icon: BookOpen,
+        sample: isSamplePath("/dashboard/catalog/learn/courses"),
+      },
+      {
+        name: "Live Sessions",
+        href: "/dashboard/catalog/learn/live",
+        icon: Radio,
+        sample: isSamplePath("/dashboard/catalog/learn/live"),
+      },
+      {
+        name: "Workshops",
+        href: "/dashboard/catalog/learn/workshops",
+        icon: Wrench,
+        sample: isSamplePath("/dashboard/catalog/learn/workshops"),
+      },
+      {
+        name: "Mentorship",
+        href: "/dashboard/catalog/learn/mentorships",
+        icon: Users,
+        sample: isSamplePath("/dashboard/catalog/learn/mentorships"),
+      },
     ],
   },
   {
@@ -147,11 +169,36 @@ export const siteMenu: SiteMenuGroup[] = [
     title: "Practice",
     href: "/dashboard/catalog/practice",
     links: [
-      { name: "Skill Assessments", href: "/dashboard/catalog/practice/skills", icon: Target, sample: true },
-      { name: "Coding Lab", href: "/dashboard/catalog/practice/coding", icon: Code2, sample: true },
-      { name: "Mock Tests", href: "/dashboard/catalog/practice/tests", icon: ClipboardCheck, sample: true },
-      { name: "Placement Prep", href: "/dashboard/catalog/practice/hiring", icon: BriefcaseBusiness, sample: true },
-      { name: "Mock Interviews", href: "/dashboard/catalog/practice/interviews", icon: Mic, sample: true },
+      {
+        name: "Skill Assessments",
+        href: "/dashboard/catalog/practice/skills",
+        icon: Target,
+        sample: isSamplePath("/dashboard/catalog/practice/skills"),
+      },
+      {
+        name: "Coding Lab",
+        href: "/dashboard/catalog/practice/coding",
+        icon: Code2,
+        sample: isSamplePath("/dashboard/catalog/practice/coding"),
+      },
+      {
+        name: "Mock Tests",
+        href: "/dashboard/catalog/practice/tests",
+        icon: ClipboardCheck,
+        sample: isSamplePath("/dashboard/catalog/practice/tests"),
+      },
+      {
+        name: "Placement Prep",
+        href: "/dashboard/catalog/practice/hiring",
+        icon: BriefcaseBusiness,
+        sample: isSamplePath("/dashboard/catalog/practice/hiring"),
+      },
+      {
+        name: "Mock Interviews",
+        href: "/dashboard/catalog/practice/interviews",
+        icon: Mic,
+        sample: isSamplePath("/dashboard/catalog/practice/interviews"),
+      },
     ],
   },
   {
@@ -159,10 +206,27 @@ export const siteMenu: SiteMenuGroup[] = [
     title: "Compete",
     href: "/competitions",
     links: [
-      { name: "Competitions", href: "/competitions", icon: Trophy },
-      { name: "Hackathons", href: "/competitions?kind=hackathon", icon: Rocket },
-      { name: "Campus Challenges", href: "/dashboard/catalog/compete/campus", icon: GraduationCap, sample: true },
-      { name: "Host and organise", href: "/organise", icon: Megaphone },
+      {
+        name: "Competitions",
+        href: "/competitions",
+        icon: Trophy,
+      },
+      {
+        name: "Hackathons",
+        href: "/competitions?kind=hackathon",
+        icon: Rocket,
+      },
+      {
+        name: "Campus Challenges",
+        href: "/dashboard/catalog/compete/campus",
+        icon: GraduationCap,
+        sample: isSamplePath("/dashboard/catalog/compete/campus"),
+      },
+      {
+        name: "Host and organise",
+        href: "/organise",
+        icon: Megaphone,
+      },
     ],
   },
   {
@@ -170,11 +234,22 @@ export const siteMenu: SiteMenuGroup[] = [
     title: "Resources",
     href: "/dashboard/catalog/resources",
     links: [
-      { name: "Insights & Articles", href: "/dashboard/catalog/resources/articles", icon: Newspaper, sample: true },
-      { name: "Resume Builder", href: "/dashboard/catalog/resources/resume", icon: FileText, sample: true },
+      {
+        name: "Insights & Articles",
+        href: "/dashboard/catalog/resources/articles",
+        icon: Newspaper,
+        sample: isSamplePath("/dashboard/catalog/resources/articles"),
+      },
+      {
+        name: "Resume Builder",
+        href: "/dashboard/catalog/resources/resume",
+        icon: FileText,
+        sample: isSamplePath("/dashboard/catalog/resources/resume"),
+      },
     ],
   },
 ];
+
 
 /** The same four areas for visitors, in the header and the phone bar. */
 export const publicMenu: { area: AreaId; title: string; href: string; icon: LucideIcon }[] = [
@@ -185,8 +260,17 @@ export const publicMenu: { area: AreaId; title: string; href: string; icon: Luci
 ];
 
 export const accountMenu: SiteMenuLink[] = [
-  { name: "Profile", href: "/dashboard/profile", icon: UserRound },
-  { name: "Plans & Billing", href: "/dashboard/billing", icon: CreditCard, sample: true },
+  {
+    name: "Profile",
+    href: "/dashboard/profile",
+    icon: UserRound,
+  },
+  {
+    name: "Plans & Billing",
+    href: "/dashboard/billing",
+    icon: CreditCard,
+    sample: isSamplePath("/dashboard/billing"),
+  },
 ];
 
 const workspaceTitles: Record<string, string> = {
