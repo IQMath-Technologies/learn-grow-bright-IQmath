@@ -1,7 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { AppLink } from "@/components/common/AppLink";
+import { FormGroup } from "@/components/common/FormGroup";
+import { FormPage } from "@/components/common/FormPage";
 import { Field } from "@/components/platform/Field";
 import { Moment } from "@/components/platform/Moment";
 import { Problem } from "@/components/platform/Notice";
@@ -58,47 +59,56 @@ function RegisterPage() {
   };
 
   return (
-    <div className="container-page max-w-3xl py-6 lg:py-10">
-      <AppLink href={`/competitions/${competition.slug}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary">
-        ← {competition.title}
-      </AppLink>
-      <h1 className="mt-1 text-2xl font-bold text-navy sm:text-3xl">Register</h1>
-      <p className="mt-1 text-muted-foreground">
-        {teamSizeLabel(competition.minTeamSize, competition.maxTeamSize)}
-        {competition.registrationClosesAt ? (
-          <>
-            {" · "}Registration closes <Moment at={competition.registrationClosesAt} />
-          </>
-        ) : null}
-      </p>
-      <div className="mt-6">
-        <VerifyEmailNotice next={`/competitions/${competition.slug}/register`} />
-      </div>
+    <FormPage
+      back={{ href: `/competitions/${competition.slug}`, label: competition.title }}
+      title="Register"
+      intro={
+        <>
+          <p>{competition.title}, run by {competition.organisationName}.</p>
+          <p className="mt-1">
+            {teamSizeLabel(competition.minTeamSize, competition.maxTeamSize)}.
+            {competition.registrationClosesAt ? (
+              <>
+                {" "}
+                Registration closes <Moment at={competition.registrationClosesAt} />.
+              </>
+            ) : null}
+          </p>
+        </>
+      }
+    >
+      <VerifyEmailNotice next={`/competitions/${competition.slug}/register`} />
       <form
         noValidate
-        className="space-y-6 rounded-2xl border border-border bg-card p-4 sm:p-6"
+        className="space-y-8 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           void submit();
         }}
       >
         {teamEvent ? (
-          <Field
-            label="Team name"
-            optional={competition.minTeamSize === 1}
-            hint="Register first, then invite your teammates from your entry page. Joining someone's team? Use the link they send you instead."
-            error={errors["teamName"]}
-          >
-            {(control) => <Input {...control} maxLength={100} value={teamName} onChange={(event) => setTeamName(event.target.value)} />}
-          </Field>
+          <FormGroup title="Your team" note="Register first, then invite your teammates from your entry page.">
+            <Field
+              label="Team name"
+              optional={competition.minTeamSize === 1}
+              hint="Joining someone's team? Use the link they send you instead."
+              error={errors["teamName"]}
+            >
+              {(control) => <Input {...control} maxLength={100} value={teamName} onChange={(event) => setTeamName(event.target.value)} />}
+            </Field>
+          </FormGroup>
         ) : null}
-        <ProfileFields draft={draft} errors={errors} onChange={setDraft} />
-        <ShareConsent organisation={competition.organisationName} agreed={agreed} error={errors["agreed"]} onChange={setAgreed} />
+        <FormGroup title="Your details">
+          <ProfileFields draft={draft} errors={errors} onChange={setDraft} />
+        </FormGroup>
+        <FormGroup title="What the organiser sees">
+          <ShareConsent organisation={competition.organisationName} agreed={agreed} error={errors["agreed"]} onChange={setAgreed} />
+        </FormGroup>
         <Problem message={problem} />
-        <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={pending}>
+        <Button type="submit" size="xl" className="w-full" disabled={pending}>
           {pending ? "Registering…" : "Register"}
         </Button>
       </form>
-    </div>
+    </FormPage>
   );
 }

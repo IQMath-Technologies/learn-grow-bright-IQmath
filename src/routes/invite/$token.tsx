@@ -2,6 +2,8 @@ import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { AppLink } from "@/components/common/AppLink";
+import { FormGroup } from "@/components/common/FormGroup";
+import { FormPage } from "@/components/common/FormPage";
 import { AuthCard } from "@/components/app/AuthForm";
 import { Notice, Problem } from "@/components/platform/Notice";
 import { missingOccupation, ProfileFields, readProfileDraft, toProfileDraft } from "@/components/platform/ProfileFields";
@@ -80,16 +82,12 @@ function InvitePage() {
   }
 
   return (
-    <div className="container-page max-w-3xl py-6 lg:py-10">
-      <h1 className="text-2xl font-bold text-navy sm:text-3xl">Join {team}</h1>
-      <p className="mt-1 mb-6 text-muted-foreground">
-        {intro} {invite.memberCount} of {invite.maxTeamSize} places taken.
-      </p>
+    <FormPage title={`Join ${team}`} intro={<p>{`${intro} ${invite.memberCount} of ${invite.maxTeamSize} places taken.`}</p>}>
       <VerifyEmailNotice next={`/invite/${token}`} />
       <JoinForm token={token} invite={invite} profile={profile} />
-      <div className="mt-3">{decline}</div>
+      <div className="mt-2 flex justify-center">{decline}</div>
       <Problem message={problem} className="mt-3" />
-    </div>
+    </FormPage>
   );
 }
 
@@ -115,16 +113,20 @@ function JoinForm({ token, invite, profile }: { token: string; invite: InviteVie
   return (
     <form
       noValidate
-      className="space-y-6 rounded-2xl border border-border bg-card p-4 sm:p-6"
+      className="space-y-8 rounded-2xl border border-border bg-card p-5 lg:p-6"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
       }}
     >
-      <ProfileFields draft={draft} errors={errors} onChange={setDraft} />
-      <ShareConsent organisation={invite.organisationName} agreed={agreed} error={errors["agreed"]} onChange={setAgreed} />
+      <FormGroup title="Your details">
+        <ProfileFields draft={draft} errors={errors} onChange={setDraft} />
+      </FormGroup>
+      <FormGroup title="What the organiser sees">
+        <ShareConsent organisation={invite.organisationName} agreed={agreed} error={errors["agreed"]} onChange={setAgreed} />
+      </FormGroup>
       <Problem message={problem} />
-      <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={pending}>
+      <Button type="submit" size="xl" className="w-full" disabled={pending}>
         {pending ? "Joining…" : "Join the team"}
       </Button>
     </form>

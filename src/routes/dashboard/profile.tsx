@@ -42,11 +42,11 @@ function ProfilePage() {
   return (
     <AccountPage title="Your profile" intro={`Signed in as ${profile.email}`}>
       <VerifyEmailNotice next="/dashboard/profile" />
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="max-w-[40rem] space-y-8 lg:space-y-12">
         <Panel>
           <form
             noValidate
-            className="space-y-5"
+            className="space-y-6"
             onSubmit={(event) => {
               event.preventDefault();
               void save();
@@ -57,7 +57,7 @@ function ProfilePage() {
             </p>
             <ProfileFields draft={draft} errors={missing ? missingOccupation : fields} onChange={setDraft} />
             <Problem message={problem} />
-            <Button type="submit" disabled={pending}>
+            <Button type="submit" size="xl" className="w-full sm:w-auto" disabled={pending}>
               {pending ? "Saving…" : "Save profile"}
             </Button>
           </form>

@@ -34,7 +34,7 @@ export function RoundPanel({
   const canSubmit = live && round.kind === "submission" && round.canTakePart && round.timing === "open";
 
   return (
-    <Panel title={`Round ${number}: ${round.title}`}>
+    <Panel title={round.title === `Round ${number}` ? round.title : `Round ${number}: ${round.title}`}>
       <div className="space-y-4">
         <p className="-mt-3 text-sm text-muted-foreground">
           {round.startsAt ? (
@@ -58,7 +58,7 @@ export function RoundPanel({
             </span>
           </div>
         ) : null}
-        {round.instructions ? <PlainText text={round.instructions} /> : null}
+        {round.instructions ? <PlainText text={round.instructions} className="max-w-[40rem]" /> : null}
         {round.externalUrl && round.canTakePart && round.timing !== "after" ? (
           <Button asChild variant="outline">
             <a href={round.externalUrl} target="_blank" rel="noopener noreferrer nofollow">
@@ -68,8 +68,8 @@ export function RoundPanel({
         ) : null}
 
         {round.submission ? (
-          <div className="rounded-xl border border-border p-4">
-            <h3 className="mb-2 text-sm font-bold text-navy">Your submission</h3>
+          <div className="border-t border-border pt-4">
+            <h3 className="mb-2 font-semibold text-navy">Your submission</h3>
             <SubmissionContent submission={round.submission} />
           </div>
         ) : null}
@@ -118,13 +118,13 @@ function SubmissionForm({ entryId, round }: { entryId: string; round: RoundProgr
   return (
     <form
       noValidate
-      className="space-y-4 border-t border-border pt-4"
+      className="space-y-6 border-t border-border pt-4"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
       }}
     >
-      <h3 className="font-bold text-navy">{previous ? "Replace your submission" : "Submit your work"}</h3>
+      <h3 className="font-semibold text-navy">{previous ? "Replace your submission" : "Submit your work"}</h3>
       <Field label="Description" error={fields["body"]}>
         {(control) => <Textarea {...control} rows={5} maxLength={10_000} value={body} onChange={(event) => setBody(event.target.value)} />}
       </Field>
@@ -150,7 +150,7 @@ function SubmissionForm({ entryId, round }: { entryId: string; round: RoundProgr
       </Field>
       <Problem message={problem} />
       <Notice>Your whole team can change this until the round closes. Only the last version counts.</Notice>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" size="xl" className="w-full sm:w-auto" disabled={pending}>
         {pending ? "Sending…" : previous ? "Send the new version" : "Submit"}
       </Button>
     </form>

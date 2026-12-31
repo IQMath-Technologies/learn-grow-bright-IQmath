@@ -19,7 +19,7 @@ export function TeamPanel({ entry }: { entry: EntryView }) {
   const openToInvite = entry.isLeader && entry.canChangeTeam && entry.members.length < maxTeamSize;
   return (
     <Panel title={entry.teamName ? `Team ${entry.teamName}` : "Your team"}>
-      <p className="-mt-3 mb-3 text-sm text-muted-foreground">
+      <p className="-mt-3 mb-4 text-sm text-muted-foreground">
         {entry.members.length} of {maxTeamSize} places taken
       </p>
       <ul className="divide-y divide-border">
@@ -28,8 +28,7 @@ export function TeamPanel({ entry }: { entry: EntryView }) {
             <span className="min-w-0">
               {member.name}
               <span className="text-sm text-muted-foreground">
-                {member.isYou ? " (you)" : ""}
-                {member.isLeader ? " · Leader" : ""}
+                {member.isYou && member.isLeader ? " (you, leader)" : member.isYou ? " (you)" : member.isLeader ? " (leader)" : ""}
               </span>
             </span>
             {entry.isLeader && entry.canChangeTeam && !member.isYou ? (
@@ -75,10 +74,10 @@ function Invitations({ entry }: { entry: EntryView }) {
     <div className="mt-4 space-y-4 border-t border-border pt-4">
       {shared ? (
         <div>
-          <h3 className="text-sm font-bold text-navy">Invite with a link</h3>
+          <h3 className="font-semibold text-navy">Invite with a link</h3>
           <p className="mt-1 mb-2 text-sm text-muted-foreground">Anyone with this link can join until the team is full.</p>
           <Input readOnly value={shared.url} aria-label="Team invitation link" onFocus={(event) => event.target.select()} />
-          <CopyButton text={shared.url} label="Copy link" className="mt-2 w-full" />
+          <CopyButton text={shared.url} label="Copy link" className="mt-2 h-11 w-full lg:h-11" />
         </div>
       ) : null}
       <form
@@ -91,7 +90,7 @@ function Invitations({ entry }: { entry: EntryView }) {
         <Field label="Or invite by email" error={fields["email"]}>
           {(control) => <Input {...control} type="email" value={email} onChange={(event) => setEmail(event.target.value)} />}
         </Field>
-        <Button type="submit" variant="outline" className="mt-2 w-full" disabled={pending || !email.trim()}>
+        <Button type="submit" variant="outline" className="mt-2 h-11 w-full lg:h-11" disabled={pending || !email.trim()}>
           Send invitation
         </Button>
       </form>

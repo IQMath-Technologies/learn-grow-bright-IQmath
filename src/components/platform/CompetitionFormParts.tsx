@@ -71,7 +71,7 @@ export function RoundsEditor({ rounds, errors, onChange }: { rounds: RoundDraft[
         const error = (name: string) => errors[`rounds.${index}.${name}`];
         return (
           <fieldset key={round.key} className="rounded-xl border border-border p-4">
-            <legend className="px-1 text-sm font-bold text-navy">Round {index + 1}</legend>
+            <legend className="px-1 font-semibold text-navy">Round {index + 1}</legend>
             <div className="grid gap-4 sm:grid-cols-2">
               <TextField label="Name" max={191} value={round.title} error={error("title")} onChange={(title) => change(index, { title })} />
               <Field label="How it runs" error={error("kind")}>

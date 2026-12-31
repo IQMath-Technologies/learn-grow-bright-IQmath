@@ -50,12 +50,37 @@ const closedText: Record<Exclude<CompetitionPhase, "open">, string> = {
   cancelled: "Cancelled",
 };
 
+function MainButton({ className }: { className: string }) {
+  const { competition, entryId } = Route.useLoaderData();
+  if (entryId) {
+    return (
+      <Button asChild size="xl" className={className}>
+        <AppLink href={`/dashboard/entries/${entryId}`}>Go to your entry</AppLink>
+      </Button>
+    );
+  }
+  if (competition.phase === "open") {
+    return (
+      <Button asChild size="xl" className={className}>
+        <AppLink href={`/competitions/${competition.slug}/register`}>Register</AppLink>
+      </Button>
+    );
+  }
+  return (
+    <Button type="button" size="xl" className={className} disabled>
+      {closedText[competition.phase]}
+    </Button>
+  );
+}
+
 function CompetitionPage() {
-  const { competition, entryId, siteUrl } = Route.useLoaderData();
+  const { competition, siteUrl } = Route.useLoaderData();
   return (
     <CompetitionDetails
       competition={competition}
       standing={competition}
+      back={{ href: "/competitions", label: "Competitions" }}
+      bar={<MainButton className="w-full" />}
       action={
         <div className="space-y-2">
           {competition.phase === "cancelled" ? (
@@ -64,20 +89,8 @@ function CompetitionPage() {
               {competition.statusReason ? ` Reason: ${competition.statusReason}` : ""}
             </Notice>
           ) : null}
-          {entryId ? (
-            <Button asChild size="lg" className="w-full">
-              <AppLink href={`/dashboard/entries/${entryId}`}>Go to your entry</AppLink>
-            </Button>
-          ) : competition.phase === "open" ? (
-            <Button asChild size="lg" className="w-full">
-              <AppLink href={`/competitions/${competition.slug}/register`}>Register</AppLink>
-            </Button>
-          ) : (
-            <Button type="button" size="lg" className="w-full" disabled>
-              {closedText[competition.phase]}
-            </Button>
-          )}
-          <CopyButton text={`${siteUrl}/competitions/${competition.slug}`} label="Copy link to share" className="w-full" />
+          <MainButton className="hidden w-full lg:inline-flex" />
+          <CopyButton text={`${siteUrl}/competitions/${competition.slug}`} label="Copy link to share" className="h-11 w-full lg:h-11" />
           <AppLink
             href={`/contact?report=${competition.slug}`}
             className="flex min-h-11 items-center justify-center text-sm text-muted-foreground underline"

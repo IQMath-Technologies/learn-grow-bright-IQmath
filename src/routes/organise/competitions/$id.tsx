@@ -39,12 +39,12 @@ function CompetitionLayout() {
       back={{ href: "/organise", label: "Organise" }}
       title={competition.title}
       intro={
-        <div className="mt-2 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <ListingBadge status={competition.status} />
           {competition.status === "published" ? (
             <>
               <PhaseBadge phase={competition.phase} />
-              <AppLink href={`/competitions/${competition.slug}`} className="inline-flex min-h-11 items-center px-1 text-sm font-medium text-primary underline">
+              <AppLink href={`/competitions/${competition.slug}`} className="inline-flex min-h-11 items-center px-1 text-sm font-medium text-navy underline underline-offset-4">
                 Public page
               </AppLink>
             </>
@@ -54,15 +54,15 @@ function CompetitionLayout() {
       actions={<ListingActions competition={competition} />}
     >
       <StatusNotice competition={competition} />
-      <nav aria-label="Competition" className="mb-6 flex gap-1 overflow-x-auto rounded-xl bg-secondary p-1">
+      <nav aria-label="Competition" className="chip-row mb-8">
         {tabs.map((tab) => (
           <AppLink
             key={tab.href}
             href={tab.href}
             aria-current={pathname === tab.href ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-10 shrink-0 items-center rounded-lg px-4 text-sm font-semibold",
-              pathname === tab.href ? "bg-card text-navy shadow-soft" : "text-muted-foreground hover:text-navy",
+              "inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-medium",
+              pathname === tab.href ? "bg-primary text-primary-foreground" : "bg-secondary text-navy hover:bg-accent",
             )}
           >
             {tab.label}

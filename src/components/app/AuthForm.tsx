@@ -14,9 +14,9 @@ import { cn } from "@/lib/utils";
 export function AuthCard({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
     <div className="container-page flex min-h-[70dvh] items-start justify-center py-8 sm:items-center sm:py-12">
-      <div className="w-full max-w-md rounded-3xl border border-border bg-card p-5 shadow-soft sm:p-8">
-        <h1 className="font-display text-2xl font-bold text-navy">{title}</h1>
-        {intro ? <p className="mt-2 text-sm text-muted-foreground">{intro}</p> : null}
+      <div className="w-full max-w-md sm:rounded-3xl sm:border sm:border-border sm:bg-card sm:p-8">
+        <h1 className="text-3xl font-semibold text-balance text-navy">{title}</h1>
+        {intro ? <p className="mt-2 text-pretty text-muted-foreground">{intro}</p> : null}
         <div className="mt-6">{children}</div>
       </div>
     </div>
@@ -80,7 +80,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next: strin
       <form
         // Without this, sending the form before the page is ready would put the password in the address bar.
         method="post"
-        className="space-y-4"
+        className="space-y-5"
         onSubmit={(event) => {
           event.preventDefault();
           void submit();
@@ -115,11 +115,11 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next: strin
         {signingUp ? (
           <p className="text-sm text-muted-foreground">
             By creating an account you agree to the{" "}
-            <AppLink href="/terms" className="text-primary underline">
+            <AppLink href="/terms" className="text-navy underline underline-offset-4">
               terms
             </AppLink>{" "}
             and the{" "}
-            <AppLink href="/privacy" className="text-primary underline">
+            <AppLink href="/privacy" className="text-navy underline underline-offset-4">
               privacy notice
             </AppLink>
             .
@@ -127,22 +127,22 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next: strin
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm">
             <label className="flex min-h-11 items-center gap-2">
-              <input type="checkbox" className="size-4" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
+              <input type="checkbox" className="size-5 accent-primary" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
               Keep me logged in
             </label>
-            <AppLink href="/forgot-password" className="inline-flex min-h-11 items-center font-medium text-primary">
+            <AppLink href="/forgot-password" className="inline-flex min-h-11 items-center font-medium text-navy underline underline-offset-4">
               Forgot password?
             </AppLink>
           </div>
         )}
         <Problem message={error} />
-        <Button type="submit" size="lg" className="w-full" disabled={!ready || pending || Boolean(user)}>
+        <Button type="submit" size="xl" className="w-full" disabled={!ready || pending || Boolean(user)}>
           {pending ? "Please wait…" : signingUp ? "Create account" : "Log in"}
         </Button>
       </form>
-      <p className="mt-5 text-center text-sm text-muted-foreground">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         {signingUp ? "Already have an account?" : "New here?"}{" "}
-        <AppLink href={otherPage} className="font-medium text-primary underline">
+        <AppLink href={otherPage} className="inline-flex min-h-11 items-center font-medium text-navy underline underline-offset-4">
           {signingUp ? "Log in" : "Create an account"}
         </AppLink>
       </p>

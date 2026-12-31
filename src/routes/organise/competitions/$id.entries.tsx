@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { EmptyState } from "@/components/app/EmptyState";
 import { ConfirmButton } from "@/components/platform/ConfirmButton";
 import { Moment, useTimeZone } from "@/components/platform/Moment";
 import { CopyButton } from "@/components/platform/CopyButton";
@@ -56,9 +57,7 @@ function EntriesTab() {
 
   if (entries.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-border bg-card px-5 py-12 text-center text-muted-foreground">
-        Nobody has registered yet. Share the public page to get the word out.
-      </p>
+      <EmptyState title="Nobody has registered yet" note="Share the public page to get the word out." />
     );
   }
 
@@ -93,7 +92,7 @@ function EntriesTab() {
       <div className="flex flex-wrap items-center gap-3">
         <Input
           type="search"
-          className="max-w-md bg-card"
+          className="h-11 max-w-md rounded-full bg-card px-4 lg:h-11"
           placeholder="Name, email, team or college"
           aria-label="Search registrations"
           value={query}
@@ -101,7 +100,7 @@ function EntriesTab() {
         />
         <select
           aria-label="Show"
-          className={cn(selectClass, "w-auto bg-card")}
+          className={cn(selectClass, "h-11 w-auto rounded-full bg-card px-4 lg:h-11")}
           value={group}
           onChange={(event) => setGroup(event.target.value)}
         >
@@ -121,11 +120,11 @@ function EntriesTab() {
           only these.
         </p>
       ) : null}
-      <ul className="space-y-3">
+      <ul className="space-y-4">
         {shown.map((entry) => (
-          <li key={entry.id} className="rounded-2xl border border-border bg-card p-4">
+          <li key={entry.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-bold text-navy">{entry.teamName ?? entry.members[0]?.name}</h2>
+              <h2 className="text-lg font-semibold text-navy">{entry.teamName ?? entry.members[0]?.name}</h2>
               <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
                 <Moment at={entry.registeredAt} />
                 {entry.latestResult ? <OutcomeBadge outcome={entry.latestResult.outcome} /> : null}
@@ -134,7 +133,7 @@ function EntriesTab() {
                 </StatusBadge>
               </div>
             </div>
-            <ul className="mt-2 divide-y divide-border">
+            <ul className="mt-3 divide-y divide-border">
               {entry.members.map((member) => (
                 <MemberRow
                   key={member.userId}
@@ -166,20 +165,23 @@ function MemberRow({
     .filter(Boolean)
     .join(", ");
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2 text-sm">
+    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 text-sm">
       <div className="min-w-0">
         <p className="font-medium">
           {member.name}
           {member.isLeader ? (
-            <span className="font-normal text-muted-foreground"> · Leader</span>
+            <span className="font-normal text-muted-foreground"> (leader)</span>
           ) : null}
         </p>
         <p className="break-words text-muted-foreground">
-          <a href={`mailto:${member.email}`} className="text-primary underline">
+          <a
+            href={`mailto:${member.email}`}
+            className="inline-flex min-h-11 items-center text-navy underline underline-offset-4 lg:min-h-0"
+          >
             {member.email}
           </a>
-          {about ? ` · ${about}` : ""}
         </p>
+        {about ? <p className="text-muted-foreground">{about}</p> : null}
       </div>
       <ConfirmButton
         label="Remove"

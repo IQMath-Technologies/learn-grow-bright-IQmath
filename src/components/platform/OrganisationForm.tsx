@@ -4,7 +4,6 @@ import { toast } from "sonner";
 
 import { Field, selectClass } from "@/components/platform/Field";
 import { Problem } from "@/components/platform/Notice";
-import { Panel } from "@/components/platform/PageShell";
 import { useAction } from "@/components/platform/use-action";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,7 +31,6 @@ export function OrganisationForm({ organisation }: { organisation: OrganisationV
   };
 
   return (
-    <Panel className="max-w-2xl">
       <form
         noValidate
         className="space-y-5"
@@ -74,10 +72,9 @@ export function OrganisationForm({ organisation }: { organisation: OrganisationV
           )}
         </Field>
         <Problem message={problem} />
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" size="xl" className="w-full sm:w-auto" disabled={pending}>
           {pending ? "Saving…" : organisation ? "Save" : "Add organisation"}
         </Button>
       </form>
-    </Panel>
   );
 }

@@ -70,7 +70,7 @@ export function CompetitionForm({ competition }: { competition: CompetitionView 
   return (
     <form
       noValidate
-      className="space-y-6"
+      className="space-y-8"
       onSubmit={(event) => {
         event.preventDefault();
         void saveOnly();
@@ -203,14 +203,14 @@ export function CompetitionForm({ competition }: { competition: CompetitionView 
         <p className="mt-3 text-sm text-muted-foreground">These are shown on the public page.</p>
       </Panel>
 
-      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 rounded-2xl border border-border bg-card p-4 shadow-lift lg:bottom-4">
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 rounded-2xl border border-border bg-card p-3 shadow-lift sm:p-4 lg:bottom-4">
         <Problem message={problem} className="mb-3" />
         <div className="flex flex-wrap gap-2">
-          <Button type="submit" variant={live ? "default" : "outline"} disabled={pending}>
+          <Button type="submit" size="xl" variant={live ? "default" : "outline"} disabled={pending}>
             {pending ? "Saving…" : live ? "Save changes" : "Save draft"}
           </Button>
           {live ? null : (
-            <Button type="button" disabled={pending} onClick={() => void sendForReview()}>
+            <Button type="button" size="xl" disabled={pending} onClick={() => void sendForReview()}>
               Save and send for review
             </Button>
           )}

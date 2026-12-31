@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { EmptyState } from "@/components/app/EmptyState";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
 import { AppLink } from "@/components/common/AppLink";
+import { SectionHeading } from "@/components/common/SectionHeading";
 import { Moment } from "@/components/platform/Moment";
 import { StatusBadge } from "@/components/platform/Notice";
 import { AccountPage } from "@/components/platform/PageShell";
@@ -35,31 +37,50 @@ function DashboardPage() {
       }
     >
       <VerifyEmailNotice />
-      <CategoryTiles />
-      <div className="mt-9 mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-bold text-navy">My entries</h2>
-        <Button asChild variant="outline">
-          <AppLink href="/competitions">Find a competition</AppLink>
-        </Button>
-      </div>
       {entries.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card px-5 py-10 text-center">
-          <h3 className="text-xl font-bold text-navy">You haven't entered anything yet</h3>
-          <p className="mx-auto mt-2 max-w-md text-muted-foreground">
-            Competitions you register for show up here with your team, deadlines and results.
-          </p>
-          <Button asChild className="mt-5">
-            <AppLink href="/competitions">See what's open</AppLink>
-          </Button>
-        </div>
+        <>
+          <CategoryTiles />
+          <section className="mt-8 lg:mt-12">
+            <SectionHeading title="My entries" />
+            <div className="mt-4">
+              <EmptyState
+                title="You haven't entered anything yet"
+                note="Competitions you register for show up here with your team, deadlines and results."
+                action={
+                  <Button asChild className="h-11">
+                    <AppLink href="/competitions">Find a competition</AppLink>
+                  </Button>
+                }
+              />
+            </div>
+          </section>
+        </>
       ) : (
-        <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
-          {entries.map((entry) => (
-            <li key={entry.id}>
-              <EntryRow entry={entry} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <section>
+            <SectionHeading
+              title="My entries"
+              action={
+                <Button asChild variant="outline" className="h-11">
+                  <AppLink href="/competitions">Find a competition</AppLink>
+                </Button>
+              }
+            />
+            <ul className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
+              {entries.map((entry) => (
+                <li key={entry.id}>
+                  <EntryRow entry={entry} />
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="mt-8 lg:mt-12">
+            <SectionHeading title="Everything else" />
+            <div className="mt-4">
+              <CategoryTiles />
+            </div>
+          </section>
+        </>
       )}
     </AccountPage>
   );
@@ -67,10 +88,10 @@ function DashboardPage() {
 
 function EntryRow({ entry }: { entry: EntrySummary }) {
   return (
-    <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 hover:bg-accent/50 sm:p-5">
+    <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-5 hover:bg-accent/50 lg:p-6">
       <div className="min-w-0">
-        <h3 className="text-lg font-bold text-navy">
-          <AppLink href={`/dashboard/entries/${entry.id}`} className="after:absolute after:inset-0">
+        <h3 className="text-lg font-semibold text-navy">
+          <AppLink href={`/dashboard/entries/${entry.id}`} className="after:absolute after:inset-0 after:rounded-2xl">
             {entry.competitionTitle}
           </AppLink>
         </h3>

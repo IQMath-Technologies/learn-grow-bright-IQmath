@@ -44,7 +44,7 @@ function ForgotPasswordPage() {
       ) : (
         <form
           method="post"
-          className="space-y-4"
+          className="space-y-5"
           onSubmit={(event) => {
             event.preventDefault();
             void submit();
@@ -56,12 +56,12 @@ function ForgotPasswordPage() {
             )}
           </Field>
           <Problem message={problem} />
-          <Button type="submit" size="lg" className="w-full" disabled={pending}>
+          <Button type="submit" size="xl" className="w-full" disabled={pending}>
             {pending ? "Sending…" : "Send the link"}
           </Button>
         </form>
       )}
-      <AppLink href="/login" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary">
+      <AppLink href="/login" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-navy underline underline-offset-4">
         Back to log in
       </AppLink>
     </AuthCard>

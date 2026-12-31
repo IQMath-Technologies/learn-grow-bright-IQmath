@@ -77,7 +77,7 @@ export function ProfileFields({
           <Input {...control} maxLength={255} value={draft.institution} onChange={(event) => set({ institution: event.target.value })} />
         )}
       </Field>
-      <Field label="Course" optional={!student} hint="For example, B.Tech Computer Science." error={errors["course"]}>
+      <Field label="Course" optional={!student} hint="Such as B.Tech Computing." error={errors["course"]}>
         {(control) => <Input {...control} maxLength={255} value={draft.course} onChange={(event) => set({ course: event.target.value })} />}
       </Field>
       <Field label="Graduation year" optional={!student} hint="The year you finish or finished." error={errors["graduationYear"]}>

@@ -31,9 +31,9 @@ function EntryPage() {
       back={{ href: "/dashboard", label: "My entries" }}
       title={competition.title}
       intro={
-        <div className="mt-2 flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <PhaseBadge phase={competition.phase} />
-          <AppLink href={`/competitions/${competition.slug}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline">
+          <AppLink href={`/competitions/${competition.slug}`} className="inline-flex min-h-11 items-center text-sm text-navy underline underline-offset-4">
             Competition page
           </AppLink>
         </div>
@@ -64,7 +64,7 @@ function EntryPage() {
             .
           </Notice>
         )}
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
           <div className="space-y-6">
             {entry.rounds.map((round, index) => (
               <RoundPanel

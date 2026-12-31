@@ -27,7 +27,7 @@ function VerifyEmailPage() {
   if (user?.emailVerified) {
     return (
       <AuthCard title="Your email is confirmed" intro="You can now enter competitions and host your own.">
-        <Button asChild size="lg" className="w-full">
+        <Button asChild size="xl" className="w-full">
           <AppLink href={destination}>Continue</AppLink>
         </Button>
       </AuthCard>
@@ -38,7 +38,7 @@ function VerifyEmailPage() {
       {user ? (
         <ResendVerification next={next ?? null} />
       ) : (
-        <Button asChild size="lg" className="w-full">
+        <Button asChild size="xl" className="w-full">
           <AppLink href={loginPath(destination)}>Log in to get a new link</AppLink>
         </Button>
       )}

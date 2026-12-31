@@ -55,7 +55,7 @@ function CatalogBody({ parts, template }: { parts: string[]; template: string })
   if (parts[0] === "resources" && parts[1] === "resume" && parts.length === 2) {
     return (
       <div className="container-page py-3 sm:py-4">
-        <h1 className="font-display text-2xl font-bold text-navy sm:text-3xl">
+        <h1 className="text-3xl font-semibold text-balance text-navy lg:text-4xl">
           {workspaceTitle("resources/resume") ?? "Resume Builder"}
         </h1>
         <div className="mt-4">
