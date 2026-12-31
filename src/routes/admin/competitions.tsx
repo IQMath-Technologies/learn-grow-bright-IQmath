@@ -32,13 +32,13 @@ function AdminCompetitionsPage() {
         {shown.map((row) => {
           const isPublic = row.status === "published" || row.status === "cancelled";
           return (
-            <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
+            <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-5 lg:p-6">
               <div className="min-w-0">
-                <AppLink href={isPublic ? `/competitions/${row.slug}` : `/admin/review/${row.id}`} className="font-bold text-navy underline-offset-4 hover:underline">
+                <AppLink href={isPublic ? `/competitions/${row.slug}` : `/admin/review/${row.id}`} className="font-semibold text-navy underline-offset-4 hover:underline">
                   {row.title}
                 </AppLink>
                 <p className="text-sm text-muted-foreground">
-                  {row.organisationName} · {row.entryCount} {row.entryCount === 1 ? "entry" : "entries"}
+                  {row.organisationName}, {row.entryCount} {row.entryCount === 1 ? "entry" : "entries"}
                 </p>
                 {row.statusReason ? <p className="mt-1 text-sm">Reason: {row.statusReason}</p> : null}
               </div>

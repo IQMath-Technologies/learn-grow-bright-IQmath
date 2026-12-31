@@ -47,11 +47,11 @@ function AccountsPage() {
       </p>
       <ul className="mt-3 space-y-3">
         {users.map((user) => (
-          <li key={user.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
+          <li key={user.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div className="min-w-0">
-              <p className="font-bold text-navy">{user.name}</p>
+              <p className="font-semibold text-navy">{user.name}</p>
               <p className="text-sm break-all text-muted-foreground">
-                {user.email} · joined <Moment at={user.createdAt} dayOnly />
+                {user.email}, joined <Moment at={user.createdAt} dayOnly />
               </p>
               {user.blockedReason ? <p className="mt-1 text-sm">Blocked: {user.blockedReason}</p> : null}
               {user.deletionRequestedAt ? (

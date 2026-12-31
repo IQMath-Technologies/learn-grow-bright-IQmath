@@ -35,7 +35,7 @@ function SectionsPage() {
   return (
     <QuestionBankShell title="Sections">
       <form
-        className="grid items-end gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-[1fr_8rem_auto]"
+        className="grid items-end gap-4 rounded-2xl border border-border bg-card p-5 lg:p-6 sm:grid-cols-[1fr_8rem_auto]"
         onSubmit={(event) => {
           event.preventDefault();
           void saveQbSectionFn({ data: { id: editingId ?? undefined, name, displayOrder } })
@@ -63,7 +63,7 @@ function SectionsPage() {
       </form>
       <ul className="mt-4 space-y-3">
         {sections.map((section) => (
-          <li key={section.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
+          <li key={section.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div>
               <p className="font-semibold text-navy">{section.name}</p>
               <p className="text-sm text-muted-foreground">Order {section.displayOrder}</p>

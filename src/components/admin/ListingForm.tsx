@@ -9,7 +9,7 @@ import { isAccess, isListingKind, isMode, isStatus, kindAreas, listingKinds } fr
 import { isEventKind } from "@/lib/event-kinds";
 import { accessLabels, type Access } from "@/lib/site-data";
 
-const selectClass = "h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm";
+const selectClass = "h-11 w-full rounded-xl border border-input px-2 text-base lg:h-9 lg:text-sm";
 
 function lines(value: string) {
   return value
@@ -69,7 +69,7 @@ export function ListingForm({
 
   return (
     <form
-      className="space-y-3 rounded-2xl border border-border bg-card p-4"
+      className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
       onSubmit={(event) => {
         event.preventDefault();
         const seats = Number(seatsLeft);
@@ -113,7 +113,7 @@ export function ListingForm({
         });
       }}
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <AdminField label={kind === "live-course" ? "Course name" : isEventKind(kind) ? "Event name" : "Title"}>
           <Input value={title} onChange={(event) => setTitle(event.target.value)} required />
         </AdminField>

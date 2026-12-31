@@ -30,7 +30,7 @@ export function AgendaEditor({
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold text-navy">{title}</h3>
+        <h3 className="text-lg font-semibold text-navy">{title}</h3>
         <Button
           type="button"
           variant="outline"
@@ -40,7 +40,7 @@ export function AgendaEditor({
         </Button>
       </div>
       {items.map((entry, index) => (
-        <div key={entry.id} className="space-y-2 rounded-xl border border-border p-3">
+        <div key={entry.id} className="space-y-2 rounded-xl border border-border p-4">
           <AdminField label="Title">
             <Input
               value={entry.title}
@@ -84,7 +84,7 @@ export function PeopleEditor({
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold text-navy">People</h3>
+        <h3 className="text-lg font-semibold text-navy">People</h3>
         <Button
           type="button"
           variant="outline"
@@ -108,7 +108,7 @@ export function PeopleEditor({
         </Button>
       </div>
       {people.map((person, index) => (
-        <div key={person.id} className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-2">
+        <div key={person.id} className="grid gap-2 rounded-xl border border-border p-4 sm:grid-cols-2">
           <AdminField label="Name">
             <Input
               value={person.name}
@@ -184,13 +184,13 @@ export function PrizeEditor({ prizes, onChange }: { prizes: EventPrize[]; onChan
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold text-navy">Prizes</h3>
+        <h3 className="text-lg font-semibold text-navy">Prizes</h3>
         <Button type="button" variant="outline" onClick={() => onChange([...prizes, { id: newId("prize"), place: "", detail: "" }])}>
           Add prize
         </Button>
       </div>
       {prizes.map((prize, index) => (
-        <div key={prize.id} className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-2">
+        <div key={prize.id} className="grid gap-2 rounded-xl border border-border p-4 sm:grid-cols-2">
           <AdminField label="Place">
             <Input
               value={prize.place}
@@ -226,7 +226,7 @@ export function ProblemEditor({
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold text-navy">Problem statements</h3>
+        <h3 className="text-lg font-semibold text-navy">Problem statements</h3>
         <Button
           type="button"
           variant="outline"
@@ -250,7 +250,7 @@ export function ProblemEditor({
         </Button>
       </div>
       {problems.map((problem, index) => (
-        <div key={problem.id} className="space-y-2 rounded-xl border border-border p-3">
+        <div key={problem.id} className="space-y-2 rounded-xl border border-border p-4">
           <AdminField label="Title">
             <Input
               value={problem.title}
@@ -330,7 +330,7 @@ export function JudgingEditor({
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold text-navy">Judging weights</h3>
+        <h3 className="text-lg font-semibold text-navy">Judging weights</h3>
         <Button
           type="button"
           variant="outline"
@@ -340,7 +340,7 @@ export function JudgingEditor({
         </Button>
       </div>
       {judging.map((entry, index) => (
-        <div key={entry.id} className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-2">
+        <div key={entry.id} className="grid gap-2 rounded-xl border border-border p-4 sm:grid-cols-2">
           <AdminField label="Criterion">
             <Input
               value={entry.name}
@@ -380,7 +380,7 @@ export function SponsorEditor({
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold text-navy">Sponsors</h3>
+        <h3 className="text-lg font-semibold text-navy">Sponsors</h3>
         <Button
           type="button"
           variant="outline"
@@ -390,7 +390,7 @@ export function SponsorEditor({
         </Button>
       </div>
       {sponsors.map((sponsor, index) => (
-        <div key={sponsor.id} className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-2">
+        <div key={sponsor.id} className="grid gap-2 rounded-xl border border-border p-4 sm:grid-cols-2">
           <AdminField label="Name">
             <Input
               value={sponsor.name}
@@ -439,12 +439,12 @@ export function FieldRulesEditor({
 }) {
   return (
     <section className="space-y-3">
-      <h3 className="font-semibold text-navy">Registration field rules</h3>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <h3 className="text-lg font-semibold text-navy">Registration field rules</h3>
+      <div className="grid gap-4 sm:grid-cols-2">
         {Object.keys(defaultFieldRules).map((key) => (
           <AdminField key={key} label={key}>
             <select
-              className="h-11 w-full rounded-md border border-input px-2 text-sm"
+              className="h-11 w-full rounded-xl border border-input px-2 text-sm"
               value={rules[key] ?? defaultFieldRules[key]}
               onChange={(event) => {
                 if (!isFieldRule(event.target.value)) return;

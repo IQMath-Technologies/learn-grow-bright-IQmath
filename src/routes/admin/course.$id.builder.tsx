@@ -52,7 +52,7 @@ function CourseBuilderPage() {
   return (
     <AdminShell title="Course builder">
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <h2 className="font-display text-xl font-bold text-navy">{item.title}</h2>
+        <h2 className="text-xl font-semibold text-navy">{item.title}</h2>
         <Button type="button" variant="outline" onClick={() => setEditing((value) => !value)}>
           Edit details
         </Button>
@@ -75,7 +75,7 @@ function CourseBuilderPage() {
       </div>
       {editing ? (
         <form
-          className="mb-4 space-y-2 rounded-2xl border border-border bg-card p-4"
+          className="mb-4 space-y-2 rounded-2xl border border-border bg-card p-5 lg:p-6"
           onSubmit={(event) => {
             event.preventDefault();
             saveOverrides(

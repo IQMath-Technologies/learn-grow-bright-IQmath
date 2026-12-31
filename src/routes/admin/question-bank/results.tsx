@@ -46,10 +46,10 @@ function ResultsPage() {
 
   return (
     <QuestionBankShell title="Results">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3">
         <AdminField label="Section">
           <select
-            className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+            className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm"
             value={sectionId}
             onChange={(event) => setSectionId(event.target.value)}
           >
@@ -63,7 +63,7 @@ function ResultsPage() {
         </AdminField>
         <AdminField label="Test">
           <select
-            className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+            className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm"
             value={testId}
             onChange={(event) => setTestId(event.target.value)}
           >
@@ -119,7 +119,7 @@ function ResultsPage() {
                   <span className="block text-muted-foreground">{row.sectionName}</span>
                 </td>
                 <td className="px-3 py-2">
-                  {row.status === "submitted" ? `${row.score ?? 0}/${row.total} · ${row.percentage ?? 0}%` : "In progress"}
+                  {row.status === "submitted" ? `${row.score ?? 0}/${row.total}, ${row.percentage ?? 0}%` : "In progress"}
                 </td>
                 <td className="px-3 py-2">{row.passed == null ? "—" : row.passed ? "Pass" : "Fail"}</td>
               </tr>

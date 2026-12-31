@@ -27,7 +27,7 @@ export function CourseSessionEditor({
   };
 
   return (
-    <div className="space-y-2 rounded-lg border border-border p-3">
+    <div className="space-y-2 rounded-lg border border-border p-4">
       <AdminField label="Recorded session title">
         <Input value={session.title} onChange={(event) => onChange({ ...session, title: event.target.value })} />
       </AdminField>
@@ -46,7 +46,7 @@ export function CourseSessionEditor({
       </AdminField>
       <p className="text-sm font-medium text-navy">Quiz</p>
       {session.quiz.map((question, index) => (
-        <div key={question.id} className="space-y-2 rounded-md border border-border p-2">
+        <div key={question.id} className="space-y-2 rounded-xl border border-border p-2">
           <AdminField label="Question">
             <Textarea value={question.prompt} onChange={(event) => updateQuestion(index, { prompt: event.target.value })} />
           </AdminField>

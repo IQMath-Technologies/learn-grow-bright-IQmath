@@ -13,8 +13,8 @@ export function QuestionImportPanel({ moduleId, onImported }: { moduleId: string
   const [busy, setBusy] = useState(false);
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-4">
-      <h2 className="font-semibold text-navy">Excel import</h2>
+    <section className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+      <h2 className="text-xl font-semibold text-navy">Excel import</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Download the template, fill Question, Option A, Option B, optional C/D, Correct Answer and Explanation, then upload it
         to this module.
@@ -70,7 +70,7 @@ export function QuestionImportPanel({ moduleId, onImported }: { moduleId: string
                     <td className="px-3 py-2">{row.question || "—"}</td>
                     <td className="px-3 py-2">
                       {row.status}
-                      {row.reason ? ` · ${row.reason}` : ""}
+                      {row.reason ? `, ${row.reason}` : ""}
                     </td>
                   </tr>
                 ))}

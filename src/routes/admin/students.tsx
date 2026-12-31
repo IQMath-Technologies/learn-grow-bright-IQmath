@@ -39,7 +39,7 @@ function StudentsPage() {
           const enrolled = readStoredActivity(student.id).enrolled;
           const titles = courses.filter((course) => enrolled.includes(course.id)).map((course) => course.title);
           return (
-            <li key={student.id} className="rounded-2xl border border-border bg-card p-4">
+            <li key={student.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
               <p className="font-semibold text-navy">{student.name}</p>
               <p className="text-sm text-muted-foreground">{student.email}</p>
               <p className="mt-1 text-sm">{titles.length > 0 ? titles.join(", ") : "No courses yet"}</p>

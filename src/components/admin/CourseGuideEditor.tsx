@@ -39,9 +39,9 @@ export function CourseGuideEditor({ item }: { item: CatalogItem }) {
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border bg-card p-4">
+    <div className="space-y-4 rounded-2xl border border-border bg-card p-5 lg:p-6">
       <div>
-        <h2 className="font-semibold text-navy">Course structure</h2>
+        <h2 className="text-xl font-semibold text-navy">Course structure</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Details come from the listing fields above. Save this section to update agenda, modules, recorded sessions,
           quizzes and reference notes on the public page and learner Modules tab.
@@ -49,12 +49,12 @@ export function CourseGuideEditor({ item }: { item: CatalogItem }) {
       </div>
 
       <section className="space-y-3">
-        <h3 className="font-semibold text-navy">Agenda</h3>
+        <h3 className="text-lg font-semibold text-navy">Agenda</h3>
         <p className="text-sm text-muted-foreground">
           The agenda is the course plan. Curriculum explanations stay in sync with the modules below.
         </p>
         {current.agenda.map((entry, index) => (
-          <div key={entry.id} className="space-y-2 rounded-xl border border-border p-3">
+          <div key={entry.id} className="space-y-2 rounded-xl border border-border p-4">
             <AdminField label="Agenda title">
               <Input
                 value={entry.title}
@@ -120,7 +120,7 @@ export function CourseGuideEditor({ item }: { item: CatalogItem }) {
         >
           Add agenda item
         </Button>
-        <div className="rounded-xl border border-border p-3">
+        <div className="rounded-xl border border-border p-4">
           <h4 className="font-semibold text-navy">Curriculum</h4>
           <p className="mt-1 text-sm text-muted-foreground">
             These curriculum explanations update from the modules, topics and subtopics below.
@@ -151,9 +151,9 @@ export function CourseGuideEditor({ item }: { item: CatalogItem }) {
       />
 
       <section className="space-y-3">
-        <h3 className="font-semibold text-navy">Reference notes</h3>
+        <h3 className="text-lg font-semibold text-navy">Reference notes</h3>
         {current.notes.map((note, index) => (
-          <div key={note.id} className="space-y-2 rounded-xl border border-border p-3">
+          <div key={note.id} className="space-y-2 rounded-xl border border-border p-4">
             <AdminField label="Note title">
               <Input
                 value={note.title}

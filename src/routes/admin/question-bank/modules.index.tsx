@@ -37,7 +37,7 @@ function QuestionModulesPage() {
   return (
     <QuestionBankShell title="Modules">
       <form
-        className="grid gap-3 rounded-2xl border border-border bg-card p-4"
+        className="grid gap-4 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           void saveQbModuleFn({ data: { id: editingId ?? undefined, name, description } })
@@ -61,12 +61,12 @@ function QuestionModulesPage() {
       </form>
       <ul className="mt-4 space-y-3">
         {modules.map((module) => (
-          <li key={module.id} className="rounded-2xl border border-border bg-card p-4">
+          <li key={module.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="font-semibold text-navy">
                   {module.name}
-                  {module.archived ? " · Archived" : ""}
+                  {module.archived ? ", Archived" : ""}
                 </p>
                 <p className="text-sm text-muted-foreground">{module.description || "No description"}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -76,7 +76,7 @@ function QuestionModulesPage() {
               <div className="flex flex-wrap gap-2">
                 <AppLink
                   href={`/admin/question-bank/modules/${module.id}`}
-                  className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm"
+                  className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-accent"
                 >
                   Open
                 </AppLink>

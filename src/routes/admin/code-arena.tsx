@@ -59,7 +59,7 @@ function CodeArenaAdminPage() {
   return (
     <AdminShell title="Code Arena">
       <form
-        className="space-y-3 rounded-2xl border border-border bg-card p-4"
+        className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           if (!title.trim() || !passKey.trim() || problems.some((entry) => !entry.title.trim())) {
@@ -104,7 +104,7 @@ function CodeArenaAdminPage() {
           />
         </AdminField>
         {problems.map((problem, index) => (
-          <div key={problem.id} className="space-y-2 rounded-xl border border-border p-3">
+          <div key={problem.id} className="space-y-2 rounded-xl border border-border p-4">
             <AdminField label="Problem title">
               <Input
                 value={problem.title}
@@ -165,17 +165,17 @@ function CodeArenaAdminPage() {
 
       <ul className="mt-4 space-y-3">
         {lms.arenas.map((test) => (
-          <li key={test.id} className="rounded-2xl border border-border bg-card p-4">
+          <li key={test.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
             <p className="font-semibold text-navy">{test.title}</p>
             <p className="text-sm text-muted-foreground">
-              {test.problems.length} problems · {test.timeLimit} minutes
+              {test.problems.length} problems, {test.timeLimit} minutes
             </p>
             <ul className="mt-2 space-y-1 text-sm">
               {lms.arenaResults
                 .filter((entry) => entry.testId === test.id)
                 .map((entry) => (
                   <li key={entry.id}>
-                    {entry.studentName} · {entry.email} · score {entry.score} · {entry.problemsSolved} solved ·{" "}
+                    {entry.studentName}, {entry.email}, score {entry.score}, {entry.problemsSolved} solved,{" "}
                     {entry.timeTaken}
                   </li>
                 ))}

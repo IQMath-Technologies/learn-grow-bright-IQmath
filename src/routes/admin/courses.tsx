@@ -44,13 +44,13 @@ function AdminCoursesPage() {
           const meta = courseMeta(course.id);
           const published = !overrides.hidden.includes(course.id) && meta.published;
           return (
-            <li key={course.id} className="rounded-2xl border border-border bg-card p-4">
+            <li key={course.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
               <AppLink href={`/admin/course/${course.id}/builder`} className="font-semibold text-navy">
                 {course.title}
               </AppLink>
               <p className="mt-1 text-sm text-muted-foreground">
-                {meta.courseType === "coding" ? `Coding · ${meta.language ?? "python"}` : "Standard"} ·{" "}
-                {published ? "Published" : "Unpublished"} · ₹{course.priceInr}
+                {meta.courseType === "coding" ? `Coding, ${meta.language ?? "python"}` : "Standard"},{" "}
+                {published ? "Published" : "Unpublished"}, ₹{course.priceInr}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button asChild variant="outline">

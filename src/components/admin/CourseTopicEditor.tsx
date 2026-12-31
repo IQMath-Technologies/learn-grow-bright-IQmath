@@ -23,7 +23,7 @@ export function CourseTopicEditor({
   onRemove: () => void;
 }) {
   return (
-    <div className="space-y-2 rounded-lg border border-border p-3">
+    <div className="space-y-2 rounded-lg border border-border p-4">
       <AdminField label="Topic title">
         <Input value={topic.title} onChange={(event) => onChange({ ...topic, title: event.target.value })} />
       </AdminField>
@@ -38,7 +38,7 @@ export function CourseTopicEditor({
         />
       </AdminField>
       {topic.subtopics.map((subtopic, subtopicIndex) => (
-        <div key={subtopic.id} className="space-y-2 rounded-md border border-border p-3">
+        <div key={subtopic.id} className="space-y-2 rounded-xl border border-border p-4">
           <AdminField label="Subtopic title">
             <Input
               value={subtopic.title}

@@ -48,9 +48,9 @@ export function EventGuideEditor({ item }: { item: CatalogItem }) {
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border bg-card p-4">
+    <div className="space-y-4 rounded-2xl border border-border bg-card p-5 lg:p-6">
       <div>
-        <h2 className="font-semibold text-navy">Event structure</h2>
+        <h2 className="text-xl font-semibold text-navy">Event structure</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Listing name, image, dates, seats and pricing stay in the form above. Save this section to update the public
           event page, registration rules and learner workspace.
@@ -85,7 +85,7 @@ export function EventGuideEditor({ item }: { item: CatalogItem }) {
         />
       </AdminField>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <AdminField label="Start time">
           <Input
             value={current.startTime}
@@ -223,10 +223,10 @@ export function EventGuideEditor({ item }: { item: CatalogItem }) {
       ) : null}
 
       {item.kind === "hackathon" ? (
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-3">
           <AdminField label="Participation">
             <select
-              className="h-11 w-full rounded-md border border-input px-2 text-sm"
+              className="h-11 w-full rounded-xl border border-input px-2 text-sm"
               value={current.participation}
               onChange={(event) => {
                 const participation = event.target.value;
@@ -254,7 +254,7 @@ export function EventGuideEditor({ item }: { item: CatalogItem }) {
         </div>
       ) : null}
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <AdminField label="Contact name">
           <Input
             value={current.contactName}

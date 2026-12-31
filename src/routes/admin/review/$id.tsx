@@ -29,7 +29,7 @@ function ReviewListingPage() {
 
   return (
     <AdminShell title={waiting ? "Review a listing" : "Listing"}>
-      <div className="rounded-2xl border border-border bg-card p-4">
+      <div className="rounded-2xl border border-border bg-card p-5 lg:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <ListingBadge status={competition.status} />
           <span className="text-sm">{organisation.name}</span>

@@ -20,7 +20,7 @@ function AdminResetRequestPage() {
   return (
     <div className="container-page flex min-h-[70vh] items-center justify-center py-12">
       <form
-        className="w-full max-w-md rounded-3xl border border-border bg-card p-6 shadow-soft"
+        className="w-full max-w-md rounded-3xl border border-border bg-card p-6"
         onSubmit={(event) => {
           event.preventDefault();
           setPending(true);
@@ -31,14 +31,14 @@ function AdminResetRequestPage() {
           });
         }}
       >
-        <h1 className="font-display text-2xl font-bold text-navy">Reset admin password</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h1 className="text-3xl font-semibold text-balance text-navy">Reset admin password</h1>
+        <p className="mt-2 text-muted-foreground">
           If Brevo is connected, the reset link is emailed. In local development the link is also shown here when email is not configured.
         </p>
-        <label className="mt-5 block text-sm">
+        <label className="mt-5 block text-sm font-medium text-navy">
           Email
           <Input
-            className="mt-1"
+            className="mt-1.5 font-normal"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -49,16 +49,16 @@ function AdminResetRequestPage() {
         {localResetPath ? (
           <p className="mt-3 text-sm">
             Local reset link:{" "}
-            <AppLink href={localResetPath} className="font-medium text-primary">
+            <AppLink href={localResetPath} className="font-medium text-navy underline underline-offset-4">
               {localResetPath}
             </AppLink>
           </p>
         ) : null}
-        <Button type="submit" className="mt-5 w-full rounded-full" disabled={pending}>
+        <Button type="submit" size="xl" className="mt-6 w-full" disabled={pending}>
           {pending ? "Please wait…" : "Create reset link"}
         </Button>
         <p className="mt-4 text-center text-sm">
-          <AppLink href="/admin/login" className="font-medium text-primary">
+          <AppLink href="/admin/login" className="font-medium text-navy underline underline-offset-4">
             Back to admin login
           </AppLink>
         </p>

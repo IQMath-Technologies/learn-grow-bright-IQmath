@@ -25,12 +25,12 @@ export function StaffAdmin() {
 
   return (
     <section className="mb-8">
-      <h2 className="font-semibold text-navy">Staff accounts</h2>
+      <h2 className="text-xl font-semibold text-navy">Staff accounts</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Super Admin can create Content Editor and Support accounts. Passwords are stored hashed in the database.
       </p>
       <form
-        className="mt-3 grid gap-2 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2"
+        className="mt-3 grid gap-2 rounded-2xl border border-border bg-card p-5 lg:p-6 sm:grid-cols-2"
         onSubmit={(event) => {
           event.preventDefault();
           void createStaffFn({ data: { name, email, password, role } }).then((result) => {
@@ -62,7 +62,7 @@ export function StaffAdmin() {
         </AdminField>
         <AdminField label="Role">
           <select
-            className="h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+            className="h-11 w-full rounded-xl border border-input px-2 text-base lg:h-9 lg:text-sm"
             value={role}
             onChange={(event) => {
               if (isAdminRole(event.target.value)) setRole(event.target.value);

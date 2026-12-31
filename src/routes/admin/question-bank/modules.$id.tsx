@@ -58,7 +58,7 @@ function ModuleDetailPage() {
     <QuestionBankShell title={title}>
       <QuestionImportPanel moduleId={id} onImported={reload} />
       <form
-        className="mt-4 grid gap-3 rounded-2xl border border-border bg-card p-4"
+        className="mt-4 grid gap-4 rounded-2xl border border-border bg-card p-5 lg:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           void saveQbQuestionFn({
@@ -75,7 +75,7 @@ function ModuleDetailPage() {
             .catch((caught: unknown) => toast.error(caught instanceof Error ? caught.message : "Could not save the question."));
         }}
       >
-        <h2 className="font-semibold text-navy">{editingId ? "Edit question" : "Add question"}</h2>
+        <h2 className="text-xl font-semibold text-navy">{editingId ? "Edit question" : "Add question"}</h2>
         <AdminField label="Question">
           <Textarea value={text} onChange={(event) => setText(event.target.value)} required />
         </AdminField>
@@ -109,7 +109,7 @@ function ModuleDetailPage() {
       </AdminField>
       <ul className="mt-4 space-y-3">
         {questions.map((question) => (
-          <li key={question.id} className="rounded-2xl border border-border bg-card p-4">
+          <li key={question.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
             <p className="font-semibold text-navy">{question.text}</p>
             <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
               {question.options.map((option) => (

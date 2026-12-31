@@ -14,7 +14,7 @@ export function AdminField({
   return (
     <label className={cn("block min-w-0 text-sm", className)}>
       <span className="font-medium text-navy">{label}</span>
-      <div className="mt-1">{children}</div>
+      <div className="mt-1.5">{children}</div>
     </label>
   );
 }

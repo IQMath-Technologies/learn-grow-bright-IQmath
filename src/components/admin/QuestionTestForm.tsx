@@ -33,7 +33,7 @@ export function QuestionTestForm({ test }: { test?: QbTestRecord }) {
 
   return (
     <form
-      className="grid gap-3 rounded-2xl border border-border bg-card p-4"
+      className="grid gap-4 rounded-2xl border border-border bg-card p-5 lg:p-6"
       onSubmit={(event) => {
         event.preventDefault();
         const selected = Object.entries(counts)
@@ -64,7 +64,7 @@ export function QuestionTestForm({ test }: { test?: QbTestRecord }) {
       </AdminField>
       <AdminField label="Section">
         <select
-          className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+          className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm"
           value={sectionId}
           onChange={(event) => setSectionId(event.target.value)}
           required
@@ -76,7 +76,7 @@ export function QuestionTestForm({ test }: { test?: QbTestRecord }) {
           ))}
         </select>
       </AdminField>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <AdminField label="Duration in minutes">
           <Input
             type="number"
@@ -102,7 +102,7 @@ export function QuestionTestForm({ test }: { test?: QbTestRecord }) {
       </label>
       <AdminField label="Status">
         <select
-          className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+          className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm"
           value={status}
           onChange={(event) => setStatus(event.target.value === "published" ? "published" : "draft")}
         >
@@ -115,7 +115,7 @@ export function QuestionTestForm({ test }: { test?: QbTestRecord }) {
         {modules.map((module) => (
           <label key={module.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <span>
-              {module.name} · {module.activeQuestionCount} active
+              {module.name}, {module.activeQuestionCount} active
             </span>
             <Input
               className="w-24"

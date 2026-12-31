@@ -40,16 +40,16 @@ export function AdminShell({ title, children }: { title: string; children: React
 
   return (
     <RequireAdmin pathname={pathname}>
-      <div className="container-page grid gap-4 py-3 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
-        <aside className="h-fit min-w-0 rounded-2xl border border-border bg-card p-4 lg:sticky lg:top-3 lg:max-h-[calc(100dvh-1.5rem)] lg:overflow-y-auto">
+      <div className="container-page grid gap-6 py-4 lg:gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
+        <aside className="h-fit min-w-0 rounded-2xl border border-border bg-card p-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto">
           <p className="font-semibold text-navy">{admin?.name}</p>
-          <p className="text-xs text-muted-foreground">{admin ? adminRoleLabel(admin.role) : "Admin"}</p>
+          <p className="text-sm text-muted-foreground">{admin ? adminRoleLabel(admin.role) : "Admin"}</p>
           <nav className="chip-row mt-4 lg:flex-col lg:overflow-visible">
             {visibleLinks.map((link) => (
               <AppLink
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 py-2 text-sm hover:bg-accent lg:w-full"
+                className="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 py-2 text-sm hover:bg-accent lg:w-full"
               >
                 {link.label}
               </AppLink>
@@ -68,9 +68,9 @@ export function AdminShell({ title, children }: { title: string; children: React
             Log out
           </Button>
         </aside>
-        <section className="min-w-0">
-          <h1 className="font-display text-2xl font-bold text-navy sm:text-3xl">{title}</h1>
-          <div className="mt-4">{children}</div>
+        <section className="min-w-0 lg:py-4">
+          <h1 className="text-3xl font-semibold text-balance text-navy lg:text-4xl">{title}</h1>
+          <div className="mt-6">{children}</div>
         </section>
       </div>
     </RequireAdmin>

@@ -49,13 +49,13 @@ export function CourseLessonsEditor({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
-      <h2 className="font-semibold text-navy">Course lessons and recorded videos</h2>
+    <div className="space-y-3 rounded-2xl border border-border bg-card p-5 lg:p-6">
+      <h2 className="text-xl font-semibold text-navy">Course lessons and recorded videos</h2>
       <p className="text-sm text-muted-foreground">
         Add a YouTube or Google Drive recording for each video lesson. Students see these only after they enroll.
       </p>
       {lessons.map((lesson, index) => (
-        <div key={lesson.id} className="space-y-2 rounded-xl border border-border p-3">
+        <div key={lesson.id} className="space-y-2 rounded-xl border border-border p-4">
           <AdminField label="Module">
             <Input
               value={lesson.module}
@@ -70,7 +70,7 @@ export function CourseLessonsEditor({ slug }: { slug: string }) {
           </AdminField>
           <AdminField label="Lesson type">
             <select
-              className="h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
+              className="h-11 w-full rounded-xl border border-input px-2 text-base lg:h-9 lg:text-sm"
               value={lesson.type}
               onChange={(event) => {
                 if (isLessonType(event.target.value)) updateLesson(index, { type: event.target.value });
