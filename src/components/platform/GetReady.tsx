@@ -1,4 +1,5 @@
 import { AppLink } from "@/components/common/AppLink";
+import { FinishIcon } from "@/components/common/FinishIcon";
 import { SampleLabel } from "@/components/common/SampleLabel";
 import { artForHref } from "@/lib/item-images";
 import { useSession } from "@/lib/session";
@@ -22,7 +23,7 @@ export function GetReady() {
       <ul className="mt-2 divide-y divide-border">
         {links.map((link) => (
           <li key={link.href} className="relative flex items-center gap-3 min-h-14 py-2">
-            <img src={artForHref(menuHref(link.href, false))} alt="" loading="lazy" width={600} height={600} className="size-11 rounded-lg bg-primary-soft object-contain" />
+            <FinishIcon icon={link.icon} art={artForHref(menuHref(link.href, false))} large />
             <AppLink href={menuHref(link.href, Boolean(user))} className="text-sm font-medium text-navy after:absolute after:inset-0 hover:text-primary">
               {link.name}
             </AppLink>

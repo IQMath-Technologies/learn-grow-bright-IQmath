@@ -119,7 +119,7 @@ function CreateCoursePage() {
         <label className="block text-sm">
           Course type
           <select
-            className="mt-1 h-11 w-full rounded-xl border border-input px-2 text-sm"
+            className="mt-1 h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={courseType}
             onChange={(event) => {
               if (isCourseKind(event.target.value)) setCourseType(event.target.value);
@@ -133,7 +133,7 @@ function CreateCoursePage() {
           <label className="block text-sm">
             Language
             <select
-              className="mt-1 h-11 w-full rounded-xl border border-input px-2 text-sm"
+              className="mt-1 h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={language}
               onChange={(event) => {
                 if (isCodingLanguage(event.target.value)) setLanguage(event.target.value);

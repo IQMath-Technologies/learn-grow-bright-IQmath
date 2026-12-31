@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, useHydrated, useLocation, useRouter, useRouterState } from "@tanstack/react-router";
 
+import { ChipRow } from "@/components/common/ChipRow";
 import { AppLink } from "@/components/common/AppLink";
 import { Done } from "@/components/common/Done";
 import { ConfirmButton } from "@/components/platform/ConfirmButton";
@@ -55,7 +56,8 @@ function CompetitionLayout() {
       actions={<ListingActions competition={competition} />}
     >
       <StatusNotice competition={competition} />
-      <nav aria-label="Competition" className="chip-row mb-8">
+      <nav aria-label="Competition" className="mb-8">
+        <ChipRow>
         {tabs.map((tab) => (
           <AppLink
             key={tab.href}
@@ -70,6 +72,7 @@ function CompetitionLayout() {
             {tab.label}
           </AppLink>
         ))}
+        </ChipRow>
       </nav>
       <Outlet />
     </AccountPage>

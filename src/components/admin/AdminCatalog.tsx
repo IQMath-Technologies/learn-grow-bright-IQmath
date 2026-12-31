@@ -70,7 +70,7 @@ export function AdminCatalog() {
         </AdminField>
         <AdminField label="Area">
           <select
-            className="h-11 w-full rounded-xl border border-input px-2 text-base lg:h-9 lg:text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={area}
             onChange={(event) => setArea(event.target.value)}
           >
@@ -84,7 +84,7 @@ export function AdminCatalog() {
         </AdminField>
         <AdminField label="Section">
           <select
-            className="h-11 w-full rounded-xl border border-input px-2 text-base lg:h-9 lg:text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={kind}
             onChange={(event) => setKind(event.target.value)}
           >

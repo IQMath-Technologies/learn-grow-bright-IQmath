@@ -59,7 +59,7 @@ export function InterviewDesk({
         <label className="mt-4 block text-sm text-navy">
           Slot
           <select
-            className="mt-1.5 block h-11 w-full max-w-sm rounded-md border border-input bg-card px-3 text-base lg:h-9 lg:text-sm"
+            className="mt-1.5 block h-11 w-full max-w-sm rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={slot}
             onChange={(event) => setSlot(event.target.value)}
           >

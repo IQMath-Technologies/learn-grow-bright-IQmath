@@ -49,7 +49,7 @@ function ResultsPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <AdminField label="Section">
           <select
-            className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={sectionId}
             onChange={(event) => setSectionId(event.target.value)}
           >
@@ -63,7 +63,7 @@ function ResultsPage() {
         </AdminField>
         <AdminField label="Test">
           <select
-            className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={testId}
             onChange={(event) => setTestId(event.target.value)}
           >

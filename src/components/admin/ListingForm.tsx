@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { AdminField } from "@/components/admin/AdminField";
+import { selectClass } from "@/components/platform/Field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,8 +9,6 @@ import { kindLabels, type CatalogItem, type Faq, type ListingKind, type ListingS
 import { isAccess, isListingKind, isMode, isStatus, kindAreas, listingKinds } from "@/lib/catalog-store";
 import { isEventKind } from "@/lib/event-kinds";
 import { accessLabels, type Access } from "@/lib/site-data";
-
-const selectClass = "h-11 w-full rounded-xl border border-input px-2 text-base lg:h-9 lg:text-sm";
 
 function lines(value: string) {
   return value

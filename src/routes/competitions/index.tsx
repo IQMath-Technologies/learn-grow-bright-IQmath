@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CodeXml, LayoutGrid, Lightbulb, ListChecks, Palette, Rocket, Trophy, type LucideIcon } from "lucide-react";
 import { z } from "zod";
 
 import { EmptyState } from "@/components/app/EmptyState";
 import { AppLink } from "@/components/common/AppLink";
+import { ChipRow } from "@/components/common/ChipRow";
+import { FinishIcon } from "@/components/common/FinishIcon";
 import { PageTitle } from "@/components/common/PageTitle";
 import { CompetitionCard, artForCompetition } from "@/components/platform/CompetitionCard";
 import { selectClass } from "@/components/platform/Field";
@@ -16,6 +19,7 @@ import {
   competitionKinds,
   competitionModeLabels,
   competitionModes,
+  type CompetitionKind,
 } from "@/lib/platform/types";
 import { pageTitle } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -90,6 +94,15 @@ function listHref({ query, show, kind, mode }: Filter, page = 1) {
   return text ? `/competitions?${text}` : "/competitions";
 }
 
+const kindIcons: Record<CompetitionKind, LucideIcon> = {
+  hackathon: Rocket,
+  coding: CodeXml,
+  case: Lightbulb,
+  quiz: ListChecks,
+  design: Palette,
+  other: Trophy,
+};
+
 const chipClass = (on: boolean) =>
   cn(
     "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap",
@@ -115,18 +128,20 @@ function CompetitionsPage() {
       <div className="container-page grid gap-8 pt-6 lg:pt-8 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-12">
       <div className="min-w-0">
         <CompeteLinks />
-        <nav aria-label="Type" className="chip-row">
+        <nav aria-label="Type">
+          <ChipRow>
           {chips.map((value) => (
             <AppLink
               key={value ?? "all"}
               href={listHref({ ...current, kind: value })}
               aria-current={kind === value ? "page" : undefined}
-              className={cn(chipClass(kind === value), "gap-2 pl-3")}
+              className={cn(chipClass(kind === value), "gap-2 pr-4 pl-2")}
             >
-              <img src={artForCompetition(value ?? "other")} alt="" width={600} height={600} className="size-7 object-contain" />
+              <FinishIcon icon={value ? kindIcons[value] : LayoutGrid} art={value ? artForCompetition(value) : undefined} />
               {value ? kindTitles[value] : "All types"}
             </AppLink>
           ))}
+          </ChipRow>
         </nav>
 
         <form
@@ -154,7 +169,7 @@ function CompetitionsPage() {
           </Button>
         </form>
 
-        <div className="chip-row mt-3">
+        <ChipRow className="mt-4">
           {filters.map((filter) => (
             <AppLink
               key={filter.value}
@@ -180,7 +195,7 @@ function CompetitionsPage() {
               </option>
             ))}
           </select>
-        </div>
+        </ChipRow>
         <p role="status" className="mt-4 text-sm text-muted-foreground">
           {total} {total === 1 ? "result" : "results"}
           {query ? (

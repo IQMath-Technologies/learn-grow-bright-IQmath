@@ -28,7 +28,7 @@ export function MobileBottomNav() {
               href={item.href}
               aria-current={item.active ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-1 text-xs",
+                "flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] tracking-tight min-[380px]:text-xs min-[380px]:tracking-normal",
                 item.active ? "font-bold text-primary" : "font-medium text-muted-foreground",
               )}
             >

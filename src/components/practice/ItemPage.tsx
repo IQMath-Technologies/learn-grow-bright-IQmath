@@ -135,7 +135,7 @@ export function ItemDetails({ item, about }: { item: CatalogItem; about?: ReactN
         {item.tags.length > 0 ? (
           <ul aria-label="Topics" className="mt-4 flex flex-wrap gap-2">
             {item.tags.map((tag) => (
-              <li key={tag} className="rounded-sm bg-secondary px-2 py-1 text-xs text-navy">
+              <li key={tag} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-navy">
                 {tag}
               </li>
             ))}

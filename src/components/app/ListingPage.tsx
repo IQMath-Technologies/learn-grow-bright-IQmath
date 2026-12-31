@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import type { Surface } from "@/lib/app-path";
 import type { CatalogItem, ListingStatus } from "@/lib/catalog";
 import { artForHref } from "@/lib/item-images";
+import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 8;
 
@@ -74,7 +75,7 @@ export function ListingResults({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-3", searchBox ? "" : "mt-2")}>
         {searchBox ? (
           <div className="relative w-full sm:max-w-sm">
             <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />

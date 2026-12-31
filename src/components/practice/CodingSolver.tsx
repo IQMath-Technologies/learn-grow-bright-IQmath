@@ -85,7 +85,7 @@ export function CodingSolver({ slug, title }: { slug: string; title: string }) {
             <label className="text-sm font-medium text-navy">
               Language
               <select
-                className="mt-1.5 block h-11 rounded-md border border-input bg-card px-3 text-base font-normal lg:h-9 lg:text-sm"
+                className="mt-1.5 block h-11 rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm font-normal"
                 value={language}
                 onChange={(event) => setLanguage(event.target.value)}
               >

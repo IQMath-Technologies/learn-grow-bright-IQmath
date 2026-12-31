@@ -103,7 +103,7 @@ function ModuleDetailPage() {
         <AdminField label="Explanation">
           <Textarea value={explanation} onChange={(event) => setExplanation(event.target.value)} />
         </AdminField>
-        <Button type="submit">{editingId ? "Save question" : "Add question"}</Button>
+        <Button type="submit" className="lg:justify-self-start">{editingId ? "Save question" : "Add question"}</Button>
       </form>
       <AdminField label="Search questions" className="mt-4">
         <Input value={query} onChange={(event) => setQuery(event.target.value)} />

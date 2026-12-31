@@ -172,7 +172,7 @@ export function RegistrationInbox({ listings }: { listings: CatalogItem[] }) {
                         <TableCell>
                           {eventRow ? (
                             <select
-                              className="h-9 rounded-xl border border-input px-2 text-sm"
+                              className="h-9 rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
                               value={eventRow.status}
                               aria-label={`Status for ${row.name}`}
                               onChange={(event) => {

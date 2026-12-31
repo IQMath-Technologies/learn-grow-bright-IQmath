@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import { QuestionBankShell } from "@/components/admin/QuestionBankShell";
 import { AppLink } from "@/components/common/AppLink";
+import { Button } from "@/components/ui/button";
 import { requireAdminRoute } from "@/lib/admin-guard";
 import { listQbTestsFn } from "@/lib/qb.functions";
 import type { QbTestRecord } from "@/lib/qb-types";
@@ -41,12 +42,9 @@ function TestsPage() {
                   {test.sectionName}, {test.status}, {test.durationMinutes} min, pass {test.passPercent}%
                 </p>
               </div>
-              <AppLink
-                href={`/admin/question-bank/tests/${test.id}`}
-                className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-accent"
-              >
-                Edit
-              </AppLink>
+              <Button asChild variant="outline">
+                <AppLink href={`/admin/question-bank/tests/${test.id}`}>Edit</AppLink>
+              </Button>
             </div>
           </li>
         ))}

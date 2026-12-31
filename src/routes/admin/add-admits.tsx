@@ -164,7 +164,7 @@ function AddAdmitsPage() {
         <p className="text-sm text-muted-foreground">CSV columns: Name,Email</p>
         <AdminField label="Course">
           <select
-            className="h-11 w-full rounded-xl border border-input px-2 text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={bulkCourse}
             onChange={(event) => setBulkCourse(event.target.value)}
           >

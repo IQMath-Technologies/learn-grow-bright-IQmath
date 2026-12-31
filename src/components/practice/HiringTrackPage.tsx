@@ -172,7 +172,7 @@ export function HiringTrackPage({
       <ItemSection title="Companies that hire for this role">
         <ul className="flex flex-wrap gap-2">
           {track.employers.map((employer) => (
-            <li key={employer} className="rounded-sm bg-secondary px-3 py-1.5 text-sm text-navy">
+            <li key={employer} className="rounded-full bg-secondary px-3 py-1.5 text-sm text-navy">
               {employer}
             </li>
           ))}

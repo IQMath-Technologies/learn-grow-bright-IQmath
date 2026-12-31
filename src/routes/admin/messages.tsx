@@ -53,7 +53,7 @@ function MessagesPage() {
       >
         <AdminField label="Send to">
           <select
-            className="h-11 w-full rounded-xl border border-input px-2 text-sm"
+            className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
             value={target}
             onChange={(event) => {
               const value = event.target.value;
@@ -68,7 +68,7 @@ function MessagesPage() {
         {target === "course" ? (
           <AdminField label="Course">
             <select
-              className="h-11 w-full rounded-xl border border-input px-2 text-sm"
+              className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={targetId}
               onChange={(event) => setTargetId(event.target.value)}
             >
@@ -84,7 +84,7 @@ function MessagesPage() {
         {target === "student" ? (
           <AdminField label="Student">
             <select
-              className="h-11 w-full rounded-xl border border-input px-2 text-sm"
+              className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={targetId}
               onChange={(event) => setTargetId(event.target.value)}
             >

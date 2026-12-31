@@ -138,7 +138,7 @@ function QuestionBankEditor({
             </AdminField>
             <AdminField label="Difficulty">
               <select
-                className="h-11 w-full rounded-xl border border-input px-2 text-base lg:h-9 lg:text-sm"
+                className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
                 value={question.difficulty}
                 onChange={(event) => {
                   if (!isDifficulty(event.target.value)) return;

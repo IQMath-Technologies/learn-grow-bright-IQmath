@@ -64,7 +64,7 @@ export function QuestionTestForm({ test }: { test?: QbTestRecord }) {
       </AdminField>
       <AdminField label="Section">
         <select
-          className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm"
+          className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
           value={sectionId}
           onChange={(event) => setSectionId(event.target.value)}
           required
@@ -102,7 +102,7 @@ export function QuestionTestForm({ test }: { test?: QbTestRecord }) {
       </label>
       <AdminField label="Status">
         <select
-          className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm"
+          className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
           value={status}
           onChange={(event) => setStatus(event.target.value === "published" ? "published" : "draft")}
         >
@@ -127,7 +127,7 @@ export function QuestionTestForm({ test }: { test?: QbTestRecord }) {
           </label>
         ))}
       </div>
-      <Button type="submit">Save test</Button>
+      <Button type="submit" className="lg:justify-self-start">Save test</Button>
     </form>
   );
 }

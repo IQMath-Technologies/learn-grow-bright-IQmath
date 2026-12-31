@@ -159,20 +159,20 @@ export function OpportunityCard({
             </p>
           </div>
         </div>
-        <img src={imageForItem(item)} alt="" className="size-16 shrink-0 rounded-md object-cover sm:size-24" />
+        <img src={imageForItem(item)} alt="" className="size-16 shrink-0 rounded-xl object-cover sm:size-24" />
       </div>
       <div className="mt-auto flex flex-col gap-3 pt-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-wrap gap-2">
           {visibleTags.map((tag) => (
-            <span key={tag} className="rounded-sm bg-secondary px-2 py-1 text-xs text-navy">
+            <span key={tag} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-navy">
               {tag}
             </span>
           ))}
-          {extraTags > 0 ? <span className="rounded-sm bg-secondary px-2 py-1 text-xs text-navy">+{extraTags}</span> : null}
+          {extraTags > 0 ? <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-navy">+{extraTags}</span> : null}
           {item.prize ? (
-            <span className="rounded-sm bg-brand-green-soft px-2 py-1 text-xs text-brand-green-ink">{item.prize}</span>
+            <span className="rounded-full bg-brand-green-soft px-2.5 py-1 text-xs font-medium text-brand-green-ink">{item.prize}</span>
           ) : item.kind === "live-course" ? (
-            <span className="rounded-sm bg-brand-green-soft px-2 py-1 text-xs text-brand-green-ink">
+            <span className="rounded-full bg-brand-green-soft px-2.5 py-1 text-xs font-medium text-brand-green-ink">
               {priceText(item.priceInr)}
             </span>
           ) : null}

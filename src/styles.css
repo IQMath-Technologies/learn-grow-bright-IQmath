@@ -367,24 +367,73 @@
     flex-shrink: 0;
     scroll-snap-align: start;
   }
+  --fade-start: 0rem;
+  --fade-end: 0rem;
+  &.fade-before {
+    --fade-start: 2.5rem;
+  }
+  &.fade-after {
+    --fade-end: 2.5rem;
+  }
+  &.fade-before,
+  &.fade-after {
+    mask-image: linear-gradient(to right, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+  }
 }
 
+/* One line of small buttons. `ChipRow` adds the fades and the arrows. */
 @utility chip-row {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 0.25rem;
   scrollbar-width: none;
-  -ms-overflow-style: none;
+  /* Room for the focus ring, which the scrolling box would cut off. */
+  margin: -0.25rem;
+  padding: 0.25rem;
+  scroll-padding-inline: 4rem;
+  --fade-start: 0rem;
+  --fade-end: 0rem;
   & > * {
     flex-shrink: 0;
   }
-  @media (min-width: 640px) {
-    flex-wrap: wrap;
-    overflow-x: visible;
+  &.fade-before {
+    --fade-start: 5rem;
   }
+  &.fade-after {
+    --fade-end: 5rem;
+  }
+  &.fade-before,
+  &.fade-after {
+    mask-image: linear-gradient(to right, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+  }
+}
+
+/* The browser's own arrow sits hard against the edge, so lists draw theirs. Outside a layer, to win over padding classes. */
+select:not([multiple], [size]) {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  background-repeat: no-repeat;
+}
+
+@layer base {
+  /* Ticks and round choices are one size and one colour everywhere. */
+  input:is([type="checkbox"], [type="radio"]) {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+  }
+}
+
+/* A box with a mistake in it says so by its edge too, not only by the words below. */
+:is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--destructive);
 }
 
 .chip-row::-webkit-scrollbar {

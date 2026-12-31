@@ -159,7 +159,7 @@ function SubmissionForm({ entryId, round, onSent }: { entryId: string; round: Ro
       </Field>
       {previous?.file ? (
         <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input type="checkbox" className="size-4" checked={keepFile && !file} disabled={Boolean(file)} onChange={(event) => setKeepFile(event.target.checked)} />
+          <input type="checkbox" className="size-5" checked={keepFile && !file} disabled={Boolean(file)} onChange={(event) => setKeepFile(event.target.checked)} />
           Keep the file {previous.file.name}
         </label>
       ) : null}

@@ -70,7 +70,7 @@ export function CourseLessonsEditor({ slug }: { slug: string }) {
           </AdminField>
           <AdminField label="Lesson type">
             <select
-              className="h-11 w-full rounded-xl border border-input px-2 text-base lg:h-9 lg:text-sm"
+              className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={lesson.type}
               onChange={(event) => {
                 if (isLessonType(event.target.value)) updateLesson(index, { type: event.target.value });

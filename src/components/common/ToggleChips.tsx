@@ -1,3 +1,4 @@
+import { ChipRow } from "@/components/common/ChipRow";
 import { cn } from "@/lib/utils";
 
 /** A row of choices where exactly one is on. */
@@ -13,7 +14,8 @@ export function ToggleChips<Value extends string>({
   onChange: (value: Value) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="chip-row">
+    <div role="group" aria-label={label}>
+      <ChipRow>
       {options.map((option) => (
         <button
           key={option.value}
@@ -28,6 +30,7 @@ export function ToggleChips<Value extends string>({
           {option.label}
         </button>
       ))}
+      </ChipRow>
     </div>
   );
 }

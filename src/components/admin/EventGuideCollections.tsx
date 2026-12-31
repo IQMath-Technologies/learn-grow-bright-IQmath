@@ -444,7 +444,7 @@ export function FieldRulesEditor({
         {Object.keys(defaultFieldRules).map((key) => (
           <AdminField key={key} label={key}>
             <select
-              className="h-11 w-full rounded-xl border border-input px-2 text-sm"
+              className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={rules[key] ?? defaultFieldRules[key]}
               onChange={(event) => {
                 if (!isFieldRule(event.target.value)) return;

@@ -227,7 +227,7 @@ export function EventGuideEditor({ item }: { item: CatalogItem }) {
         <div className="grid gap-4 sm:grid-cols-3">
           <AdminField label="Participation">
             <select
-              className="h-11 w-full rounded-xl border border-input px-2 text-sm"
+              className="h-11 w-full rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={current.participation}
               onChange={(event) => {
                 const participation = event.target.value;

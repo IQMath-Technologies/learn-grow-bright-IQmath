@@ -103,7 +103,7 @@ export function CodeCompiler({
             <p className="text-sm text-muted-foreground">Language: {lockedLanguage}</p>
           ) : (
             <select
-              className="h-11 rounded-md border border-input px-2 text-sm"
+              className="h-11 rounded-md border border-input px-3 bg-card text-base lg:h-9 lg:text-sm"
               value={language}
               onChange={(event) => {
                 if (!isCodingLanguage(event.target.value)) return;

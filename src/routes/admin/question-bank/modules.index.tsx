@@ -57,7 +57,7 @@ function QuestionModulesPage() {
         <AdminField label="Description">
           <Textarea value={description} onChange={(event) => setDescription(event.target.value)} />
         </AdminField>
-        <Button type="submit">{editingId ? "Save module" : "Create module"}</Button>
+        <Button type="submit" className="lg:justify-self-start">{editingId ? "Save module" : "Create module"}</Button>
       </form>
       <ul className="mt-4 space-y-3">
         {modules.map((module) => (
@@ -74,12 +74,9 @@ function QuestionModulesPage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <AppLink
-                  href={`/admin/question-bank/modules/${module.id}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-accent"
-                >
-                  Open
-                </AppLink>
+                <Button asChild variant="outline">
+                  <AppLink href={`/admin/question-bank/modules/${module.id}`}>Open</AppLink>
+                </Button>
                 <Button
                   type="button"
                   variant="outline"
