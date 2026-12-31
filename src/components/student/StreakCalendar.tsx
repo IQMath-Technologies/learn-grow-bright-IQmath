@@ -146,7 +146,7 @@ function StreakStat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="font-display text-lg font-bold text-navy">{value}</p>
+      <p className="text-lg font-semibold text-navy">{value}</p>
     </div>
   );
 }

@@ -1,5 +1,4 @@
-import { useRouter, useRouterState } from "@tanstack/react-router";
-import { ArrowLeft, CalendarDays, Heart, MapPin, Share2, Users } from "lucide-react";
+import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -18,20 +17,27 @@ import { lessonsForCourse } from "@/lib/course-lessons";
 import { courseMeta } from "@/lib/lms-store";
 import { liveConsultantFor, liveGuideFor } from "@/lib/live-session";
 import { AppLink } from "@/components/common/AppLink";
-import { HomePhoto } from "@/components/common/HomePhoto";
+import { BackLink } from "@/components/common/BackLink";
+import { FactGrid, TagList } from "@/components/common/DetailParts";
+import { ToggleChips } from "@/components/common/ToggleChips";
+import { Field, selectClass } from "@/components/platform/Field";
+import { ItemPage, ItemSection, type ItemFact } from "@/components/practice/ItemPage";
 import { Button } from "@/components/ui/button";
 import { useActivity } from "@/lib/activity";
 import { loginPath, withSearch } from "@/lib/auth-path";
-import { kindLabels, type CatalogItem } from "@/lib/catalog";
-import { listingMeta, relatedItems } from "@/lib/catalog-index";
-import { appItemHref, isPublicReadable, publicActionLabel, type Surface } from "@/lib/app-path";
+import { kindLabels, kindPaths, type CatalogItem, type ListingKind } from "@/lib/catalog";
+import { listingDate, listingMeta, relatedItems } from "@/lib/catalog-index";
+import { appItemHref, isPublicReadable, publicActionLabel, sectionHref, type Surface } from "@/lib/app-path";
 import { usePushPath } from "@/lib/nav";
 import { hasPlusPlan } from "@/lib/plans";
 import { addRegistration } from "@/lib/inbox";
 import { listingTitle } from "@/lib/listing-title";
 import { useSession } from "@/lib/session";
-import { imageForItem } from "@/lib/item-images";
-import { cn } from "@/lib/utils";
+
+const listNames: Partial<Record<ListingKind, string>> = {
+  course: "Courses",
+  "live-course": "Live sessions",
+};
 
 const listingTabs = ["Details", "Dates & Deadlines", "FAQs"] as const;
 const courseTabs = ["Details", "Agenda", "Modules", "Reference notes"] as const;
@@ -47,7 +53,6 @@ export function DetailPage({
 }) {
   const { user } = useSession();
   const activity = useActivity();
-  const router = useRouter();
   const pushPath = usePushPath();
   const nextPath = useRouterState({
     select: (state) => withSearch(state.location.pathname, state.location.searchStr ?? ""),
@@ -79,7 +84,6 @@ export function DetailPage({
 
   const enrolled = activity.state.enrolled.includes(item.id);
   const registered = activity.state.registrations.includes(item.id);
-  const saved = activity.state.saved.includes(item.id);
   const tabs = item.kind === "course" ? courseTabs : item.kind === "live-course" ? liveTabs : listingTabs;
   const courseGuide =
     item.kind === "course"
@@ -224,315 +228,171 @@ export function DetailPage({
     }
   };
 
-  return (
-    <div
-      className={cn(
-        "bg-card lg:bg-background lg:pb-4",
-        watchingModules && enrolled
-          ? "pb-4"
-          : item.kind === "live-course"
-            ? "pb-[calc(16rem+env(safe-area-inset-bottom))]"
-            : "pb-[calc(12rem+env(safe-area-inset-bottom))]",
-      )}
-    >
-      <div className="container-page py-2 sm:py-3">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-accent"
-            aria-label="Back"
-            onClick={() => router.history.back()}
-          >
-            <ArrowLeft className="size-5" />
-          </button>
-          <div className="flex min-w-0 flex-1 gap-4 overflow-x-auto border-b border-border text-sm">
-            {tabs.map((entry) => (
-              <button
-                key={entry}
-                type="button"
-                className={cn(
-                  "inline-flex min-h-11 shrink-0 items-center border-b-2 px-1 py-2 font-semibold",
-                  tab === entry ? "border-primary text-primary" : "border-transparent text-muted-foreground",
-                )}
-                onClick={() => setTab(entry)}
-              >
-                {entry}
-              </button>
-            ))}
-          </div>
+  const title = listingTitle(item, Boolean(user));
+  const back = { href: sectionHref(kindPaths[item.kind], surface), label: listNames[item.kind] ?? kindLabels[item.kind] };
+  const tabChips = (
+    <ToggleChips
+      label={`About ${title}`}
+      options={tabs.map((entry) => ({ value: entry, label: entry }))}
+      value={tab}
+      onChange={setTab}
+    />
+  );
+  const registerDialog =
+    surface === "app" && user ? (
+      <RegisterDialog item={item} user={user} open={registerOpen} onOpenChange={setRegisterOpen} />
+    ) : null;
+
+  if (watchingModules && courseGuide) {
+    return (
+      <div className="container-page pt-2 pb-12 lg:pt-4">
+        <BackLink {...back} />
+        <h1 className="mt-2 text-3xl font-semibold text-balance text-navy lg:text-4xl">{title}</h1>
+        <div className="mt-6">{tabChips}</div>
+        <div className="mt-6 lg:mt-8">
+          <CourseModulesStage item={item} guide={courseGuide} />
         </div>
-        <div className={cn("mt-3 grid gap-4", watchingModules ? "" : "lg:grid-cols-[minmax(0,1fr)_18rem]")}>
-          <div className="space-y-3">
-            {watchingModules ? null : (
-            <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
-              <div className="relative h-28 overflow-hidden sm:h-32">
-                <HomePhoto src={imageForItem(item)} alt={listingTitle(item, Boolean(user))} className="absolute inset-0" />
-              </div>
-              <div className="p-4">
-              <div className="flex items-start justify-between gap-3">
-                <span className="rounded-full bg-secondary px-2 py-1 text-xs font-semibold capitalize">
-                  {item.mode}
-                </span>
-                <div className="flex gap-1">
-                  <button
-                    type="button"
-                    className="inline-flex size-11 items-center justify-center rounded-full hover:bg-accent"
-                    aria-label={saved ? "Unsave" : "Save"}
-                    onClick={() => {
-                      if (!user) {
-                        goLogin();
-                        return;
-                      }
-                      activity.toggleSave(item.id);
-                    }}
-                  >
-                    <Heart className={cn("size-4", saved ? "fill-primary text-primary" : "")} />
-                  </button>
-                  <button
-                    type="button"
-                    className="inline-flex size-11 items-center justify-center rounded-full hover:bg-accent"
-                    aria-label="Share"
-                    onClick={() => {
-                      void navigator.clipboard.writeText(window.location.href).then(
-                        () => toast.success("Link copied"),
-                        () => toast.error("Could not copy the link"),
-                      );
-                    }}
-                  >
-                    <Share2 className="size-4" />
-                  </button>
-                </div>
-              </div>
-              <div className="mt-2 min-w-0">
-                <p className="text-sm font-semibold text-primary">{kindLabels[item.kind]}</p>
-                <h1 className="mt-1 font-display text-2xl font-extrabold text-navy sm:text-3xl">
-                  {listingTitle(item, Boolean(user))}
-                </h1>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {item.kind === "live-course" ? `Author: ${item.organiser}` : item.organiser}
-                </p>
-              </div>
-              <dl className={cn("mt-3 grid gap-2 text-sm", item.kind === "course" ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
-                <div className="flex gap-3">
-                  <MapPin className="mt-0.5 size-4 text-primary" />
-                  <div>
-                    <dt className="font-medium text-navy">Mode</dt>
-                    <dd className="capitalize text-muted-foreground">{item.mode}</dd>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <Users className="mt-0.5 size-4 text-primary" />
-                  <div>
-                    <dt className="font-medium text-navy">Team / duration</dt>
-                    <dd className="text-muted-foreground">{item.teamSize ?? item.duration}</dd>
-                  </div>
-                </div>
-                {item.kind === "course" ? null : (
-                  <div className="flex gap-3">
-                    <CalendarDays className="mt-0.5 size-4 text-primary" />
-                    <div>
-                      <dt className="font-medium text-navy">Schedule</dt>
-                      <dd className="text-muted-foreground">{listingMeta(item)}</dd>
-                    </div>
-                  </div>
+        {registerDialog}
+      </div>
+    );
+  }
+
+  const related = relatedItems(item);
+  const facts: ItemFact[] = [["Price", item.priceInr === 0 ? "Free" : `₹${item.priceInr}`]];
+  if (item.teamSize) facts.push(["Team", item.teamSize]);
+  else facts.push(["Duration", item.duration]);
+  if (item.kind !== "course") facts.push(["Schedule", listingMeta(item)]);
+  facts.push([
+    "Mode",
+    <span key="mode" className="capitalize">
+      {item.mode}
+    </span>,
+  ]);
+  facts.push([item.kind === "live-course" ? "Author" : item.kind === "course" ? "Mentor" : "By", item.organiser]);
+  if (item.prize) facts.push(["Prize", item.prize]);
+
+  return (
+    <>
+      <ItemPage
+        item={item}
+        title={title}
+        back={back}
+        facts={facts}
+        action={
+          <>
+            {surface === "app" && (item.kind === "mentorship" || item.kind === "mock-interview") ? (
+              <Field label="Time" className="mb-2">
+                {(control) => (
+                  <select {...control} className={selectClass} value={slot} onChange={(event) => setSlot(event.target.value)}>
+                    <option>2027-01-15 18:00 IST</option>
+                    <option>2027-01-16 11:00 IST</option>
+                    <option>2027-01-17 16:30 IST</option>
+                  </select>
                 )}
-              </dl>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {item.tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-secondary px-2 py-1 text-xs">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              </div>
-            </section>
-            )}
-
-            {tab === "Details" && item.kind === "course" ? <CourseDetailsPanel item={item} /> : null}
-
-            {tab === "Details" && item.kind === "live-course" ? <LiveSessionDetailsPanel item={item} /> : null}
-
-            {tab === "Author" && item.kind === "live-course" ? <LiveAuthorPanel item={item} /> : null}
-
-            {tab === "Structure" && liveGuide ? <LiveStructurePanel guide={liveGuide} /> : null}
-
-            {tab === "Consultant" && item.kind === "live-course" ? (
-              <LiveConsultantPanel item={item} consultant={liveConsultant} surface={surface} />
+              </Field>
             ) : null}
-
-            {tab === "Details" && item.kind !== "course" && item.kind !== "live-course" ? (
-              <>
-                <section className="rounded-2xl border border-border bg-card p-4">
-                  <h2 className="flex items-center gap-2 text-lg font-bold text-navy">
-                    <span className="h-5 w-1 rounded-full bg-primary" />
-                    Eligibility
-                  </h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{item.eligibility}</p>
-                </section>
-                <section className="rounded-2xl border border-border bg-card p-4">
-                  <h2 className="flex items-center gap-2 text-lg font-bold text-navy">
-                    <span className="h-5 w-1 rounded-full bg-primary" />
-                    About this listing
-                  </h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-                    {item.whatYouGet.map((entry) => (
-                      <li key={entry}>{entry}</li>
-                    ))}
-                  </ul>
-                </section>
-              </>
-            ) : null}
-
-            {item.kind === "course" && courseGuide && tab === "Modules" ? (
-              <CourseModulesStage item={item} guide={courseGuide} />
-            ) : null}
-
-            {item.kind === "course" && courseGuide && (tab === "Agenda" || tab === "Reference notes") ? (
-              <CourseGuidePanel tab={tab} guide={courseGuide} />
-            ) : null}
-
-            {tab === "Dates & Deadlines" ? (
-              <section className="rounded-2xl border border-border bg-card p-4">
-                <h2 className="text-lg font-bold text-navy">Dates and deadlines</h2>
-                <dl className="mt-2 space-y-2 text-sm">
-                  <div>
-                    <dt className="font-medium text-navy">Starts</dt>
-                    <dd className="text-muted-foreground">{item.startsOn ?? "Open now"}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-navy">Closes</dt>
-                    <dd className="text-muted-foreground">{item.endsOn ?? "No close date on this sample listing"}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-navy">Status</dt>
-                    <dd className="capitalize text-muted-foreground">{item.status}</dd>
-                  </div>
-                </dl>
-              </section>
-            ) : null}
-
-            {tab === "FAQs" ? (
-              <section className="rounded-2xl border border-border bg-card p-4">
-                <h2 className="text-lg font-bold text-navy">FAQs</h2>
-                <dl className="mt-2 space-y-2">
-                  {item.faqs.map((faq) => (
-                    <div key={faq.q}>
-                      <dt className="font-medium text-navy">{faq.q}</dt>
-                      <dd className="text-sm text-muted-foreground">{faq.a}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            ) : null}
-
-            {watchingModules ? null : (
-            <section>
-              <h2 className="text-lg font-bold text-navy">Related</h2>
-              <div className="mt-2 grid gap-3 md:grid-cols-2">
-                {relatedItems(item).map((other) => (
-                  <OpportunityCard key={other.id} item={other} surface={surface} />
-                ))}
-              </div>
-            </section>
-            )}
-          </div>
-
-          {watchingModules ? null : (
-          <aside className="hidden h-fit rounded-2xl border border-border bg-card p-4 shadow-soft lg:block">
-            <p className="font-display text-2xl font-extrabold text-navy">
-              {item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}
-            </p>
-            {item.prize ? <p className="mt-2 text-sm">Prize: {item.prize}</p> : null}
-            {item.kind === "course" ? null : (
-              <p className="mt-2 text-sm text-muted-foreground">{listingMeta(item)}</p>
-            )}
-            {surface === "app" && (item.kind === "mentorship" || item.kind === "mock-interview") && (
-              <label className="mt-4 block text-sm">
-                Slot
-                <select
-                  className="mt-1 h-11 w-full rounded-md border border-input px-2 text-base lg:h-9 lg:text-sm"
-                  value={slot}
-                  onChange={(event) => setSlot(event.target.value)}
-                >
-                  <option>2027-01-15 18:00 IST</option>
-                  <option>2027-01-16 11:00 IST</option>
-                  <option>2027-01-17 16:30 IST</option>
-                </select>
-              </label>
-            )}
-            <Button type="button" className="mt-4 w-full rounded-full" onClick={primary}>
+            <Button type="button" size="xl" onClick={primary}>
               {primaryLabel()}
             </Button>
             {item.kind === "live-course" ? (
-              <Button type="button" variant="outline" className="mt-2 w-full rounded-full" onClick={() => setTab("Consultant")}>
+              <Button type="button" size="xl" variant="outline" onClick={() => setTab("Consultant")}>
                 Ask the consultant
               </Button>
             ) : null}
             {surface === "app" && user ? <CourseEnrollExtras item={item} /> : null}
-            {!user && !isPublicReadable(item.kind) ? (
-              <p className="mt-3 text-center text-sm text-muted-foreground">
-                Sign in to use this on IQmath.{" "}
-                <AppLink href={signInHref} className="font-semibold text-primary">
-                  Login
-                </AppLink>
-              </p>
-            ) : null}
-          </aside>
-          )}
-        </div>
-      </div>
-
-      {watchingModules && enrolled ? null : (
-      <div className="fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-30 px-4 lg:hidden">
-        <div
-          className={cn(
-            "relative rounded-3xl border border-border bg-card px-3 pb-3 shadow-lift",
-            item.kind === "course" ? "pt-3" : "pt-5",
-          )}
-        >
-          {item.kind === "course" ? null : (
-            <p className="absolute -top-3 left-1/2 max-w-[calc(100%-2rem)] -translate-x-1/2 truncate rounded-full bg-navy px-3 py-1 text-[11px] font-semibold text-navy-foreground">
-              {listingMeta(item)}
-            </p>
-          )}
-          {surface === "app" && (item.kind === "mentorship" || item.kind === "mock-interview") ? (
-            <label className="mb-2 block text-sm">
-              Slot
-              <select
-                className="mt-1 h-11 w-full rounded-md border border-input px-2 text-base"
-                value={slot}
-                onChange={(event) => setSlot(event.target.value)}
-              >
-                <option>2027-01-15 18:00 IST</option>
-                <option>2027-01-16 11:00 IST</option>
-                <option>2027-01-17 16:30 IST</option>
-              </select>
-            </label>
-          ) : null}
-          <Button type="button" className="h-12 w-full rounded-full text-base" onClick={primary}>
-            {primaryLabel()}
-          </Button>
-          {item.kind === "live-course" ? (
-            <Button type="button" variant="outline" className="mt-2 h-11 w-full rounded-full" onClick={() => setTab("Consultant")}>
-              Ask the consultant
-            </Button>
-          ) : null}
-          {!user && !isPublicReadable(item.kind) ? (
-            <p className="mt-2 text-center text-xs text-muted-foreground">
-              Sign in to use this on IQmath.{" "}
-              <AppLink href={signInHref} className="font-semibold text-primary">
-                Login
+          </>
+        }
+        note={
+          !user && !isPublicReadable(item.kind) ? (
+            <>
+              You need an account to use this.{" "}
+              <AppLink href={signInHref} className="font-medium text-navy underline underline-offset-4">
+                Sign in
               </AppLink>
-            </p>
-          ) : null}
-        </div>
-      </div>
-      )}
-      {surface === "app" && user ? (
-        <RegisterDialog item={item} user={user} open={registerOpen} onOpenChange={setRegisterOpen} />
-      ) : null}
-    </div>
+            </>
+          ) : null
+        }
+      >
+        {tabChips}
+
+        {tab === "Details" && item.kind === "course" ? <CourseDetailsPanel item={item} /> : null}
+
+        {tab === "Details" && item.kind === "live-course" ? <LiveSessionDetailsPanel item={item} /> : null}
+
+        {tab === "Author" && item.kind === "live-course" ? <LiveAuthorPanel item={item} /> : null}
+
+        {tab === "Structure" && liveGuide ? <LiveStructurePanel guide={liveGuide} /> : null}
+
+        {tab === "Consultant" && item.kind === "live-course" ? (
+          <LiveConsultantPanel item={item} consultant={liveConsultant} surface={surface} />
+        ) : null}
+
+        {tab === "Details" && item.kind !== "course" && item.kind !== "live-course" ? (
+          <>
+            <ItemSection title="What you get">
+              <p>{item.description}</p>
+              <ul className="mt-3 list-disc space-y-2 pl-5">
+                {item.whatYouGet.map((entry) => (
+                  <li key={entry}>{entry}</li>
+                ))}
+              </ul>
+              <TagList tags={item.tags} />
+            </ItemSection>
+            <ItemSection title="Who it is for">
+              <p>{item.eligibility}</p>
+            </ItemSection>
+          </>
+        ) : null}
+
+        {courseGuide && tab === "Modules" ? <CourseModulesStage item={item} guide={courseGuide} /> : null}
+
+        {courseGuide && (tab === "Agenda" || tab === "Reference notes") ? (
+          <CourseGuidePanel tab={tab} guide={courseGuide} />
+        ) : null}
+
+        {tab === "Dates & Deadlines" ? (
+          <ItemSection title="Dates and deadlines">
+            <FactGrid
+              facts={[
+                ["Starts", item.startsOn ? listingDate(item.startsOn) : "Open now"],
+                ["Closes", item.endsOn ? listingDate(item.endsOn) : "No close date on this sample listing"],
+                [
+                  "Status",
+                  <span key="status" className="capitalize">
+                    {item.status}
+                  </span>,
+                ],
+              ]}
+            />
+          </ItemSection>
+        ) : null}
+
+        {tab === "FAQs" ? (
+          <ItemSection title="Common questions">
+            <dl className="divide-y divide-border border-y border-border">
+              {item.faqs.map((faq) => (
+                <div key={faq.q} className="py-4">
+                  <dt className="font-semibold text-navy">{faq.q}</dt>
+                  <dd className="mt-1">{faq.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </ItemSection>
+        ) : null}
+
+        {related.length > 0 ? (
+          <section>
+            <h2 className="text-2xl font-semibold text-navy">Related</h2>
+            <div className="mt-4 grid gap-4 md:grid-cols-2 lg:gap-5">
+              {related.map((other) => (
+                <OpportunityCard key={other.id} item={other} surface={surface} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </ItemPage>
+      {registerDialog}
+    </>
   );
 }
 

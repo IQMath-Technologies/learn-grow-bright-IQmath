@@ -84,18 +84,24 @@ export function ArenaPlay({ onDone }: { onDone: () => void }) {
 
   if (active) {
     return (
-      <div className="space-y-3">
-        <p className="text-sm font-semibold text-navy">
-          {active.title} · {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")} · warnings {warns}
-        </p>
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h2 className="text-2xl font-semibold text-navy">{active.title}</h2>
+          <p className="text-muted-foreground">
+            <span className="font-semibold text-navy tabular-nums">
+              {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+            </span>{" "}
+            left, {warns} {warns === 1 ? "warning" : "warnings"}
+          </p>
+        </div>
         {warns > 0 ? (
-          <p className="rounded-xl border border-border bg-card p-3 text-sm">
+          <p className="rounded-md bg-secondary p-4 text-navy">
             Stay in fullscreen with this tab visible. More than 2 warnings submits the test.
           </p>
         ) : null}
         {cameraNote ? <p className="text-sm text-muted-foreground">{cameraNote}</p> : null}
         {active.problems.map((problem) => (
-          <section key={problem.id} className="rounded-2xl border border-border bg-card p-4">
+          <section key={problem.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
             <CodeCompiler
               hideHidden
               onAccepted={() => setSolved((current) => current + 1)}
@@ -112,6 +118,7 @@ export function ArenaPlay({ onDone }: { onDone: () => void }) {
         ))}
         <Button
           type="button"
+          size="xl"
           onClick={() => finish(active, warns > 2, solved, startedAt)}
         >
           Submit challenge
@@ -121,14 +128,14 @@ export function ArenaPlay({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <ul className="space-y-3">
-      {openTests.length === 0 ? <p className="text-sm text-muted-foreground">No open challenges right now.</p> : null}
+    <ul className="space-y-4">
+      {openTests.length === 0 ? <li className="text-muted-foreground">No open challenges right now.</li> : null}
       {openTests.map((test) => (
-        <li key={test.id} className="rounded-2xl border border-border bg-card p-4">
-          <p className="font-semibold text-navy">{test.title}</p>
-          <p className="text-sm text-muted-foreground">{test.timeLimit} minutes · {test.problems.length} problems</p>
+        <li key={test.id} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+          <p className="text-lg font-semibold text-navy">{test.title}</p>
+          <p className="text-sm text-muted-foreground">{test.timeLimit} minutes, {test.problems.length} problems</p>
           <form
-            className="mt-3 flex flex-wrap gap-2"
+            className="mt-4 flex max-w-sm gap-2"
             onSubmit={(event) => {
               event.preventDefault();
               if (passKey.trim() !== test.passKey) {
@@ -150,8 +157,8 @@ export function ArenaPlay({ onDone }: { onDone: () => void }) {
               setActive(test);
             }}
           >
-            <Input value={passKey} onChange={(event) => setPassKey(event.target.value)} placeholder="Pass key" />
-            <Button type="submit">Start</Button>
+            <Input className="h-11 min-w-0 lg:h-11" aria-label="Pass key" value={passKey} onChange={(event) => setPassKey(event.target.value)} placeholder="Pass key" />
+            <Button type="submit" className="h-11 lg:h-11">Start</Button>
           </form>
         </li>
       ))}

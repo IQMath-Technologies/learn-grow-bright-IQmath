@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { AppLink } from "@/components/common/AppLink";
+import { TextPageTitle } from "@/components/common/ContentPage";
 import { pageTitle, siteConfig } from "@/lib/site-config";
 
 export const Route = createFileRoute("/faqs")({
@@ -22,19 +23,19 @@ const faqs = [
 
 function FaqsPage() {
   return (
-    <div className="container-page max-w-3xl py-8 lg:py-12">
-      <h1 className="text-3xl font-bold text-navy">Frequently asked questions</h1>
-      <dl className="mt-6 divide-y divide-border">
+    <div className="container-page py-8 lg:py-12">
+      <TextPageTitle title="Frequently asked questions" />
+      <dl className="mt-8 divide-y divide-border border-y border-border lg:mt-12">
         {faqs.map(([question, answer]) => (
-          <div key={question} className="py-5">
-            <dt className="font-bold text-navy">{question}</dt>
-            <dd className="mt-1 text-muted-foreground">{answer}</dd>
+          <div key={question} className="grid gap-2 py-6 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-12">
+            <dt className="text-lg font-semibold text-balance text-navy">{question}</dt>
+            <dd className="max-w-[36rem] text-pretty text-muted-foreground">{answer}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-4">
+      <p className="mt-8">
         Still stuck?{" "}
-        <AppLink href="/contact" className="text-primary underline">
+        <AppLink href="/contact" className="text-navy underline underline-offset-4">
           Write to us
         </AppLink>
         .

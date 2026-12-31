@@ -21,19 +21,19 @@ function CareersPage() {
   return (
     <div>
       <LiveContentPage id="careers" />
-      <section className="container-page max-w-3xl pb-12">
-        <h2 className="font-display text-2xl font-bold text-navy">Roles on this demo</h2>
-        <div className="mt-4 space-y-4">
+      <section className="container-page pb-12">
+        <h2 className="text-2xl font-semibold text-navy lg:text-3xl">Roles on this demo</h2>
+        <div className="mt-4 grid gap-4 lg:mt-6 lg:gap-5 sm:grid-cols-2">
           {content.careers.map((role) => (
-            <article key={role.id} className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="font-bold text-navy">{role.title}</h3>
+            <article key={role.id} className="flex flex-col items-start rounded-2xl bg-primary-soft p-5 lg:p-6">
+              <h3 className="text-lg font-semibold text-navy">{role.title}</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                {role.team} · {role.location}
+                {role.team}, {role.location}
               </p>
-              <p className="mt-2 text-sm text-muted-foreground">{role.summary}</p>
+              <p className="mt-4 mb-6 max-w-[36rem] text-pretty text-navy">{role.summary}</p>
               <Button
                 type="button"
-                className="mt-4 rounded-full"
+                className="mt-auto"
                 onClick={() => {
                   if (!user) {
                     pushPath(loginPath("/careers"));

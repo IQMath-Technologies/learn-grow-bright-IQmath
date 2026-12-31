@@ -18,7 +18,7 @@ export function Placeholder({ icon: Icon, title, note, className }: PlaceholderP
         className,
       )}
     >
-      <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
         Placeholder
       </span>
       <Icon className="size-6 text-muted-foreground" aria-hidden="true" />

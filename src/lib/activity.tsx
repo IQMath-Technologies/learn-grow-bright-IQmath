@@ -376,10 +376,11 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
             : [...current.saved, id],
         })),
       viewItem: (id) =>
-        commit((current) => ({
-          ...current,
-          recentlyViewed: [id, ...current.recentlyViewed.filter((entry) => entry !== id)].slice(0, 8),
-        })),
+        commit((current) =>
+          current.recentlyViewed[0] === id
+            ? current
+            : { ...current, recentlyViewed: [id, ...current.recentlyViewed.filter((entry) => entry !== id)].slice(0, 8) },
+        ),
       enroll: (id, title) => {
         if (user) applyEnrollment(user.id, id, "paid");
         commit((current) =>

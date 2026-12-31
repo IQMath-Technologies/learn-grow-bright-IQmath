@@ -4,6 +4,6 @@ import { siteConfig } from "@/lib/site-config";
 export function SampleLabel() {
   if (!siteConfig.sampleLabel) return null;
   return (
-    <span className="shrink-0 rounded-full bg-warn-soft px-2 py-0.5 text-[0.6875rem] font-medium whitespace-nowrap text-warn-ink">{siteConfig.sampleLabel}</span>
+    <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[0.75rem] leading-4 font-medium whitespace-nowrap text-muted-foreground">{siteConfig.sampleLabel}</span>
   );
 }

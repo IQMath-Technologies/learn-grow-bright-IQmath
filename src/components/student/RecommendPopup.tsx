@@ -164,7 +164,7 @@ export function RecommendPopup() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-primary">{popupCopy[kind]}</p>
-              <h2 className="mt-1 font-display text-base font-bold text-navy sm:text-lg">{title}</h2>
+              <h2 className="mt-1 text-base font-semibold text-navy sm:text-lg">{title}</h2>
             </div>
             <button
               type="button"

@@ -1,21 +1,35 @@
 import type { ReactNode } from "react";
 
 import { AppLink } from "@/components/common/AppLink";
+import { finishFor } from "@/lib/finishes";
+import { cn } from "@/lib/utils";
 
-/** The small card of the home page rows: picture, title and who runs it on a tint, two facts below. */
-export function ItemTile({ href, image, title, by, facts }: { href: string; image: string; title: string; by: string; facts: ReactNode }) {
+interface ItemTileProps {
+  href: string;
+  image: string;
+  /** A drawing is shown whole on its own colour; a photo fills the frame. */
+  drawing?: boolean;
+  title: string;
+  by: string;
+  facts: ReactNode;
+}
+
+/** The small card of the home page rows: picture, title, who runs it and two facts. */
+export function ItemTile({ href, image, drawing = false, title, by, facts }: ItemTileProps) {
   return (
-    <article className="relative flex h-full w-64 flex-col overflow-hidden rounded-2xl border border-border bg-card hover:border-primary">
-      <div className="flex flex-1 flex-col bg-primary-soft p-4">
-        <img src={image} alt="" loading="lazy" className="size-14 rounded-xl bg-card object-cover" />
-        <h3 className="mt-3 line-clamp-2 leading-snug font-bold text-navy">
+    <article className="card-hover relative flex h-full w-64 flex-col rounded-2xl bg-primary-soft p-2 sm:w-72">
+      <div className={cn("aspect-[16/10] overflow-hidden rounded-md", finishFor(image, "strong"))}>
+        <img src={image} alt="" loading="lazy" className={drawing ? "size-full object-contain p-3" : "size-full object-cover"} />
+      </div>
+      <div className="flex flex-1 flex-col p-3 pt-4">
+        <h3 className="line-clamp-2 text-lg font-semibold text-navy">
           <AppLink href={href} className="after:absolute after:inset-0">
             {title}
           </AppLink>
         </h3>
-        <p className="mt-1 truncate text-sm text-muted-foreground">{by}</p>
+        <p className="mt-0.5 truncate text-sm text-muted-foreground">{by}</p>
+        <div className="mt-auto space-y-1.5 pt-4 text-sm text-muted-foreground">{facts}</div>
       </div>
-      <div className="space-y-1.5 p-4 text-sm text-muted-foreground">{facts}</div>
     </article>
   );
 }
@@ -23,7 +37,7 @@ export function ItemTile({ href, image, title, by, facts }: { href: string; imag
 /** One fact with its icon, such as the days left or the place. */
 export function Fact({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <p className="flex items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-primary">
+    <p className="flex items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground">
       {icon}
       <span className="min-w-0 truncate">{children}</span>
     </p>

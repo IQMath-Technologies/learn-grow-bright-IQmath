@@ -20,7 +20,7 @@ export function HomeRow({
   children: ReactNode;
 }) {
   return (
-    <section className="container-page mt-10 lg:mt-14">
+    <section className="container-page mt-18 lg:mt-28">
       <SectionHeading
         title={
           <>
@@ -33,13 +33,13 @@ export function HomeRow({
           <AppLink
             href={href}
             aria-label={`View all: ${title}`}
-            className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-border px-4 text-sm font-semibold whitespace-nowrap text-primary hover:bg-primary-soft lg:min-h-9"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-primary-soft px-4 text-sm font-medium whitespace-nowrap text-link hover:bg-secondary lg:min-h-9"
           >
             View all
           </AppLink>
         }
       />
-      <div className="mt-5">
+      <div className="mt-6 lg:mt-8">
         <ScrollRow label={title}>{children}</ScrollRow>
       </div>
     </section>

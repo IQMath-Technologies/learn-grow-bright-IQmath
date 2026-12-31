@@ -6,7 +6,7 @@ export function ScrollRow({ label, children }: { label: string; children: ReactN
   const row = useRef<HTMLUListElement>(null);
   const move = (direction: 1 | -1) => row.current?.scrollBy({ left: direction * row.current.clientWidth * 0.8, behavior: "smooth" });
   const arrow =
-    "absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-navy shadow-soft hover:bg-primary-soft lg:group-hover/row:inline-flex lg:group-focus-within/row:inline-flex";
+    "absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-navy shadow-lift hover:bg-primary-soft lg:group-hover/row:inline-flex lg:group-focus-within/row:inline-flex";
   return (
     <div className="group/row relative">
       <button type="button" className={`${arrow} -left-4`} aria-label={`${label}: back`} onClick={() => move(-1)}>

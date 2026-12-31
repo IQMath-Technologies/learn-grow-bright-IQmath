@@ -35,17 +35,21 @@ function StartBody({ testId, surface }: { testId: string; surface: Surface }) {
   }
 
   return (
-    <div className="container-page py-6">
-      <h1 className="font-display text-2xl font-bold text-navy">{test.name}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {test.sectionName} · {test.questionCount} questions · {test.durationMinutes} minutes · pass {test.passPercent}%
+    <div className="container-page py-6 lg:py-8">
+      <h1 className="text-3xl font-semibold text-balance text-navy lg:text-4xl">{test.name}</h1>
+      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-navy">
+        <span>{test.sectionName}</span>
+        <span>{test.questionCount} questions</span>
+        <span>{test.durationMinutes} minutes</span>
+        <span>Pass mark {test.passPercent}%</span>
       </p>
-      <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+      <p className="mt-3 max-w-[36rem] text-pretty text-muted-foreground">
         Questions are shuffled for this attempt. Unanswered questions count as wrong. The timer continues if you refresh.
       </p>
       <Button
         type="button"
-        className="mt-4"
+        size="xl"
+        className="mt-6"
         onClick={() => {
           void startQbAttemptFn({ data: { testId, candidate: candidateFromUser(user) } })
             .then((result) => {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { CourseModulesPanel } from "@/components/learn/CourseModulesPanel";
 import { CoursePlayer } from "@/components/learn/CoursePlayer";
+import { TextPlaceholder } from "@/components/common/Placeholders";
 import { AppLink } from "@/components/common/AppLink";
 import { useActivity } from "@/lib/activity";
 import { useAdminSession } from "@/lib/admin-session";
@@ -25,7 +26,7 @@ export function CourseModulesStage({ item, guide }: { item: CatalogItem; guide: 
   }, []);
 
   if (!activity.ready || !adminReady || nowMs === null) {
-    return <p className="text-sm text-muted-foreground">Loading modules…</p>;
+    return <TextPlaceholder />;
   }
 
   const access = courseAccess({
@@ -39,13 +40,13 @@ export function CourseModulesStage({ item, guide }: { item: CatalogItem; guide: 
 
   if (access.reason === "trial_expired") {
     return (
-      <section className="rounded-2xl border border-border bg-card p-4">
-        <h2 className="text-lg font-bold text-navy">Trial expired</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Enroll or upgrade to keep watching this course.</p>
-        <div className="mt-4">
-          <CourseModulesPanel modules={guide.modules} />
-        </div>
-      </section>
+      <div className="space-y-8">
+        <section className="rounded-2xl bg-secondary p-5 lg:p-6">
+          <h2 className="text-lg font-semibold text-navy">Your trial has ended</h2>
+          <p className="mt-1 text-muted-foreground">Enroll or upgrade to keep watching this course.</p>
+        </section>
+        <CourseModulesPanel modules={guide.modules} />
+      </div>
     );
   }
 
@@ -54,20 +55,18 @@ export function CourseModulesStage({ item, guide }: { item: CatalogItem; guide: 
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-6">
       <CourseModulesPanel modules={guide.modules} />
       {meta.courseType === "coding" && access.canPlay ? (
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground">
           Open the coding challenges from{" "}
-          <AppLink href={`/learn/courses/${item.slug}/learn`} className="font-semibold text-primary">
+          <AppLink href={`/learn/courses/${item.slug}/learn`} className="font-medium text-navy underline underline-offset-4">
             the challenge workspace
           </AppLink>
           .
         </p>
       ) : (
-        <p className="rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground">
-          Enroll to watch the recorded sessions in Modules.
-        </p>
+        <p className="text-muted-foreground">Enroll to watch the recorded sessions in Modules.</p>
       )}
     </div>
   );

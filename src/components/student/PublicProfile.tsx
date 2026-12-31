@@ -42,7 +42,7 @@ export function PublicProfile({
 
   return (
     <div className="container-page max-w-5xl py-6 sm:py-8">
-      <section className="overflow-hidden rounded-3xl border border-border bg-card shadow-soft">
+      <section className="overflow-hidden rounded-3xl border border-border bg-card">
         <div className="h-24 bg-primary-soft sm:h-28" />
         <div className="px-5 pb-6 sm:px-8">
           <div className="-mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -54,15 +54,15 @@ export function PublicProfile({
                   className="size-20 rounded-full border-4 border-card object-cover sm:size-24"
                 />
               ) : (
-                <div className="flex size-20 items-center justify-center rounded-full border-4 border-card bg-primary-soft font-display text-3xl font-extrabold text-primary sm:size-24">
+                <div className="flex size-20 items-center justify-center rounded-full border-4 border-card bg-primary-soft text-3xl font-semibold text-primary sm:size-24">
                   {profile.name.slice(0, 1).toUpperCase()}
                 </div>
               )}
               <div className="min-w-0 pb-1">
-                <h1 className="font-display text-2xl font-extrabold text-navy sm:text-3xl">{profile.name}</h1>
+                <h1 className="text-3xl font-semibold text-balance text-navy">{profile.name}</h1>
                 <p className="text-sm text-muted-foreground">@{profile.handle}</p>
                 <p className="mt-1 text-sm font-medium text-navy">
-                  {roleLabel[profile.role]} · {planLabel(profile.plan)} plan
+                  {roleLabel[profile.role]}, {planLabel(profile.plan)} plan
                 </p>
               </div>
             </div>
@@ -132,7 +132,7 @@ export function PublicProfile({
           <Section title="Learning">
             <p className="text-sm text-muted-foreground">
               {enrolled.length} enrolled listing{enrolled.length === 1 ? "" : "s"}
-              {completedCourses > 0 ? ` · ${completedCourses} course path${completedCourses === 1 ? "" : "s"} started` : ""}
+              {completedCourses > 0 ? `, ${completedCourses} course path${completedCourses === 1 ? "" : "s"} started` : ""}
             </p>
             {enrolled.length === 0 ? (
               <p className="mt-2 text-sm text-muted-foreground">No enrolled courses to show.</p>
@@ -210,7 +210,7 @@ function ProfileListing({ item, status }: { item: CatalogItem; status: string })
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold text-navy">{listingTitle(item, true)}</p>
           <p className="truncate text-xs text-muted-foreground">
-            {item.organiser} · {item.category}
+            {item.organiser}, {item.category}
           </p>
         </div>
         <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-navy">{status}</span>
@@ -221,11 +221,8 @@ function ProfileListing({ item, status }: { item: CatalogItem; status: string })
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-4 shadow-soft">
-      <div className="mb-3 flex items-center gap-2">
-        <span className="h-5 w-1 rounded-full bg-primary" />
-        <h2 className="font-display text-xl font-bold text-navy">{title}</h2>
-      </div>
+    <section className="rounded-2xl border border-border bg-card p-5 lg:p-6">
+      <h2 className="mb-4 text-xl font-semibold text-navy">{title}</h2>
       {children}
     </section>
   );

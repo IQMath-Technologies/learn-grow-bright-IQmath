@@ -70,15 +70,15 @@ function PlayerBody({ attemptId, surface }: { attemptId: string; surface: Surfac
   return (
     <div className="container-page py-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-xl font-bold text-navy">{attempt.testName}</h1>
+        <h1 className="text-2xl font-semibold text-navy">{attempt.testName}</h1>
         <p className="font-semibold text-navy">{formatClock(left)}</p>
       </div>
-      <div className="mt-3 flex flex-wrap gap-1">
+      <div className="mt-4 flex flex-wrap gap-2">
         {attempt.questions.map((entry, questionIndex) => (
           <button
             key={entry.id}
             type="button"
-            className={`size-11 rounded-md text-sm ${
+            className={`size-11 rounded-lg text-sm ${
               questionIndex === index
                 ? "bg-navy text-navy-foreground"
                 : entry.selectedOptionId
@@ -91,11 +91,11 @@ function PlayerBody({ attemptId, surface }: { attemptId: string; surface: Surfac
           </button>
         ))}
       </div>
-      <section className="mt-4 rounded-2xl border border-border bg-card p-4">
-        <p className="font-semibold text-navy">{question.prompt}</p>
-        <div className="mt-3 space-y-2">
+      <section className="mt-4 rounded-2xl border border-border bg-card p-5 lg:p-6">
+        <p className="text-lg font-semibold text-navy">{question.prompt}</p>
+        <div className="mt-4 space-y-3">
           {question.options.map((option) => (
-            <label key={option.id} className="flex min-h-11 items-center gap-2 rounded-md border border-border px-3">
+            <label key={option.id} className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-4">
               <input
                 type="radio"
                 name={question.id}

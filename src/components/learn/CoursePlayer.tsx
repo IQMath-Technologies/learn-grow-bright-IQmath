@@ -7,6 +7,8 @@ import { CourseLessonCopy } from "@/components/learn/CourseLessonCopy";
 import { CoursePlayerSidebar } from "@/components/learn/CoursePlayerSidebar";
 import { CourseQuizPanel } from "@/components/learn/CourseQuizPanel";
 import { DelayedVideoPlayer } from "@/components/learn/DelayedVideoPlayer";
+import { TextPlaceholder } from "@/components/common/Placeholders";
+import { Field } from "@/components/platform/Field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
@@ -79,19 +81,18 @@ export function CoursePlayer({
     completeLesson(courseId, lesson.id);
   }, [completeLesson, courseId, done, lesson]);
 
-  if (!ready) return <p className="py-6 text-sm text-muted-foreground">Loading lessons…</p>;
-  if (!lesson) return <p className="py-6">No lessons published for this course yet.</p>;
+  if (!ready) return <TextPlaceholder />;
+  if (!lesson) return <p className="py-6 text-muted-foreground">No lessons published for this course yet.</p>;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-navy text-navy-foreground shadow-soft">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <h2 className="font-display text-2xl font-bold">{title}</h2>
-        <p className="text-sm text-navy-muted">{percent}% complete</p>
+    <div>
+      <div className="flex items-center gap-4">
+        <Progress className="max-w-sm" value={percent} aria-label={`${title} progress`} />
+        <p className="shrink-0 text-sm text-muted-foreground">{percent}% complete</p>
       </div>
-      <div className="grid gap-4 px-4 pb-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="mt-6 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
         <div className="order-2 lg:order-1">
           <CoursePlayerSidebar
-            title={title}
             modules={grouped}
             openModules={visibleModules}
             lessons={lessons}
@@ -108,7 +109,7 @@ export function CoursePlayer({
             onSelectLesson={setIndex}
           />
         </div>
-        <div className="order-1 rounded-2xl bg-card p-4 text-foreground sm:p-5 lg:order-2">
+        <div className="order-1 min-w-0 lg:order-2">
           {lesson.type === "video" || lesson.type === "live_class" ? (
             <DelayedVideoPlayer
               key={lesson.id}
@@ -124,7 +125,7 @@ export function CoursePlayer({
           {lesson.type === "code_test" ? <CodeCompiler problems={lesson.testConfig} /> : null}
           {lesson.type === "assignment" ? (
             <form
-              className="mt-3 space-y-2"
+              className="max-w-[34rem] space-y-4"
               onSubmit={(event) => {
                 event.preventDefault();
                 if (!user) return;
@@ -153,12 +154,16 @@ export function CoursePlayer({
                 toast.success("Assignment submitted.");
               }}
             >
-              <Input
-                value={assignmentLink}
-                onChange={(event) => setAssignmentLink(event.target.value)}
-                placeholder="Assignment file or project link"
-              />
-              <Button type="submit">Submit assignment</Button>
+              <Field label="Assignment file or project link">
+                {(control) => (
+                  <Input
+                    {...control}
+                    value={assignmentLink}
+                    onChange={(event) => setAssignmentLink(event.target.value)}
+                  />
+                )}
+              </Field>
+              <Button type="submit" size="xl">Submit assignment</Button>
             </form>
           ) : null}
           {lesson.type === "quiz" ? (
@@ -170,9 +175,9 @@ export function CoursePlayer({
             />
           ) : null}
           {lesson.type === "live_test" || lesson.type === "assignment" ? (
-            <p className="rounded-xl border border-border p-3 text-sm">
+            <p className="mt-4 text-muted-foreground">
               {lesson.url ? (
-                <a href={lesson.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary">
+                <a href={lesson.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-navy underline underline-offset-4">
                   Open {lesson.type.replace("_", " ")}
                 </a>
               ) : (
@@ -181,14 +186,13 @@ export function CoursePlayer({
             </p>
           ) : null}
           <CourseLessonCopy lesson={lesson} explain={explain} />
-          <Progress className="mt-4" value={percent} />
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Button type="button" variant="outline" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+          <div className="mt-8 flex flex-wrap items-start gap-3 border-t border-border pt-6">
+            <Button type="button" size="xl" variant="outline" disabled={index === 0} onClick={() => setIndex(index - 1)}>
               Previous
             </Button>
             <Button
               type="button"
-              variant="outline"
+              size="xl"
               disabled={index === lessons.length - 1}
               onClick={() => setIndex(index + 1)}
             >

@@ -1,11 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Check } from "lucide-react";
 import { useState } from "react";
 
+import { TextPageTitle } from "@/components/common/ContentPage";
+import { ToggleChips } from "@/components/common/ToggleChips";
 import { Button } from "@/components/ui/button";
 import { loginPath } from "@/lib/auth-path";
 import { usePushPath } from "@/lib/nav";
 import { planOffers } from "@/lib/plans";
 import { useSession } from "@/lib/session";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({ meta: [{ title: "Pricing | IQmath Technologies" }] }),
@@ -18,54 +22,56 @@ function PricingPage() {
   const [yearly, setYearly] = useState(false);
 
   return (
-    <div className="container-page py-10">
-      <h1 className="font-display text-2xl font-bold text-navy sm:text-3xl">Pricing</h1>
-      <p className="mt-2 text-muted-foreground">
-        Sample prices until live amounts are confirmed. Razorpay is not connected yet, so plan changes are simulated
-        after sign-in.
-      </p>
-      <div className="mt-4 flex gap-2">
-        <Button type="button" variant={yearly ? "outline" : "default"} onClick={() => setYearly(false)}>
-          Monthly
-        </Button>
-        <Button type="button" variant={yearly ? "default" : "outline"} onClick={() => setYearly(true)}>
-          Yearly
-        </Button>
+    <div className="container-page py-8 lg:py-12">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+        <TextPageTitle
+          title="Pricing"
+          intro="Sample prices until live amounts are confirmed. Razorpay is not connected yet, so plan changes are simulated after sign-in."
+        />
+        <ToggleChips
+          label="Billing period"
+          options={[
+            { value: "monthly", label: "Monthly" },
+            { value: "yearly", label: "Yearly" },
+          ]}
+          value={yearly ? "yearly" : "monthly"}
+          onChange={(period) => setYearly(period === "yearly")}
+        />
       </div>
-      <div className="mt-8 grid gap-6 lg:grid-cols-3">
+      <div className="mt-8 grid gap-4 md:grid-cols-3 lg:mt-12 lg:gap-5">
         {planOffers.map((plan) => {
           const price = yearly ? plan.yearly : plan.monthly;
+          const free = plan.id === "free";
           return (
             <article
               key={plan.id}
-              className={`rounded-3xl border bg-card p-6 ${plan.id === "pro" ? "border-primary ring-2 ring-primary/15" : "border-border"}`}
+              className={cn(
+                "flex flex-col rounded-2xl p-5 lg:p-6",
+                plan.id === "pro" ? "bg-primary text-primary-foreground" : "bg-primary-soft text-navy",
+              )}
             >
-              <h2 className="text-xl font-bold text-navy">{plan.name}</h2>
-              <p className="mt-2 font-display text-3xl font-extrabold">
-                {price === 0 ? "₹0" : `₹${price}`}
-              </p>
-              <p className="mt-3 text-sm text-navy">{plan.summary}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{plan.access}</p>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+              <h2 className="text-lg font-semibold text-current">{plan.name}</h2>
+              <p className="mt-2 text-4xl font-semibold tabular-nums">{`₹${price}`}</p>
+              <p className="mt-1 text-sm opacity-80">{free ? "No payment needed" : yearly ? "a year" : "a month"}</p>
+              <Button
+                type="button"
+                size="xl"
+                variant={plan.id === "pro" ? "secondary" : free ? "outline" : "default"}
+                className="mt-5"
+                onClick={() => pushPath(user ? "/dashboard/billing" : free ? "/signup" : loginPath("/dashboard/billing"))}
+              >
+                {user ? "Open billing" : free ? "Create an account" : "Sign in to upgrade"}
+              </Button>
+              <p className="mt-6 font-medium text-pretty">{plan.summary}</p>
+              <p className="mt-2 text-sm text-pretty opacity-80">{plan.access}</p>
+              <ul className="mt-4 space-y-3 text-sm">
                 {plan.features.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point} className="flex gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                    {point}
+                  </li>
                 ))}
               </ul>
-              {plan.id === "free" ? null : (
-                <Button
-                  type="button"
-                  className="mt-4"
-                  onClick={() => {
-                    if (!user) {
-                      pushPath(loginPath("/dashboard/billing"));
-                      return;
-                    }
-                    pushPath("/dashboard/billing");
-                  }}
-                >
-                  {user ? "Open billing" : "Sign in to upgrade"}
-                </Button>
-              )}
             </article>
           );
         })}

@@ -8,7 +8,7 @@ export function PlainText({ text, className }: { text: string; className?: strin
     <p className={cn("text-pretty whitespace-pre-line", className)}>
       {text.split(link).map((part, index) =>
         index % 2 === 1 ? (
-          <a key={`${index}-${part}`} href={part} className="break-all text-primary underline" target="_blank" rel="noopener noreferrer nofollow">
+          <a key={`${index}-${part}`} href={part} className="break-all text-navy underline underline-offset-4" target="_blank" rel="noopener noreferrer nofollow">
             {part}
           </a>
         ) : (

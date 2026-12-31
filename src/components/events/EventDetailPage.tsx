@@ -3,9 +3,12 @@ import { useState } from "react";
 import { EmptyState } from "@/components/app/EmptyState";
 import { EventDetailPanels } from "@/components/events/EventDetailPanels";
 import { AppLink } from "@/components/common/AppLink";
+import { ToggleChips } from "@/components/common/ToggleChips";
 import { Button } from "@/components/ui/button";
-import type { Surface } from "@/lib/app-path";
-import type { CatalogItem } from "@/lib/catalog";
+import { ItemPage, type ItemFact } from "@/components/practice/ItemPage";
+import { sectionHref, type Surface } from "@/lib/app-path";
+import { kindPaths, type CatalogItem } from "@/lib/catalog";
+import { listingDate } from "@/lib/catalog-index";
 import { useCatalog } from "@/lib/catalog-context";
 import { eventGuideFor } from "@/lib/event-guide";
 import {
@@ -15,13 +18,19 @@ import {
   eventSubmitHref,
   eventTeamHref,
   isEventKind,
+  type EventKind,
 } from "@/lib/event-kinds";
 import { deadlinePassed, registrationFor } from "@/lib/event-registration";
-import { imageForItem } from "@/lib/item-images";
 import { loginPath } from "@/lib/auth-path";
 import { useEventClient } from "@/lib/use-event-client";
 import { useSession } from "@/lib/session";
-import { cn } from "@/lib/utils";
+
+const listNames: Record<EventKind, string> = {
+  workshop: "Workshops",
+  competition: "Competitions",
+  hackathon: "Hackathons",
+  campus: "Campus challenges",
+};
 
 export function EventDetailPage({
   item,
@@ -50,81 +59,67 @@ export function EventDetailPage({
   const closed = item.status === "ended" || (clockReady && deadlinePassed(guide.deadline, now));
   const registerHref = user ? eventRegisterHref(item, surface) : loginPath(eventRegisterHref(item, "app"));
 
+  const workspace = surface === "public" ? "app" : surface;
+  const facts: ItemFact[] = [
+    ["Price", item.priceInr === 0 ? "Free" : `₹${item.priceInr}`],
+    ["Deadline", listingDate(guide.deadline)],
+  ];
+  if (item.startsOn) facts.push(["Starts", listingDate(item.startsOn)]);
+  facts.push([
+    "Mode",
+    <span key="mode" className="capitalize">
+      {item.mode}
+    </span>,
+  ]);
+  facts.push([
+    "Status",
+    <span key="status" className="capitalize">
+      {item.status}
+    </span>,
+  ]);
+  facts.push(["Registration", closed ? "Closed" : registration ? registration.status : "Open"]);
+  if (registration) facts.push(["Registration ID", registration.id]);
+
   return (
-    <div className="bg-card pb-28 lg:bg-background lg:pb-6">
-      <div className="container-page py-3">
-        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
-          <img src={imageForItem(item)} alt="" className="h-44 w-full object-cover sm:h-56" />
-          <div className="p-4">
-            <p className="text-sm font-semibold text-primary capitalize">{item.kind.replace("-", " ")}</p>
-            <h1 className="mt-1 font-display text-2xl font-extrabold text-navy sm:text-3xl">{item.title}</h1>
-            <p className="mt-1 text-sm text-muted-foreground">{item.summary}</p>
-            <div className="mt-3 flex flex-wrap gap-2 text-xs">
-              <span className="rounded-full bg-secondary px-2 py-1 capitalize">{item.status}</span>
-              <span className="rounded-full bg-secondary px-2 py-1 capitalize">{item.mode}</span>
-              <span className="rounded-full bg-secondary px-2 py-1">{item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}</span>
-              <span className="rounded-full bg-secondary px-2 py-1">Deadline {guide.deadline}</span>
-              {registration ? <span className="rounded-full bg-secondary px-2 py-1">{registration.status}</span> : null}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-3 flex gap-3 overflow-x-auto border-b border-border text-sm">
-          {tabs.map((entry) => (
-            <button
-              key={entry}
-              type="button"
-              className={cn(
-                "inline-flex min-h-11 shrink-0 items-center border-b-2 px-1 font-semibold",
-                tab === entry ? "border-primary text-primary" : "border-transparent text-muted-foreground",
-              )}
-              onClick={() => setTab(entry)}
-            >
-              {entry}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-          <div className="space-y-3">
-            <EventDetailPanels item={item} guide={guide} tab={tab} />
-          </div>
-          <aside className="h-fit rounded-2xl border border-border bg-card p-4 shadow-soft">
-            <p className="font-display text-2xl font-extrabold text-navy">{item.priceInr === 0 ? "Free" : `₹${item.priceInr}`}</p>
-            <p className="mt-2 text-sm text-muted-foreground">Registration deadline {guide.deadline}</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {closed ? "Registration closed" : registration ? registration.status : "Registration open"}
-            </p>
-            {registration ? (
-              <div className="mt-4 space-y-2">
-                <p className="text-sm text-navy">Registration ID {registration.id}</p>
-                {kind === "hackathon" ? (
-                  <>
-                    <Button asChild className="w-full rounded-full">
-                      <AppLink href={eventTeamHref(item, surface === "public" ? "app" : surface)}>Manage team</AppLink>
-                    </Button>
-                    <Button asChild variant="outline" className="w-full rounded-full">
-                      <AppLink href={eventSubmitHref(item, surface === "public" ? "app" : surface)}>Submission portal</AppLink>
-                    </Button>
-                  </>
-                ) : (
-                  <Button asChild className="w-full rounded-full">
-                    <AppLink href="/dashboard/registrations">Open my events</AppLink>
-                  </Button>
-                )}
-              </div>
-            ) : closed ? (
-              <Button type="button" className="mt-4 w-full rounded-full" disabled>
-                Registration closed
+    <ItemPage
+      item={item}
+      title={item.title}
+      back={{ href: sectionHref(kindPaths[kind], surface), label: listNames[kind] }}
+      facts={facts}
+      action={
+        registration ? (
+          kind === "hackathon" ? (
+            <>
+              <Button asChild size="xl">
+                <AppLink href={eventTeamHref(item, workspace)}>Manage team</AppLink>
               </Button>
-            ) : (
-              <Button asChild className="mt-4 w-full rounded-full">
-                <AppLink href={registerHref}>{user ? eventCta(kind, false) : "Sign in to register"}</AppLink>
+              <Button asChild size="xl" variant="outline">
+                <AppLink href={eventSubmitHref(item, workspace)}>Submission portal</AppLink>
               </Button>
-            )}
-          </aside>
-        </div>
-      </div>
-    </div>
+            </>
+          ) : (
+            <Button asChild size="xl">
+              <AppLink href="/dashboard/registrations">Open my events</AppLink>
+            </Button>
+          )
+        ) : closed ? (
+          <Button type="button" size="xl" disabled>
+            Registration closed
+          </Button>
+        ) : (
+          <Button asChild size="xl">
+            <AppLink href={registerHref}>{user ? eventCta(kind, false) : "Sign in to register"}</AppLink>
+          </Button>
+        )
+      }
+    >
+      <ToggleChips
+        label={`About ${item.title}`}
+        options={tabs.map((entry) => ({ value: entry, label: entry }))}
+        value={tab}
+        onChange={setTab}
+      />
+      <EventDetailPanels item={item} guide={guide} tab={tab} />
+    </ItemPage>
   );
 }

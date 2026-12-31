@@ -110,7 +110,7 @@ export function ListingActionButton({ item }: { item: CatalogItem }) {
   };
 
   return (
-    <Button type="button" className="h-11 rounded-full px-3 text-sm" onClick={run}>
+    <Button type="button" className="h-11 px-4 text-sm" onClick={run}>
       {label}
     </Button>
   );

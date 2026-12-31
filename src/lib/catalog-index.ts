@@ -1,4 +1,4 @@
-import { kindPaths, type CatalogItem, type ListingKind } from "@/lib/catalog";
+import { kindPaths, type CatalogItem, type ListingKind, type ListingStatus } from "@/lib/catalog";
 import { getLiveItems } from "@/lib/catalog-live";
 
 export type { CatalogItem };
@@ -66,10 +66,25 @@ export function searchItems(query: string) {
   );
 }
 
+const statusLabels: Record<ListingStatus, string> = {
+  open: "Open now",
+  upcoming: "Coming up",
+  live: "Live now",
+  ended: "Ended",
+  recorded: "Recorded",
+};
+
+/** A catalogue date such as `2027-01-25` as "25 Jan 2027". Anything that is not a date stays as written. */
+export function listingDate(value: string) {
+  const date = /^\d{4}-\d{2}-\d{2}/.test(value) ? new Date(`${value.slice(0, 10)}T00:00:00Z`) : null;
+  if (!date || Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
 export function listingMeta(item: CatalogItem) {
-  if (item.endsOn) return `Closes ${item.endsOn}`;
-  if (item.startsOn) return `Starts ${item.startsOn}`;
-  return item.status;
+  if (item.endsOn) return `Closes ${listingDate(item.endsOn)}`;
+  if (item.startsOn) return `Starts ${listingDate(item.startsOn)}`;
+  return statusLabels[item.status];
 }
 
 export function itemHref(item: CatalogItem) {
