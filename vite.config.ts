@@ -1,5 +1,4 @@
 import { existsSync } from "node:fs";
-import { resolve } from "node:path";
 
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -9,8 +8,7 @@ import { defineConfig } from "vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 
 // Vite only hands VITE_ settings from .env to the page. The server reads the rest from here.
-const envPath = resolve(import.meta.dirname, ".env");
-if (existsSync(envPath)) process.loadEnvFile(envPath);
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 export default defineConfig(({ command }) => ({
   server: {
