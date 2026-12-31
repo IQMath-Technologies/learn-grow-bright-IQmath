@@ -1,31 +1,26 @@
-import { useRouterState } from "@tanstack/react-router";
-import { Home, LayoutDashboard } from "lucide-react";
-
 import { AppLink } from "@/components/common/AppLink";
+import { home, menuGroups, useActiveArea, useActiveLink } from "@/components/layout/menu";
 import { useSession } from "@/lib/session";
-import { publicMenu, siteMenu } from "@/lib/site-data";
+import { menuHref } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
-/** Home and the four areas. Everything else is one tap away in the header menu. */
+/** The phone's only menu: Home and the four areas. Each area's page lists everything in it. */
 export function MobileBottomNav() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { user } = useSession();
-  const first = user ? { href: "/dashboard", label: "Overview", icon: LayoutDashboard } : { href: "/", label: "Home", icon: Home };
+  const active = useActiveLink();
+  const area = useActiveArea();
   const items = [
-    { ...first, active: pathname === first.href },
-    ...publicMenu.map((area) => {
-      const signedIn = siteMenu.find((group) => group.area === area.area)?.href ?? area.href;
-      return {
-        href: user ? signedIn : area.href,
-        label: area.title,
-        icon: area.icon,
-        active: pathname.startsWith(area.href) || pathname.startsWith(`/dashboard/catalog/${area.area}`),
-      };
-    }),
+    { href: home.href, label: home.name, icon: home.icon, active: active === home },
+    ...menuGroups.map((group) => ({
+      href: menuHref(group.href, Boolean(user)),
+      label: group.title,
+      icon: group.icon,
+      active: area === group.area,
+    })),
   ];
 
   return (
-    <nav aria-label="Mobile primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
       <ul className="grid grid-cols-5">
         {items.map((item) => (
           <li key={item.href}>

@@ -95,7 +95,7 @@ function EntryPage() {
 
   return (
     <AccountPage
-      back={{ href: "/dashboard", label: "My entries" }}
+      back={{ href: "/dashboard/entries", label: "My entries" }}
       title={competition.title}
       intro={
         <div className="flex flex-wrap items-center gap-3">

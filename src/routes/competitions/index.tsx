@@ -6,6 +6,7 @@ import { AppLink } from "@/components/common/AppLink";
 import { PageTitle } from "@/components/common/PageTitle";
 import { CompetitionCard, artForCompetition } from "@/components/platform/CompetitionCard";
 import { selectClass } from "@/components/platform/Field";
+import { CompeteLinks } from "@/components/platform/CompeteLinks";
 import { GetReady } from "@/components/platform/GetReady";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -113,6 +114,7 @@ function CompetitionsPage() {
       />
       <div className="container-page grid gap-8 pt-6 lg:pt-8 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-12">
       <div className="min-w-0">
+        <CompeteLinks />
         <nav aria-label="Type" className="chip-row">
           {chips.map((value) => (
             <AppLink

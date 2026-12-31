@@ -251,11 +251,11 @@ export const siteMenu: SiteMenuGroup[] = [
 ];
 
 
-/** The same four areas for visitors, in the header and the phone bar. */
+/** The four areas in the order the side menu, the phone bar and the footer show them. */
 export const publicMenu: { area: AreaId; title: string; href: string; icon: LucideIcon }[] = [
+  { area: "compete", title: "Compete", href: "/competitions", icon: Trophy },
   { area: "learn", title: "Learn", href: "/learn", icon: BookOpen },
   { area: "practice", title: "Practice", href: "/practice", icon: Target },
-  { area: "compete", title: "Compete", href: "/competitions", icon: Trophy },
   { area: "resources", title: "Resources", href: "/resources", icon: LibraryBig },
 ];
 

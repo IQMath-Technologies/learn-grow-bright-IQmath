@@ -1,103 +1,88 @@
 import { useRouterState } from "@tanstack/react-router";
-import { ChevronRight, Home, LayoutDashboard } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useId, useState } from "react";
 
 import { AppLink } from "@/components/common/AppLink";
 import { SampleLabel } from "@/components/common/SampleLabel";
-import { withSearch } from "@/lib/auth-path";
+import { home, menuGroups, rowsOf, useActiveArea, useActiveLink, type MenuGroup } from "@/components/layout/menu";
 import { useSession } from "@/lib/session";
-import { accountMenu, menuHref, publicMenu, siteMenu, type SiteMenuGroup, type SiteMenuLink } from "@/lib/site-data";
+import { menuHref, type AreaId, type SiteMenuLink } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
-const home: SiteMenuLink = { name: "Home", href: "/", icon: Home };
-const overview: SiteMenuLink = { name: "Overview", href: "/dashboard", icon: LayoutDashboard };
-const sections = [...siteMenu.flatMap((group) => group.links), ...accountMenu];
-const areaIcons = Object.fromEntries(publicMenu.map(({ area, icon }) => [area, icon]));
-
-function matches(href: string, pathname: string, here: string) {
-  if (href.includes("?")) return here.startsWith(href);
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-/** The menu link of the page on screen, whether it was opened by its public or its signed-in address. */
-export function useActiveLink() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const here = useRouterState({ select: (state) => withSearch(state.location.pathname, state.location.searchStr ?? "") });
-  if (pathname === "/") return home;
-  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/entries")) return overview;
-  return sections
-    .filter(({ href }) => matches(href, pathname, here) || matches(menuHref(href, false), pathname, here))
-    .toSorted((left, right) => right.href.length - left.href.length)[0];
-}
-
-interface MenuProps {
-  folded?: boolean;
-  onNavigate?: () => void;
-}
-
-/** Every section of the site. The side menu on a computer and the sheet on a phone both show this. */
-export function MenuLinks({ folded = false, onNavigate }: MenuProps) {
+/** Home and the four areas, with one area open at a time. */
+export function MenuLinks() {
   const active = useActiveLink();
+  const area = useActiveArea();
   const { user } = useSession();
-  const top = user ? [home, overview] : [home];
+  // What the visitor opened by hand, kept until they move to another area.
+  const [choice, setChoice] = useState<{ from: AreaId | undefined; open: AreaId | null } | null>(null);
+  // Compete is our main feature, so it is the open one on pages that belong to no area.
+  const open = choice && choice.from === area ? choice.open : (area ?? "compete");
+  const signedIn = Boolean(user);
+
   return (
-    <>
-      {top.map((link) => (
-        <MenuLink key={link.href} link={link} active={active === link} folded={folded} onNavigate={onNavigate} />
+    <ul className="space-y-1">
+      <li>
+        <AppLink href="/" aria-current={active === home ? "page" : undefined} className={cn(rowClass(active === home), "gap-2.5 px-2.5 lg:min-h-9")}>
+          <home.icon className={iconClass(active === home)} aria-hidden="true" />
+          {home.name}
+        </AppLink>
+      </li>
+      {menuGroups.map((group) => (
+        <li key={group.area}>
+          <AreaRows
+            group={group}
+            active={active}
+            signedIn={signedIn}
+            open={open === group.area}
+            onToggle={() => setChoice({ from: area, open: open === group.area ? null : group.area })}
+          />
+        </li>
       ))}
-      {siteMenu.map((group) =>
-        folded ? (
-          <ul key={group.area} aria-label={group.title} className="mt-2 border-t border-border pt-2">
-            {group.links.map((link) => (
-              <li key={link.href}>
-                <MenuLink link={link} href={menuHref(link.href, Boolean(user))} active={active === link} folded onNavigate={onNavigate} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <MenuGroup key={group.area} group={group} active={active} signedIn={Boolean(user)} onNavigate={onNavigate} />
-        ),
-      )}
-    </>
+    </ul>
   );
 }
 
+const rowClass = (active: boolean) =>
+  cn("flex min-h-11 items-center rounded-lg text-sm", active ? "bg-primary-soft font-semibold text-primary" : "text-foreground hover:bg-muted");
+const iconClass = (active: boolean) => cn("size-4.5 shrink-0", active ? "text-primary" : "text-muted-foreground");
+
 /** One area: its name opens the area's page, the arrow opens the list of its sections. */
-function MenuGroup({
+function AreaRows({
   group,
   active,
   signedIn,
-  onNavigate,
+  open,
+  onToggle,
 }: {
-  group: SiteMenuGroup;
+  group: MenuGroup;
   active: SiteMenuLink | undefined;
   signedIn: boolean;
-  onNavigate: (() => void) | undefined;
+  open: boolean;
+  onToggle: () => void;
 }) {
   const listId = useId();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const [choice, setChoice] = useState<boolean | null>(null);
+  const onThisArea = useActiveArea() === group.area;
+  const rows = rowsOf(group, signedIn);
   const href = menuHref(group.href, signedIn);
-  const holdsPage = active ? group.links.includes(active) : false;
-  const onAreaPage = !active && (pathname === href || pathname === group.href);
-  // Compete is the part that is live, so its list starts open. The others open with their own pages.
-  const open = choice ?? (holdsPage || onAreaPage || group.area === "compete");
-  const allSample = group.links.every((link) => link.sample);
-  const Icon = areaIcons[group.area];
-  const lit = onAreaPage || (holdsPage && !open);
+  // A section without a row, such as hackathons, lights the page that holds it. Hosting has its own button.
+  const current = active && !rows.includes(active) && pathname === group.href ? rows[0] : active;
+  const onAreaPage = !active && [group.href, menuHref(group.href, false)].includes(pathname);
+  const lit = onAreaPage || (onThisArea && !open);
+  const allSample = group.all.every((link) => link.sample);
 
   return (
-    <div className="mt-1">
+    <>
       <div className={cn("flex items-center rounded-lg", lit ? "bg-primary-soft text-primary" : "text-foreground hover:bg-muted")}>
         <AppLink
           href={href}
           aria-current={onAreaPage ? "page" : undefined}
-          className={cn("flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-lg pl-2.5 text-sm lg:min-h-9", (lit || holdsPage) && "font-semibold")}
-          {...(onNavigate ? { onClick: onNavigate } : {})}
+          className={cn("flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-lg pl-2.5 text-sm lg:min-h-9", onThisArea && "font-semibold")}
         >
-          {Icon ? <Icon className={cn("size-4.5 shrink-0", lit || holdsPage ? "text-primary" : "text-muted-foreground")} aria-hidden="true" /> : null}
+          <group.icon className={iconClass(onThisArea)} aria-hidden="true" />
           <span className="flex-1">{group.title}</span>
-          {allSample ? <SampleLabel /> : null}
+          {allSample ? <SampleLabel quiet /> : null}
         </AppLink>
         <button
           type="button"
@@ -105,75 +90,25 @@ function MenuGroup({
           aria-expanded={open}
           aria-controls={listId}
           className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:text-primary lg:size-9"
-          onClick={() => setChoice(!open)}
+          onClick={onToggle}
         >
           <ChevronRight className={cn("size-4 transition-transform motion-reduce:transition-none", open && "rotate-90")} aria-hidden="true" />
         </button>
       </div>
-      <ul id={listId} hidden={!open} className="my-1 ml-4.5 border-l border-border pl-2.5">
-        {group.links.map((link) => (
+      <ul id={listId} hidden={!open} className="my-1 pl-7">
+        {rows.map((link) => (
           <li key={link.href}>
-            <MenuLink
-              link={link}
+            <AppLink
               href={menuHref(link.href, signedIn)}
-              active={active === link}
-              folded={false}
-              nested
-              labelled={!allSample}
-              onNavigate={onNavigate}
-            />
+              aria-current={current === link ? "page" : undefined}
+              className={cn(rowClass(current === link), "justify-between gap-2 px-2.5 lg:min-h-8")}
+            >
+              {link.name}
+              {link.sample && !allSample ? <SampleLabel quiet /> : null}
+            </AppLink>
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-export function AccountLinks({ folded = false, onNavigate }: MenuProps) {
-  const active = useActiveLink();
-  return accountMenu.map((link) => <MenuLink key={link.href} link={link} active={active === link} folded={folded} onNavigate={onNavigate} />);
-}
-
-function MenuLink({
-  link,
-  href = link.href,
-  active,
-  folded,
-  nested = false,
-  labelled = true,
-  onNavigate,
-}: {
-  link: SiteMenuLink;
-  href?: string;
-  active: boolean;
-  folded: boolean;
-  /** True inside an area's list, where the area already shows the icon. */
-  nested?: boolean;
-  /** False when the heading above already carries the "Coming soon" label. */
-  labelled?: boolean;
-  onNavigate?: (() => void) | undefined;
-}) {
-  return (
-    <AppLink
-      href={href}
-      aria-current={active ? "page" : undefined}
-      {...(folded ? { title: link.name, "aria-label": link.name } : {})}
-      className={cn(
-        "flex min-h-11 items-center gap-2.5 rounded-lg text-sm lg:min-h-8",
-        folded ? "justify-center" : "px-2.5",
-        active ? "bg-primary-soft font-semibold text-primary" : "text-foreground hover:bg-muted",
-      )}
-      {...(onNavigate ? { onClick: onNavigate } : {})}
-    >
-      {nested ? null : <link.icon className={cn("size-4.5 shrink-0", active ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />}
-      {folded ? null : (
-        <>
-          <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 py-1">
-            {link.name}
-            {link.sample && labelled ? <SampleLabel /> : null}
-          </span>
-        </>
-      )}
-    </AppLink>
+    </>
   );
 }

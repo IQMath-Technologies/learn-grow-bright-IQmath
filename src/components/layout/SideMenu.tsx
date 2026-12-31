@@ -5,7 +5,8 @@ import { useState, type ReactNode } from "react";
 import { AppLink } from "@/components/common/AppLink";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { SampleLabel } from "@/components/common/SampleLabel";
-import { AccountLinks, MenuLinks } from "@/components/layout/MenuLinks";
+import { FoldedMenu } from "@/components/layout/FoldedMenu";
+import { MenuLinks } from "@/components/layout/MenuLinks";
 import { useSession } from "@/lib/session";
 import { isSamplePath, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -50,7 +51,8 @@ export function SiteFrame({
 /** Says on the page itself, not only in the menu, that the page is not finished. */
 function SampleNotice() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  if (!siteConfig.sampleLabel || !isSamplePath(pathname)) return null;
+  // Search also finds real competitions, so there the label stands with the sample results only.
+  if (!siteConfig.sampleLabel || pathname === "/search" || !isSamplePath(pathname)) return null;
   return (
     <div className="container-page py-3">
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
@@ -66,12 +68,18 @@ function SideMenu() {
   const { user } = useSession();
   const [choice, setChoice] = useState<boolean | null>(null);
   const folded = choice ?? wideDetail.test(pathname);
+  const hosting = /^\/(host|organise)(\/|$)/.test(pathname);
   const Arrow = folded ? ChevronsRight : ChevronsLeft;
 
   return (
-    <aside className={cn("hidden shrink-0 lg:block", folded ? "w-17" : "w-66")}>
+    <aside className={cn("hidden shrink-0 lg:block", folded ? "w-22" : "w-66")}>
       <div className="sticky top-2 flex h-[calc(100dvh-1rem)] flex-col rounded-2xl bg-card">
-        <div className={cn("flex h-16 shrink-0 items-center", folded ? "justify-center" : "justify-between pr-2 pl-4")}>
+        <div
+          className={cn(
+            "flex h-16 shrink-0 items-center",
+            folded ? "justify-center" : "justify-between pr-2 pl-4",
+          )}
+        >
           {folded ? null : (
             <AppLink href="/" aria-label={`${siteConfig.legalName} home`}>
               <BrandLogo className="h-9 w-auto" />
@@ -87,33 +95,50 @@ function SideMenu() {
             <Arrow className="size-4.5" aria-hidden="true" />
           </button>
         </div>
-        <div className="shrink-0 px-3 pb-3">
-          <AppLink
-            href={user ? "/organise" : "/host"}
-            aria-label="Host a competition"
-            className="flex h-10 items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary hover:bg-primary-soft"
+        {folded ? (
+          <nav
+            aria-label="Sections"
+            className="min-h-0 flex-1 overflow-y-auto px-2 pb-3 [scrollbar-width:thin]"
           >
-            <Plus className="size-4" aria-hidden="true" />
-            {folded ? null : "Host a competition"}
-          </AppLink>
-        </div>
-        <nav aria-label="Sections" className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 [scrollbar-width:thin]">
-          <MenuLinks folded={folded} />
-          {user ? (
-            <div className="mt-3 border-t border-border pt-2">
-              <AccountLinks folded={folded} />
-            </div>
-          ) : null}
-          {user || folded ? null : (
-            <div className="mt-4 rounded-xl bg-primary-soft p-3 text-sm">
-              <p className="font-semibold text-navy">One account for everything</p>
-              <p className="mt-0.5 text-muted-foreground">Fill in your profile once and enter in a few clicks.</p>
-              <AppLink href="/signup" className="mt-1.5 inline-block font-semibold text-primary hover:underline">
-                Create an account
+            <FoldedMenu hosting={hosting} />
+          </nav>
+        ) : (
+          <>
+            <div className="shrink-0 px-3 pb-3">
+              <AppLink
+                href={user ? "/organise" : "/host"}
+                aria-current={hosting ? "page" : undefined}
+                className={cn(
+                  "flex h-10 items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary hover:bg-primary-soft",
+                  hosting && "bg-primary-soft",
+                )}
+              >
+                <Plus className="size-4" aria-hidden="true" />
+                Host a competition
               </AppLink>
             </div>
-          )}
-        </nav>
+            <nav
+              aria-label="Sections"
+              className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 [scrollbar-width:thin]"
+            >
+              <MenuLinks />
+              {user ? null : (
+                <div className="mt-4 rounded-xl bg-primary-soft p-3 text-sm">
+                  <p className="font-semibold text-navy">One account for everything</p>
+                  <p className="mt-0.5 text-muted-foreground">
+                    Fill in your profile once and enter in a few clicks.
+                  </p>
+                  <AppLink
+                    href="/signup"
+                    className="mt-1.5 inline-block font-semibold text-primary hover:underline"
+                  >
+                    Create an account
+                  </AppLink>
+                </div>
+              )}
+            </nav>
+          </>
+        )}
       </div>
     </aside>
   );
