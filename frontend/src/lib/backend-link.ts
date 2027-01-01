@@ -2,8 +2,9 @@
 // shows the pages and passes everything that needs data to the backend server, so visitors see one
 // web address and one login.
 
-/** True in the build made by `npm run build:frontend`. */
-export const isFrontendServer = import.meta.env.MODE === "frontend";
+/** True in the builds made by `npm run build:frontend` and `npm run build:cloudflare`. */
+export const isFrontendServer =
+  import.meta.env.MODE === "frontend" || import.meta.env.MODE === "cloudflare";
 
 const MAX_BODY_BYTES = 12 * 1024 * 1024;
 // A free backend on Render sleeps when nobody visits, and takes about a minute to wake up.
@@ -11,6 +12,10 @@ const TIMEOUT_MS = 90_000;
 
 /** Headers that belong to one connection, or that only this server may set. */
 const NOT_PASSED_ON = [
+  // Cloudflare refuses or rewrites its own address headers. "x-visitor-ip" below carries the address.
+  "cf-connecting-ip",
+  "true-client-ip",
+  "x-forwarded-for",
   "accept-encoding",
   "connection",
   "content-length",

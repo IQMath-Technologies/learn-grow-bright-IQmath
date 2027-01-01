@@ -54,3 +54,5 @@ jobs:
       - run: npm run build
       - run: npm run build:frontend
       - run: npm run check:two-servers
+      - run: npm run build:cloudflare
+      - run: npm run check:two-servers -- --cloudflare

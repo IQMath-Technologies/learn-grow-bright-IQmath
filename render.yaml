@@ -1,5 +1,6 @@
 # Two servers from this one repository. Visitors only ever reach iqmath-frontend; it passes data
 # calls to iqmath-backend over Render's private network. Both must be in the same region.
+# With the frontend on Cloudflare, don't use this file: see HOSTING.md.
 services:
   - type: web
     name: iqmath-frontend

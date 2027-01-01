@@ -5,6 +5,11 @@ import mysql from "mysql2/promise";
 
 // Starts the two builds as two servers and checks that they work as one site.
 // Needs `npm run build`, `npm run build:frontend` and a test database in the TIDB_ settings.
+// With --cloudflare it runs the `npm run build:cloudflare` build in Cloudflare's own local runtime.
+
+const WRANGLER = "wrangler@4.177.0";
+const onCloudflare = process.argv.includes("--cloudflare");
+const frontBuild = onCloudflare ? ".output-cloudflare" : ".output-frontend";
 
 const FRONT = "http://127.0.0.1:4700";
 const BACK = "http://127.0.0.1:4701";
@@ -36,6 +41,23 @@ function start(script, env) {
   return server;
 }
 
+function startOnCloudflare() {
+  const vars = ["--var", `BACKEND_URL:${BACK}`, "--var", `BACKEND_KEY:${KEY}`];
+  const config = ["--config", ".output-cloudflare/server/wrangler.json"];
+  const server = spawn(
+    "npx",
+    ["--yes", WRANGLER, "dev", ...config, "--ip", "127.0.0.1", "--port", "4700", ...vars],
+    {
+      stdio: ["ignore", "pipe", "pipe"],
+      detached: true,
+      env: { ...process.env, CI: "true", WRANGLER_SEND_METRICS: "false" },
+    },
+  );
+  for (const out of [server.stdout, server.stderr])
+    out.on("data", (chunk) => messages.push(chunk.toString()));
+  return server;
+}
+
 async function waitFor(address) {
   for (let i = 0; i < 120; i += 1) {
     const answer = await fetch(address).catch(() => null);
@@ -45,8 +67,13 @@ async function waitFor(address) {
   throw new Error(`${address} did not start`);
 }
 
+// Cloudflare names the visitor in its own header. Anything else a visitor sends must not count.
+const address = (ip) =>
+  onCloudflare
+    ? { "cf-connecting-ip": ip, "x-forwarded-for": "192.0.2.99" }
+    : { "x-forwarded-for": ip };
 const visitor = (ip, more = {}) => ({
-  "x-forwarded-for": ip,
+  ...address(ip),
   "x-forwarded-proto": "https",
   ...more,
 });
@@ -59,9 +86,11 @@ const post = (path, body, ip, more) =>
   });
 const page = (path, headers) => fetch(FRONT + path, { redirect: "manual", headers });
 
-for (const file of [".output/server/index.mjs", ".output-frontend/server/index.mjs"]) {
+for (const file of [".output/server/index.mjs", `${frontBuild}/server/index.mjs`]) {
   if (!existsSync(file))
-    throw new Error(`${file} is missing. Run npm run build and npm run build:frontend.`);
+    throw new Error(
+      `${file} is missing. Run npm run build and npm run build:${onCloudflare ? "cloudflare" : "frontend"}.`,
+    );
 }
 
 const tidb = Object.fromEntries(
@@ -77,19 +106,21 @@ const backend = start("backend/scripts/start-backend.mjs", {
   ADMIN_BOOTSTRAP_EMAIL: "admin-check@example.com",
   ADMIN_BOOTSTRAP_PASSWORD: "only-for-this-check-1",
 });
-const frontend = start(".output-frontend/server/index.mjs", {
-  PORT: "4700",
-  BACKEND_URL: BACK,
-  BACKEND_KEY: KEY,
-});
+const frontend = onCloudflare
+  ? startOnCloudflare()
+  : start(".output-frontend/server/index.mjs", {
+      PORT: "4700",
+      BACKEND_URL: BACK,
+      BACKEND_KEY: KEY,
+    });
 
 try {
   await waitFor(`${BACK}/api/health`);
   await waitFor(`${FRONT}/api/health`);
 
-  const code = readdirSync(".output-frontend/server", { recursive: true })
+  const code = readdirSync(`${frontBuild}/server`, { recursive: true })
     .filter((name) => name.endsWith(".mjs"))
-    .map((name) => readFileSync(join(".output-frontend/server", name), "utf8"))
+    .map((name) => readFileSync(join(`${frontBuild}/server`, name), "utf8"))
     .join("\n");
   check(
     "the frontend build has no database or login code",
@@ -180,9 +211,9 @@ try {
   check("a visitor cannot fake the inside headers", fake.status === 200, fake.status);
 
   const id = /["'`]([a-f0-9]{64})["'`]/.exec(
-    readdirSync(".output-frontend/public/assets")
+    readdirSync(`${frontBuild}/public/assets`)
       .filter((name) => name.endsWith(".js"))
-      .map((name) => readFileSync(join(".output-frontend/public/assets", name), "utf8"))
+      .map((name) => readFileSync(join(`${frontBuild}/public/assets`, name), "utf8"))
       .join("\n"),
   )?.[1];
   const from = (site) =>
@@ -229,7 +260,9 @@ try {
   );
 } finally {
   backend.kill("SIGKILL");
-  frontend.kill("SIGKILL");
+  // wrangler starts helpers of its own, so its whole group has to stop.
+  if (onCloudflare) process.kill(-frontend.pid, "SIGKILL");
+  else frontend.kill("SIGKILL");
 }
 
 if (failed) console.log(messages.join("").slice(-4000));
