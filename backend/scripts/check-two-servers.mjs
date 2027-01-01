@@ -236,14 +236,16 @@ try {
     }
     return answers;
   };
+  // Both kinds of check can run on one database, so each has addresses of its own.
+  const range = onCloudflare ? "192.0.2" : "203.0.113";
   const block = Math.floor(Math.random() * 200) + 20;
-  const first = await many(`203.0.113.${block}`, 21);
+  const first = await many(`${range}.${block}`, 21);
   check(
     "21 sign-ups from one address reach the limit",
     first.at(-1) === 429 && first[19] === 200,
     first,
   );
-  check("another address can still sign up", (await many(`203.0.113.${block + 1}`, 1))[0] === 200);
+  check("another address can still sign up", (await many(`${range}.${block + 1}`, 1))[0] === 200);
 
   const big = await fetch(`${FRONT}/api/auth/sign-out`, {
     method: "POST",
