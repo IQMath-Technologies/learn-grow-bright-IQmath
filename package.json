@@ -13,6 +13,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "build:frontend": "vite build --mode frontend",
+    "build:cloudflare": "vite build --mode cloudflare",
     "start:frontend": "node --env-file-if-exists=.env .output-frontend/server/index.mjs",
     "start:backend": "node --env-file-if-exists=.env backend/scripts/start-backend.mjs",
     "check:two-servers": "node backend/scripts/check-two-servers.mjs",

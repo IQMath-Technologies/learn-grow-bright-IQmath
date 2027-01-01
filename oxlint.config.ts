@@ -159,6 +159,7 @@ export default {
     "dist/**",
     ".output/**",
     ".output-frontend/**",
+    ".output-cloudflare/**",
     ".vinxi/**",
     ".oj-cache/**",
     "frontend/src/routeTree.gen.ts",

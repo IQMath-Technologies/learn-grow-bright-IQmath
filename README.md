@@ -30,6 +30,8 @@ The site is at [http://localhost:8080](http://localhost:8080) and the staff logi
 - **Frontend server** shows the pages. Visitors only ever see its address. Build with `npm run build:frontend`, start with `npm run start:frontend`. It needs only `BACKEND_URL` (where the backend is) and `BACKEND_KEY`.
 - **Backend server** does the logins, data, files and emails. Build with `npm run build`, start with `npm run start:backend`. It needs every other setting from `.env.example`, plus the same `BACKEND_KEY`. `APP_URL` is the public address, the frontend's.
 
+The frontend can also run on Cloudflare Workers, with the backend on Render. That build is `npm run build:cloudflare`.
+
 Setup steps for the person who hosts it are in `HOSTING.md`.
 
 To go back to one server, run `npm run build` and `npm start` with all the settings and without `BACKEND_KEY` and `BACKEND_URL`.
@@ -41,7 +43,8 @@ To go back to one server, run `npm run build` and `npm start` with all the setti
 - `npm run build` — production build for Render
 - `npm start` — start the production Node server
 - `npm run build:frontend`, `npm run start:frontend`, `npm run start:backend` — see "Two servers"
-- `npm run check:two-servers` — start both builds and check that they work as one site; needs the `TIDB_` settings of a test database
+- `npm run build:cloudflare` — build the frontend for Cloudflare Workers
+- `npm run check:two-servers` — start both builds and check that they work as one site; needs the `TIDB_` settings of a test database. Add `-- --cloudflare` to check the Cloudflare build
 - `npm run preview` — preview the production build
 - `npm run lint` — run Oxlint
 - `npm run typecheck` — check types

@@ -36,6 +36,11 @@ function withoutBackend(): Plugin {
   };
 }
 
+/** Builds without the backend: one for a Node.js server, one for Cloudflare Workers. */
+function isFrontendOnly(mode: string) {
+  return mode === "frontend" || mode === "cloudflare";
+}
+
 export default defineConfig(({ command, mode }) => ({
   publicDir: "frontend/public",
   server: {
@@ -45,7 +50,7 @@ export default defineConfig(({ command, mode }) => ({
     watch: { ignored: ["**/.local/**"] },
   },
   plugins: [
-    ...(mode === "frontend" ? [withoutBackend()] : []),
+    ...(isFrontendOnly(mode) ? [withoutBackend()] : []),
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
@@ -62,7 +67,14 @@ export default defineConfig(({ command, mode }) => ({
     ...(command === "build"
       ? [
           nitro({
-            defaultPreset: "node-server",
+            ...(mode === "cloudflare"
+              ? {
+                  preset: "cloudflare_module",
+                  compatibilityDate: "2026-12-01",
+                  output: { dir: ".output-cloudflare" },
+                  cloudflare: { wrangler: { name: "iqmath-frontend", keep_vars: true } },
+                }
+              : { defaultPreset: "node-server" }),
             publicAssets: [{ dir: "frontend/public", maxAge: 0 }],
             ...(mode === "frontend" ? { output: { dir: ".output-frontend" } } : {}),
           }),

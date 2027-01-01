@@ -2,6 +2,7 @@ node_modules
 dist
 .output
 .output-frontend
+.output-cloudflare
 .vinxi
 pnpm-lock.yaml
 package-lock.json

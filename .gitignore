@@ -12,6 +12,7 @@ dist
 dist-ssr
 .output
 .output-frontend
+.output-cloudflare
 .vinxi
 .tanstack/**
 .nitro
