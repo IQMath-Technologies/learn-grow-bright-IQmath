@@ -1,12 +1,17 @@
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
+import * as courseSchema from "@/server/courses/schema";
 
 import { getDatabaseConfig, type DatabaseConfig } from "@/server/env";
 import { runMigrations } from "@/server/migrations";
 import * as platformSchema from "@/server/platform-schema";
 import * as adminSchema from "@/server/schema";
 
-const schema = { ...adminSchema, ...platformSchema };
+const schema = {
+  ...adminSchema,
+  ...platformSchema,
+  ...courseSchema,
+};
 
 export function createPool(config: DatabaseConfig) {
   return mysql.createPool({
