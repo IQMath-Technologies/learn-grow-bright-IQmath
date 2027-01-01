@@ -1,14 +1,43 @@
+# Two servers from this one repository. Visitors only ever reach iqmath-frontend; it passes data
+# calls to iqmath-backend over Render's private network. Both must be in the same region.
 services:
   - type: web
-    name: iqmath
+    name: iqmath-frontend
     runtime: node
     plan: starter
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm start
-    healthCheckPath: /api/health
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build:frontend
+    startCommand: npm run start:frontend
+    healthCheckPath: /robots.txt
     envVars:
       - key: NODE_ENV
         value: production
+      - key: BACKEND_URL
+        fromService:
+          name: iqmath-backend
+          type: pserv
+          property: hostport
+      - key: BACKEND_KEY
+        fromService:
+          name: iqmath-backend
+          type: pserv
+          envVarKey: BACKEND_KEY
+
+  - type: pserv
+    name: iqmath-backend
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: BACKEND_KEY
+        generateValue: true
+      # The public address of the frontend, such as https://www.example.com
       - key: APP_URL
         sync: false
       - key: TIDB_HOST

@@ -158,6 +158,7 @@ export default {
     // Build output and caches.
     "dist/**",
     ".output/**",
+    ".output-frontend/**",
     ".vinxi/**",
     ".oj-cache/**",
     "frontend/src/routeTree.gen.ts",

@@ -1,5 +1,6 @@
 import "./lib/error-capture";
 
+import { belongsToBackend, isFrontendServer, passToBackend } from "./lib/backend-link";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -44,14 +45,25 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+/** With two servers, each does its own half. With one server this changes nothing. */
+async function onTwoServers(request: Request): Promise<Request | Response> {
+  if (isFrontendServer)
+    return belongsToBackend(new URL(request.url).pathname) ? passToBackend(request) : request;
+  if (process.env["APP_PART"] !== "backend") return request;
+  const { openFrontDoor } = await import("@/server/front-door");
+  return openFrontDoor(request);
+}
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const next = await onTwoServers(request);
+      if (next instanceof Response) return next;
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const response = await handler.fetch(next, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);
