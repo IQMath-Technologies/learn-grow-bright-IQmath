@@ -70,87 +70,85 @@ function createAuth() {
         await sendNow(user.email, verifyEmail(user.name, url));
       },
     },
-  rateLimit: {
-    enabled: true,
-    storage: "database",
-    window: MINUTE,
-    max: 100,
-    customRules: {
-      "/sign-in/email": { window: 5 * MINUTE, max: 300 },
-      "/sign-up/email": { window: HOUR, max: 300 },
-      "/request-password-reset": { window: HOUR, max: 60 },
-      "/send-verification-email": { window: HOUR, max: 60 },
+    rateLimit: {
+      enabled: true,
+      storage: "database",
+      window: MINUTE,
+      max: 100,
+      customRules: {
+        "/sign-in/email": { window: 5 * MINUTE, max: 300 },
+        "/sign-up/email": { window: HOUR, max: 300 },
+        "/request-password-reset": { window: HOUR, max: 60 },
+        "/send-verification-email": { window: HOUR, max: 60 },
+      },
     },
-  },
 
+    hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+        let operation: string;
+        let max: number;
+        let windowMinutes: number;
 
-  hooks: {
-    before: createAuthMiddleware(async (ctx) => {
-      let operation: string;
-      let max: number;
-      let windowMinutes: number;
+        switch (ctx.path) {
+          case "/sign-in/email":
+            operation = "login";
+            max = 10;
+            windowMinutes = 15;
+            break;
 
-      switch (ctx.path) {
-        case "/sign-in/email":
-          operation = "login";
-          max = 10;
-          windowMinutes = 15;
-          break;
+          case "/request-password-reset":
+            operation = "password-reset";
+            max = 5;
+            windowMinutes = 60;
+            break;
 
-        case "/request-password-reset":
-          operation = "password-reset";
-          max = 5;
-          windowMinutes = 60;
-          break;
+          case "/send-verification-email":
+            operation = "verification";
+            max = 5;
+            windowMinutes = 60;
+            break;
 
-        case "/send-verification-email":
-          operation = "verification";
-          max = 5;
-          windowMinutes = 60;
-          break;
-
-        default:
-          return;
-      }
-
-      const email: unknown = ctx.body?.email;
-
-      if (typeof email !== "string" || !email.trim()) {
-        return;
-      }
-
-      const normalizedEmail = email.trim().toLowerCase();
-
-      const digest = await crypto.subtle.digest(
-        "SHA-256",
-        new TextEncoder().encode(normalizedEmail),
-      );
-
-      const emailHash = Array.from(new Uint8Array(digest))
-        .map((byte) => byte.toString(16).padStart(2, "0"))
-        .join("");
-
-      try {
-        await countAttempt(
-          await getDb(),
-          `auth:${operation}:${emailHash}`,
-          { max, windowMinutes },
-        );
-      } catch (error) {
-        if (
-          error instanceof PlatformError &&
-          error.code === "too_many"
-        ) {
-          throw new APIError("TOO_MANY_REQUESTS", {
-            message: "Too many attempts. Wait a while and try again.",
-          });
+          default:
+            return;
         }
 
-        throw error;
-      }
-    }),
-  },
+        const email: unknown = ctx.body?.email;
 
+        if (typeof email !== "string" || !email.trim()) {
+          return;
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+
+        const digest = await crypto.subtle.digest(
+          "SHA-256",
+          new TextEncoder().encode(normalizedEmail),
+        );
+
+        const emailHash = Array.from(new Uint8Array(digest))
+          .map((byte) => byte.toString(16).padStart(2, "0"))
+          .join("");
+
+        try {
+          await countAttempt(
+            await getDb(),
+            `auth:${operation}:${emailHash}`,
+            { max, windowMinutes },
+          );
+        } catch (error) {
+          if (
+            error instanceof PlatformError &&
+            error.code === "too_many"
+          ) {
+            throw new APIError("TOO_MANY_REQUESTS", {
+              message: "Too many attempts. Wait a while and try again.",
+            });
+          }
+
+          throw error;
+        }
+      }),
+    },
     // Lets server functions pass on a refreshed session cookie. Must stay the last plugin.
     plugins: [tanstackStartCookies()],
     databaseHooks: {
