@@ -8,9 +8,14 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+# Cloudflare Workers Builds prefers bun.lock over package-lock.json.
+bun.lock
+bun.lockb
 dist
 dist-ssr
 .output
+.output-frontend
+.output-cloudflare
 .vinxi
 .tanstack/**
 .nitro

@@ -1,0 +1,47 @@
+import type { ReactNode } from "react";
+
+import { AppLink } from "@/components/common/AppLink";
+import { SampleLabel } from "@/components/common/SampleLabel";
+import { ScrollRow } from "@/components/common/ScrollRow";
+import { SectionHeading } from "@/components/common/SectionHeading";
+
+/** One section of the home page: heading, "View all" and a row of cards. */
+export function HomeRow({
+  title,
+  subtitle,
+  href,
+  sample = false,
+  children,
+}: {
+  title: string;
+  subtitle: string;
+  href: string;
+  sample?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section className="container-page mt-18 lg:mt-28">
+      <SectionHeading
+        title={
+          <>
+            {title}
+            {sample ? <SampleLabel /> : null}
+          </>
+        }
+        subtitle={subtitle}
+        action={
+          <AppLink
+            href={href}
+            aria-label={`View all: ${title}`}
+            className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-primary-soft px-4 text-sm font-medium whitespace-nowrap text-link hover:bg-secondary lg:min-h-9"
+          >
+            View all
+          </AppLink>
+        }
+      />
+      <div className="mt-6 lg:mt-8">
+        <ScrollRow label={title}>{children}</ScrollRow>
+      </div>
+    </section>
+  );
+}

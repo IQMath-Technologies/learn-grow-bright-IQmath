@@ -129,17 +129,17 @@ const OFF_FOR_SHADCN_UI = [
  * Remove a rule once its file meets it.
  */
 const OFF_FOR_FILES = {
-  "src/lib/error-capture.ts": [
+  "frontend/src/lib/error-capture.ts": [
     "typescript/no-unnecessary-type-assertion",
     "typescript/no-unsafe-type-assertion",
   ],
-  "src/routes/__root.tsx": ["typescript/no-floating-promises"],
-  "src/server.ts": ["typescript/no-unsafe-type-assertion"],
-  "src/lib/identity-jwt.ts": [
+  "frontend/src/routes/__root.tsx": ["typescript/no-floating-promises"],
+  "frontend/src/server.ts": ["typescript/no-unsafe-type-assertion"],
+  "frontend/src/lib/identity-jwt.ts": [
     "typescript/no-unnecessary-type-assertion",
     "typescript/no-unsafe-type-assertion",
   ],
-  "src/lib/auth.server.ts": [
+  "frontend/src/lib/auth.server.ts": [
     "typescript/no-unnecessary-type-assertion",
     "typescript/no-unsafe-type-assertion",
   ],
@@ -158,9 +158,11 @@ export default {
     // Build output and caches.
     "dist/**",
     ".output/**",
+    ".output-frontend/**",
+    ".output-cloudflare/**",
     ".vinxi/**",
     ".oj-cache/**",
-    "src/routeTree.gen.ts",
+    "frontend/src/routeTree.gen.ts",
     // Agent tooling folders are not app source.
     ".agent/**",
     ".agents/**",
@@ -176,7 +178,7 @@ export default {
     ".windsurf/**",
     ".workspace/**",
     // The database tool keeps `drizzle/schema.ts` as a placeholder next to the SQL migrations.
-    "drizzle/**",
+    "backend/drizzle/**",
     // Edge functions run on Deno, with types this project's `tsconfig.json` does not load.
     "supabase/functions/**",
     // Companion apps are separate packages.
@@ -191,7 +193,7 @@ export default {
     "max-lines": ["error", { max: 600, skipBlankLines: true, skipComments: true }],
   },
   overrides: [
-    { files: ["src/components/ui/**"], rules: off(OFF_FOR_SHADCN_UI) },
+    { files: ["frontend/src/components/ui/**"], rules: off(OFF_FOR_SHADCN_UI) },
     ...Object.entries(OFF_FOR_FILES).map(([file, rules]) => ({
       files: [file],
       rules: off(rules),

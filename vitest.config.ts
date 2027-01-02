@@ -2,8 +2,11 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 
-const alias = { "@": path.resolve(import.meta.dirname, "./src") };
-const databaseTests = "src/**/*.db.test.ts";
+const alias = {
+  "@/server": path.resolve(import.meta.dirname, "./backend/src"),
+  "@": path.resolve(import.meta.dirname, "./frontend/src"),
+};
+const databaseTests = "backend/src/**/*.db.test.ts";
 
 export default defineConfig({
   test: {
@@ -15,8 +18,8 @@ export default defineConfig({
           name: "unit",
           environment: "jsdom",
           globals: true,
-          setupFiles: ["./src/test/setup.ts"],
-          include: ["src/**/*.{test,spec}.{ts,tsx}"],
+          setupFiles: ["./frontend/src/test/setup.ts"],
+          include: ["{frontend,backend}/src/**/*.{test,spec}.{ts,tsx}"],
           exclude: [databaseTests],
         },
       },

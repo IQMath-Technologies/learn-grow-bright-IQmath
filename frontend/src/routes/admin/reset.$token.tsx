@@ -1,0 +1,79 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+
+import { AppLink } from "@/components/common/AppLink";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { completeAdminResetFn } from "@/lib/admin.functions";
+import { usePushPath } from "@/lib/nav";
+
+export const Route = createFileRoute("/admin/reset/$token")({
+  head: () => ({ meta: [{ title: "Set admin password | IQmath Technologies" }] }),
+  component: AdminResetCompletePage,
+});
+
+function AdminResetCompletePage() {
+  const { token } = Route.useParams();
+  const pushPath = usePushPath();
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  return (
+    <div className="container-page flex min-h-[70vh] items-center justify-center py-12">
+      <form
+        className="w-full max-w-md rounded-3xl border border-border bg-card p-6"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (password !== confirm) {
+            setError("Passwords do not match.");
+            return;
+          }
+          setPending(true);
+          setError(null);
+          void completeAdminResetFn({ data: { token, password } }).then((result) => {
+            setPending(false);
+            if ("error" in result && result.error) {
+              setError(result.error);
+              return;
+            }
+            pushPath("/admin/login");
+          });
+        }}
+      >
+        <h1 className="text-3xl font-semibold text-balance text-navy">Set a new admin password</h1>
+        <p className="mt-2 text-muted-foreground">This reset link can be used once and expires after 30 minutes.</p>
+        <label className="mt-5 block text-sm font-medium text-navy">
+          New password
+          <Input
+            className="mt-1.5 font-normal"
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+          />
+        </label>
+        <label className="mt-4 block text-sm font-medium text-navy">
+          Confirm password
+          <Input
+            className="mt-1.5 font-normal"
+            type="password"
+            value={confirm}
+            onChange={(event) => setConfirm(event.target.value)}
+            required
+          />
+        </label>
+        {error ? <p className="mt-3 text-sm text-destructive">{error}</p> : null}
+        <Button type="submit" size="xl" className="mt-6 w-full" pending={pending}>
+          Save password
+        </Button>
+        <p className="mt-4 text-center text-sm">
+          <AppLink href="/admin/login" className="font-medium text-navy underline underline-offset-4">
+            Back to admin login
+          </AppLink>
+        </p>
+      </form>
+    </div>
+  );
+}
