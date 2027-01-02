@@ -173,23 +173,96 @@ describe("emails", () => {
     vi.stubEnv("BREVO_SENDER_EMAIL", "from@example.test");
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     await test.db.delete(emailMessages);
-    await queueEmail(test.db, "to@example.test", { template: "test", subject: "Hi", lines: ["<b>Hello</b>"] });
+
+    await queueEmail(test.db, "to@example.test", {
+      template: "test",
+      subject: "Hi",
+      lines: ["<b>Hello</b>"],
+    });
+
     const status = async () => (await test.db.select().from(emailMessages))[0];
     expect((await status())?.html).toContain("&lt;b&gt;Hello&lt;/b&gt;");
 
-    send.mockImplementation(async () => Response.json({ message: "Daily limit reached" }, { status: 402 }));
+    send.mockImplementation(async () =>
+      Response.json({ message: "Daily limit reached" }, { status: 402 }),
+    );
+
     for (let hour = 1; hour <= 5; hour += 1) {
       await sendDueEmails(test.db);
       setClock(`2027-03-02T0${hour}:00:00.000Z`);
     }
-    expect(await status()).toMatchObject({ status: "failed", attempts: 5, lastError: "Daily limit reached" });
+
+    expect(await status()).toMatchObject({
+      status: "failed",
+      attempts: 5,
+      lastError: "Daily limit reached",
+    });
 
     send.mockClear();
-    send.mockImplementation(async () => Response.json({ messageId: "1" }, { status: 201 }));
+    send.mockImplementation(async () =>
+      Response.json({ messageId: "1" }, { status: 201 }),
+    );
+
     expect(await retryFailedEmails(test.db)).toBe(1);
-    await Promise.all([sendDueEmails(test.db), sendDueEmails(test.db), sendDueEmails(test.db)]);
+    await Promise.all([
+      sendDueEmails(test.db),
+      sendDueEmails(test.db),
+      sendDueEmails(test.db),
+    ]);
+
     expect(send).toHaveBeenCalledTimes(1);
     expect(await status()).toMatchObject({ status: "sent", html: "" });
+
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  it("sends password emails before 100 waiting result emails", async () => {
+    const send = vi.spyOn(globalThis, "fetch");
+    vi.stubEnv("BREVO_API_KEY", "key");
+    vi.stubEnv("BREVO_SENDER_EMAIL", "from@example.test");
+
+    const sentSubjects: string[] = [];
+
+    send.mockImplementation(async (_input, init) => {
+      const payload: { subject: string } = JSON.parse(typeof init?.body === "string" ? init.body : "{}");
+      sentSubjects.push(payload.subject);
+      return Response.json({ messageId: "1" }, { status: 201 });
+    });
+
+    await test.db.delete(emailMessages);
+
+    await queueEmail(
+      test.db,
+      Array.from({ length: 100 }, (_, index) => `result${index}@example.test`),
+      {
+        template: "result",
+        subject: "Competition result",
+        lines: ["Your result is ready."],
+      },
+    );
+
+    await queueEmail(test.db, "password@example.test", {
+      template: "reset_password",
+      subject: "Reset password",
+      lines: ["Reset your password."],
+    });
+    await queueEmail(test.db, "verify@example.test", {
+      template: "verify_email",
+      subject: "Verify email",
+      lines: ["Verify your email."],
+    });
+
+    await sendDueEmails(test.db);
+
+    expect(sentSubjects).toHaveLength(102);
+    expect(sentSubjects.slice(0, 2).toSorted()).toEqual(["Reset password", "Verify email"]);
+    expect(
+      sentSubjects.slice(2).every(
+        (subject) => subject === "Competition result",
+      ),
+    ).toBe(true);
+
     vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });
