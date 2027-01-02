@@ -71,7 +71,7 @@ Its `https://....onrender.com` address is public, but it refuses everyone withou
 
 1. Point the domain at the frontend server only, with HTTPS.
 2. Don't give visitors a second address for the backend, such as `api.example.com`. Logins work on one address only. The frontend passes `/api/` and `/_serverFn/` to the backend itself.
-3. A proxy in front of the frontend, such as nginx, must pass the visitor's address in `X-Forwarded-For` or `CF-Connecting-IP`, replacing any value the visitor sent. Without it, all visitors share one sign-up limit of 20 an hour. A frontend on Cloudflare Workers gets the address from Cloudflare, so nothing has to be set. It must also allow uploads of 12 MB.
+3. A proxy in front of the frontend, such as nginx, must pass the visitor's address in `X-Forwarded-For` or `CF-Connecting-IP`, replacing any value the visitor sent. Without it, all visitors share one sign-up limit of 300 an hour. A frontend on Cloudflare Workers gets the address from Cloudflare, so nothing has to be set. It must also allow uploads of 12 MB.
 4. Keep both servers in the same region. Every page with data asks the backend.
 
 ## Releasing
