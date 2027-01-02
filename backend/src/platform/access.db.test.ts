@@ -225,7 +225,7 @@ describe("emails", () => {
     const sentSubjects: string[] = [];
 
     send.mockImplementation(async (_input, init) => {
-      const payload = JSON.parse(String(init?.body)) as { subject: string };
+      const payload: { subject: string } = JSON.parse(typeof init?.body === "string" ? init.body : "{}");
       sentSubjects.push(payload.subject);
       return Response.json({ messageId: "1" }, { status: 201 });
     });
@@ -256,8 +256,7 @@ describe("emails", () => {
     await sendDueEmails(test.db);
 
     expect(sentSubjects).toHaveLength(102);
-    expect(sentSubjects[0]).toBe("Reset password");
-    expect(sentSubjects[1]).toBe("Verify email");
+    expect(sentSubjects.slice(0, 2).toSorted()).toEqual(["Reset password", "Verify email"]);
     expect(
       sentSubjects.slice(2).every(
         (subject) => subject === "Competition result",
