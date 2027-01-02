@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray, lt, lte, or } from "drizzle-orm";
+import { and, asc, eq, inArray, lt, lte, or, sql } from "drizzle-orm";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
@@ -13,7 +13,6 @@ import { emailMessages } from "@/server/platform-schema";
 // message stays on record until it is retried.
 
 const MAX_ATTEMPTS = 5;
-const BATCH_SIZE = 20;
 const STUCK_AFTER_MS = 5 * 60_000;
 
 export interface EmailContent {
@@ -118,8 +117,11 @@ export async function sendDueEmails(db: Database) {
           lt(emailMessages.attempts, MAX_ATTEMPTS),
         ),
       )
-      .orderBy(asc(emailMessages.createdAt))
-      .limit(BATCH_SIZE);
+      .orderBy(
+        sql`case when ${emailMessages.template} in ('verify_email', 'reset_password') then 0 else 1 end`,
+        asc(emailMessages.createdAt),
+      )
+      .limit(1);
     if (due.length === 0) return;
     for (const message of due) {
       if (!(await claim(db, message))) continue;
